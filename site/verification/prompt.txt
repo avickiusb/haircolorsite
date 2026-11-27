@@ -2,7 +2,13 @@
 
 I'm building a hair color cross-reference tool that converts shade codes between professional and retail hair color lines. I need a colorist, cosmetology expert, or someone with deep manufacturer documentation knowledge to verify my data.
 
-The attached manifest (manifest.md) contains 6 sections. For each section, tell me:
+The attached manifest (manifest.md) contains 7 sections. Sections A-F verify
+existing data (tone code mappings, formula specs, sample shades, sample
+conversions, level chemistry, warning logic). Section G is two open questions
+about fields that gate our auto-generated warning logic - see the "Section G"
+header in the manifest for its own response format.
+
+For each section, tell me:
 
 **Section A (Tone code mappings):** Is each letter/number correctly mapped to its tone meaning for that brand? Flag any that are wrong, oversimplified, or brand-specific variations I missed.
 
@@ -16,11 +22,26 @@ The attached manifest (manifest.md) contains 6 sections. For each section, tell 
 
 **Section F (Warning logic):** Are we warning the right things? Missing warnings?
 
+**Section G (Data schema - two questions):**
+- G1: For each brand line in the manifest's G1 list, what should our
+  `recommended_developer` field contain? Format (e.g. "20 vol", "20", "1:1
+  with 20 vol"), and is it per-line or per-shade? This field is currently
+  empty across 2,656 shades and gates a "source uses 40 vol" warning.
+- G2a: Our data uses chemistry-based `base_pigment_color` values (Pearl ->
+  "Violet-Grey Base", Gold -> "Yellow Base", Ash -> "Blue Base", Neutral ->
+  "Neutral Base") rather than a `{primary}-{secondary}` concatenation. Is
+  that reading correct? Examples are in Section C of the manifest.
+- G2b: 21 AGEbeautiful shades at the bottom of Section G all have
+  `primary='Neutral'`, `base='Neutral Base'`, with secondary of Gold, Violet,
+  or Beige. Is `Neutral Base` correct for these, or should the base encode
+  the secondary tone? If wrong, specify which shades and what value each
+  should get.
+
 **Format for your response:**
 - For each section, list what's correct (briefly) and what's wrong (specifically)
 - If something is wrong, provide the correct value
 - If something is an oversimplification, say what the real rules are
-- Use "Section [A/B/C/D/E/F] - [item] - WRONG: [what we have] - SHOULD BE: [correct value]"
+- Use "Section [A/B/C/D/E/F/G] - [item] - WRONG: [what we have] - SHOULD BE: [correct value]" for A-F. For G, use the format at the end of the manifest (G1 / G2a / G2b lines).
 
 Be direct. If everything in a section is fine, say "no corrections needed" for that section.
 
