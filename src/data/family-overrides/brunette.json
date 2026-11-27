@@ -1,0 +1,28 @@
+{
+  "family_slug": "brunette",
+  "family_label": "Brunette Hair Color",
+  "hero_commentary": "Brunette is the most common natural hair color in the world and the most forgiving family in the salon. Because the underlying pigment at Levels 3-5 is red-orange, brunette shades can deposit warmth without looking brassy, and because the base is naturally dark, brunettes rarely require pre-lightening. This is why the brunette family is the standard starting point for first-time colorists and for clients who want a low-commitment change.\n\nBut brunette has its own failure modes. The most common: applying a Level 3 brunette over a Level 5 base, which produces a darker, flatter result than expected because permanent color at the same level deposits only — it does not lift. A client wanting 'a level darker' usually needs either bleach or a lift-then-tone to get from Level 5 to Level 3. This is the single biggest source of brunette disappointment.\n\nThe second trap: brunettes fade to warmth. Warm brunettes (mahogany, chocolate, warm brown) fade through the underlying red-orange into a visible orange by week 4-5. Cool brunettes (ash, mocha) fade more slowly but can turn murky if the cuticle is over-porous. Neither is wrong — both are chemistry. Plan the refresh cycle and choose tones that match the client's maintenance tolerance.",
+
+  "level_notes": [
+    { "level": 3, "notes": "Level 3 brunette is dark brown — the darkest level most clients commit to without crossing into black. Underlying pigment is red, which means cool tones at Level 3 read as muted and warm tones read as rich mahogany. Level 3 rarely lifts without bleach; if the client wants Level 2 or Level 1, expect a two-step process." },
+    { "level": 4, "notes": "Level 4 brunette is medium-dark brown — the classic chocolate brown target. Underlying pigment is red-orange. This is the sweet spot for dimensional brunettes: mahogany, auburn, chocolate, cherry all work beautifully at Level 4 because the underlying pigment supports them. Warm tones here read expensive and dimensional." },
+    { "level": 5, "notes": "Level 5 brunette is medium brown — light brown in layperson terms. Underlying pigment is orange. This is the most-lifted-to level in the salon because it is the lightest brown that still reads as brunette, and it holds warm tones beautifully without going brassy. Level 5 gold, copper, mahogany are all excellent; Level 5 ash is where cool brunettes live." },
+    { "level": 6, "notes": "Level 6 is the crossover between brunette and blonde — dark blonde, light brown. It is technically the top of the brunette family and the bottom of the blonde family. Most Level 6 clients want cool brown — ash, mocha — because at this level warm tones start to drift toward brass more visibly." }
+  ],
+
+  "vs_family": [
+    { "family": "brown", "when_this": "Choose brunette when the level matters more than the tone — brunette spans Levels 3-6 across every tone family. Use brunette as the browse surface when the client wants 'a brown' but hasn't picked gold vs ash vs copper.", "when_other": "Choose brown when the client wants dimensional brown with visible tone family character — chocolate, mocha, mahogany, warm brown. Brown is a sub-family of brunette with a specific palette focus." },
+    { "family": "neutral", "when_this": "Choose brunette when the client has natural warmth or wants warmth added. Brunette supports warm tones beautifully because the underlying pigment naturally complements them.", "when_other": "Choose neutral when the client wants 'natural without warmth' — neutral brunette is the balanced option. Neutral is also the right answer for grey coverage where visible warmth would look unnatural." },
+    { "family": "black", "when_this": "Choose brunette when the client wants a brown that still reads as brown, not black. Brunette tops out at Level 3 (dark brown), which is distinguishable from true black at Level 1-2.", "when_other": "Choose black when the client specifically wants pure black or near-black (Levels 1-2). Black is the hardest family to remove — it is a commitment, not a browse category. Brunette is the safer choice for clients who might want to lighten later." }
+  ],
+
+  "family_faqs": [
+    { "question": "Does brunette hair color require pre-lightening?", "answer": "No, in most cases. Permanent brunette color at Levels 3-6 lifts and deposits in one step on natural or already-brown hair. Pre-lightening is only needed when going from brunette to blonde, or when lifting from a very dark level (Level 2-3) to a lighter brown (Level 5-6) requires more than 2 levels of lift." },
+    { "question": "Why does my brunette fade to orange?", "answer": "Because warm brunette pigments (gold, copper, mahogany) fade through the underlying red-orange pigment that is naturally present at Levels 3-5. Once the deposited warm pigment washes out, the underlying orange shows through. This is why warm brunettes need a 4-5 week refresh cycle — and why cool brunettes (ash, mocha) fade more slowly but still need refreshing by week 6-8." },
+    { "question": "What is the difference between brunette and brown hair color?", "answer": "Brunette is the level-based category (Levels 3-6) that includes every tone at those levels — gold, copper, ash, mahogany. Brown is the tone-based sub-family within brunette that specifically includes chocolate, mocha, and warm brown shades. Every brown shade is brunette; most brunette shades are not strictly brown." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 1 family override. Replace with colorist-reviewed version before launch."
+}
