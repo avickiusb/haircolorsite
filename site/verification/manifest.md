@@ -262,10 +262,9 @@ We show visible warnings when:
 
 **Question for verifier:** Are these the right warning triggers? Are we missing any?
 
-## Section G — Data Schema & Classification Questions (v4.0 additions)
+## Section G — Data Schema & Classification Questions (v5.0)
 
-These three items surfaced during the v4.0 session. They gate the trigger-3
-and trigger-4 warning logic. Answer all three; skip any you don't know.
+Two open questions. Answer what you can; skip any you don't know.
 
 ### G1. `recommended_developer` — what should populate it?
 
@@ -274,67 +273,79 @@ is empty. Consequence: v7's trigger-4 "Source uses 40 vol" warning is dead code
 (the guard `if ($sInfo.recommended_developer -and $tInfo.recommended_developer)`
 never passes).
 
-Q: For each brand line, what is the correct `recommended_developer` value?
+Q: For each brand line below, what is the correct `recommended_developer` value?
 What string format? (e.g., "20 vol", "20", "20vol", "1:1 with 20 vol")
 
-If a line does not use a fixed developer (e.g., depends on target level, or the
-developer is chosen at processing time), say so — the field may need to stay
-empty or become an object.
+If a line does not use a fixed developer (e.g., depends on target level), say so
+— the field may need to stay empty or become an object.
 
-### G2. `base_pigment_color` convention — is `{primary}-{secondary} Base` correct?
+Brand lines to answer (most-searched / highest-volume first):
+- Redken Shades EQ Gloss
+- Wella Koleston Perfect ME+
+- Wella Color Charm Permanent Liquid
+- Wella Color Touch
+- Wella Illumina Color
+- L'Oréal Majirel
+- L'Oréal INOA
+- L'Oréal Dia Light / Dia Color
+- Redken Chromatics
+- Redken Color Gels Lacquers
+- Redken Cover Fusion
+- Schwarzkopf Igora Royal
+- Schwarzkopf Igora Vibrance
+- Goldwell Topchic
+- Goldwell Colorance
+- Matrix SoColor Pre-Bonded
+- Pravana ChromaSilk
+- Joico LumiShine Permanent Creme Color
+- AGEbeautiful Anti-Aging Permanent Liqui-Creme
+- Pulp Riot FACTION8
+(Skip any you don't know; add others if you have strong opinions.)
 
-Current data uses `{primary}-{secondary} Base` where the two tones differ.
-Example: `3Vb Chromatics` = `primary='Violet'`, `secondary='Brown'`,
-`base='Violet-Brown Base'`.
+### G2. `base_pigment_color` — is our reading of the convention correct?
 
-A partial patch this session updated `secondary_tone` on 21 AGEbeautiful shades
-but did NOT update `base_pigment_color` (all 21 show `primary='Neutral'`,
-`base='Neutral Base'` — full table below).
+Section C (above) shows the convention the data currently follows. Here are
+examples that illustrate the pattern:
 
-Q1: Is `Neutral Base` **correct** for shades whose primary is Neutral but whose
-secondary is Gold, Violet, or Beige? Or should base encode both, e.g.
-`Neutral-Gold Base`?
+| Shade | Primary | Secondary | Actual `base_pigment_color` |
+|---|---|---|---|
+| 2/8 | Pearl | — | Violet-Grey Base |
+| 02ABn | Ash | Blue | Blue Base |
+| 33/66 | Violet | Violet | Blue-Violet Base |
+| 3RV | Red | Violet | Red Base |
+| 4.35 | Gold | Mahogany | Yellow Base |
+| 1-1 | Sandre | — | Blue-Green Base |
+| 3NW | Neutral | Warm | Neutral Base |
+| 3NA | Neutral | Ash | Neutral Base |
+| 2A | Ash | — | Blue Base |
+| 3/5 | Mahogany | — | Red-Violet Base |
 
-Q2: State the general convention: when does base use `{tone} Base` vs
-`{primary}-{secondary} Base`?
+**Our reading:** `base_pigment_color` describes the underlying pigment chemistry
+of the dominant tone — NOT a string concatenation of `{primary}-{secondary}`.
+So a Neutral-primary shade stays `Neutral Base` regardless of what the secondary
+is (Gold, Warm, Ash, etc.).
 
-Impact on triggers:
-- `Test-FarWarmSecondary` reads `secondary_tone` -> sees the patch
-- Trigger 3 reads `base_pigment_color` -> does not see the patch
-So the same shade is currently classified two different ways by two triggers.
-If G2 answer is "base should encode both", the 21 shades are stale.
-If G2 answer is "Neutral Base is correct when primary is Neutral", they are fine.
+**The 21-shade question:** we recently patched `secondary_tone` on 21 AGEbeautiful
+shades (primary stayed `Neutral`, base stayed `Neutral Base`). See table below.
+- If our reading is correct → the 21 shades are already correct. Nothing to do.
+- If `base_pigment_color` should encode both tones (e.g. `Neutral-Gold Base` for
+  4NNG, `Neutral-Violet Base` for 4NRV, `Neutral-Beige Base` for 5NWB) → we need
+  to patch 21 values.
 
-### G3. Is `Violet-Brown Base` a "warm base" for trigger 3?
+Q2a: Is our reading of the convention correct? (chemistry-based, not concatenation)
 
-Trigger 3 fires "Warm base to pure ash" when source base matches
-`Warm|Beige|Brown` AND target base matches `Blue|Ash`.
-
-Currently T3 fires 4 times, all from one source: `3Vb Chromatics`
-(`primary='Violet'`, `secondary='Brown'`, `base='Violet-Brown Base'`).
-
-Q: Is `Violet-Brown Base` a "warm base" that warrants the "pure ash over
-porous or high-lift hair can grab green/muddy" warning?
-
-- If YES -> T3=4 is correct, no change needed.
-- If NO -> trigger-3 source pattern should be tightened. Specify one:
-  (a) require primary in {Gold, Copper, Red, Warm, Beige}
-  (b) require secondary warm AND primary not in {Blue, Violet, Ash, Silver,
-      Titanium, Matte, Cendre, Green}
-  (c) other rule you specify.
+Q2b: For the 21 AGEbeautiful shades listed below, is `Neutral Base` correct as-is,
+or should the base change based on secondary tone? If changed, list which shades
+and what value each should get.
 
 ### Response format for Section G
 
-G1 - Shades EQ Gloss - developer: demi="X vol", permanent="X vol", toner="X vol"
-G1 - Koleston Perfect ME+ - developer: ...
-G1 - Anti-Aging Permanent Liqui-Creme - developer: ...
-... (all brand lines present in the data)
-G2 - Q1 - Neutral Base correct for Neutral-primary shades? YES / NO
-G2 - Q2 - convention rule: [specify]
-G3 - 3Vb - Violet-Brown is a warm base: YES / NO
-G3 - if NO - rule: (a) / (b) / (c) [specify]
+G1 - [Brand] / [Line] - developer: [string format like "20 vol"], per: [permanent/demi/toner/high-lift variant if different]
+G1 - ... (one line per brand line you know)
+G2a - convention reading: CORRECT / WRONG - [one-line explanation]
+G2b - 21 shades: "Neutral Base" correct for all / wrong for some - [list which + corrected value]
 
-### 21-shade table (referenced by G2)
+### 21-shade table (referenced by G2b)
 
 All show `primary='Neutral'`, `base='Neutral Base'`. `secondary_tone` is the
 post-patch value.
@@ -361,4 +372,3 @@ post-patch value.
 | 9NNV | Neutral | Violet | Neutral Base |
 | 9NRG | Neutral | Gold | Neutral Base |
 | 9NWB | Neutral | Beige | Neutral Base |
-
