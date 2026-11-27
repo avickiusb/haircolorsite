@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import AdSlot from '../../../components/AdSlot.astro';
-import { shades, conversions, confidenceMap, brands, shadeMap, chemistryRules, slugify } from '../../../lib/lookups';
+import { shades, conversions, confidenceMap, brands, shadeMap, chemistryRules, slugify, getOverride } from '../../../lib/lookups';
 import { levelName, formulaShort, pluralize } from '../../../lib/format';
 import { shadeTitle, shadeDescription } from '../../../lib/seo';
 import { breadcrumbSchema, productSchema, faqSchema } from '../../../lib/schema';
@@ -112,9 +112,12 @@ const affiliateUrl = line.affiliate_url_template
   : null;
 const sallyUrl = `https://www.sallybeauty.com/search?q=${encodeURIComponent(`${line.brand_name || shade.brand_title} ${shade.shade_code}`)}`;
 
-const directAnswer = topMatch
+const generatedDirectAnswer = topMatch
   ? `The closest cross-brand match for ${shade.shade_code} ${shade.shade_name} is ${topMatch.shade_code} ${topMatch.shade_name} in ${topMatch.product_line}. Both are Level ${levelNum} ${levelShort} ${toneLower} shades. ${shade.product_line} is ${formulaShort(line.formula_type || 'permanent')} — ${line.formula_family === 'demi' ? 'zero lift, deposit only, mixed ' + (line.default_mixing_ratio || '1:1') + ' with ' + (line.recommended_developer || 'the matching developer') + '.' : line.formula_family === 'semi' ? 'direct deposit, no developer needed.' : 'lift and deposit, mixed ' + (line.default_mixing_ratio || '1:1') + ' with ' + (line.recommended_developer || 'developer') + '.'}`
   : `${shade.shade_code} ${shade.shade_name} is a Level ${levelNum} ${levelShort} ${toneLower} shade from ${shade.product_line}. No verified cross-brand equivalent exists at the same level and tone — this shade is unique to ${line.brand_name || shade.brand_title}'s palette at this combination.`;
+
+const override = getOverride(shade.shade_id);
+const directAnswer = (override && override.hero_commentary) || generatedDirectAnswer;
 
 const decoderPara = levelRule
   ? `At Level ${levelNum}, hair exposes ${levelRule.exposed_underlying_pigment.toLowerCase()} underlying pigment. The ${toneLower} base in ${shade.shade_code} ${toneLower.indexOf('neutral') >= 0 ? 'balances it for even, natural results' : 'neutralizes it, producing the characteristic ' + shade.shade_name.toLowerCase() + ' result'}. ${levelRule.neutralizing_base_required}`
@@ -138,12 +141,16 @@ const notFor = line.formula_family === 'permanent'
 const processingTime = line.formula_family === 'demi' ? '20 min' : line.formula_family === 'semi' ? '20-30 min' : '30-35 min';
 const applicationMethod = line.formula_family === 'demi' ? 'damp, towel-dried hair' : line.formula_family === 'semi' ? 'pre-lightened hair' : 'dry hair';
 
-const faqs = [
+const generatedFaqs = [
   { question: `What developer do you use with ${shade.shade_code}?`, answer: line.recommended_developer ? `${shade.shade_code} uses ${line.recommended_developer} at a ${line.default_mixing_ratio || '1:1'} ratio. Using a different developer volume alters lift and deposit behaviour and may cause unpredictable results.` : `${shade.shade_code} is a ready-to-use direct dye. No developer required.` },
   { question: `Can ${shade.shade_code} lighten hair?`, answer: line.formula_family === 'demi' ? `No. ${shade.shade_code} is a demi-permanent formula — zero lift, deposit only. It tones and adds gloss but won't lighten. Pre-lighten to Level ${levelNum} first if you need to go lighter.` : line.formula_family === 'semi' ? `No. ${shade.shade_code} is a semi-permanent direct dye — deposit only. Apply over pre-lightened hair.` : `Yes — ${shade.shade_code} is permanent and can lift 1-4 levels depending on developer volume. Maximum safe lift is 4 levels per session.` },
   { question: `What's the closest equivalent to ${shade.shade_code}?`, answer: topMatch ? `The closest cross-brand equivalent is ${topMatch.shade_code} ${topMatch.shade_name} in ${topMatch.product_line}, a Level ${Math.round(Number(topMatch.level_numeric))} ${topMatch.primary_tone.toLowerCase()} shade. Verify developer and processing time on the target shade page before substituting.` : `No verified cross-brand equivalent exists at the same level and tone. ${shade.shade_code} is unique in our database at this combination.` },
   { question: `How long should I process ${shade.shade_code}?`, answer: line.formula_family === 'demi' ? `20 minutes on damp hair. Do not extend — demi formulas over-deposit if left too long.` : line.formula_family === 'semi' ? `20-30 minutes on pre-lightened hair.` : `30-35 minutes on dry hair. Extend 5 minutes for resistant grey.` },
 ];
+
+const faqs = (override && override.shade_faqs && override.shade_faqs.length)
+  ? [...override.shade_faqs.map((f: any) => ({ question: f.q, answer: f.a })), ...generatedFaqs.slice(0, 2)]
+  : generatedFaqs;
 
 const crumbs = [
   { name: 'Home', href: '/' },

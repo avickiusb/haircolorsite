@@ -1,0 +1,46 @@
+{
+  "_comment": "This is an EXAMPLE file. Copy to shade-overrides/{lineSlug}--{shadeSlug}.json to activate. Files starting with _ are not loaded.",
+  "_example_for": "AGEbeautiful 4NNG (Dark Intense Golden Brown)",
+  "shade_id": "sh_1b36c2fc68",
+
+  "hero_commentary": "4NNG is AGEbeautiful's intense gold at Level 4 — a rich, warm brown that reads sunlit but not orange. The double-N prefix means full grey coverage; this shade is formulated for 100% white blending, not just tone deposit. On virgin Level 4-5 hair it lands almost exactly as the swatch shows. On hair that's been previously colored, expect a half-level of lift and slightly cooler cast as the base neutral settles.\n\nMost stylists reach for 4NNG when a client wants warmth they can maintain — this fades through amber into soft brown, not into brass. If your client has 50%+ grey, this is the right call. If they're under 30% grey, 4NG (single N) will give you the same warmth with less opacity.",
+
+  "mixing_formula": {
+    "standard": "1 oz (30ml) AGEbeautiful 4NNG + 1 oz 20 vol cream developer, 1:1",
+    "full_grey": "Same 1:1 ratio, but process 35 min (5 min longer than standard) for maximum opacity",
+    "lower_lift": "If target is Level 3-4 and hair is already colored, use 10 vol to deposit without lift",
+    "notes": "Do not go above 20 vol on this shade. 30 vol pushes the gold too warm and the base neutral can't hold the level."
+  },
+
+  "vs_comparison": {
+    "vs_shade_code": "4NG",
+    "when_this": "Use 4NNG when grey coverage is required (30%+) or hair is resistant.",
+    "when_other": "Use 4NG on virgin hair under 30% grey — same warmth, less opacity, slightly more natural fade."
+  },
+
+  "application_notes": [
+    "Grey coverage: 100% at 35 min. Do not under-process.",
+    "Lift: full Level 4, partial Level 5. Will not lift Level 3 or darker.",
+    "Fade: 4-6 weeks — warmer fade than ash shades because gold pigment is smaller.",
+    "Developer cap: 20 vol max. 30 vol shifts the tone too warm."
+  ],
+
+  "shade_faqs": [
+    {
+      "q": "Does 4NNG cover grey?",
+      "a": "Yes — 100% white coverage. The double-N (intense neutral) base is formulated specifically for full opacity on resistant white hair."
+    },
+    {
+      "q": "Can I use 4NNG on Level 2 hair?",
+      "a": "No. 4NNG can only deposit at its own level or lift one level up. On Level 2 it will barely register — you'd need to pre-lighten to a Level 3 base first."
+    },
+    {
+      "q": "Is 4NNG the same as 4G?",
+      "a": "No. 4G in AGEbeautiful is a pure gold at Level 4. 4NNG is a neutral-gold — the N base keeps the warmth controlled. 4NNG covers grey; 4G does not."
+    }
+  ],
+
+  "last_verified": "2026-11-27",
+  "verified_by": null,
+  "difficulty": "intermediate"
+}

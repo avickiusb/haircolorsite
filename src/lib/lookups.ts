@@ -3,6 +3,8 @@ import convsData from '../data/shade_conversions.json';
 import confidenceData from '../data/shade_confidence.json';
 import brandLinesData from '../data/brand_lines.json';
 import rulesData from '../data/level_chemistry_rules.json';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 function deriveFormulaFamily(ft: string): string {
   if (!ft) return 'unknown';
@@ -113,4 +115,42 @@ export function getShadesByFamily(familySlug: string): any[] {
     if (cfg.tones.length === 0) return true;
     return cfg.tones.includes(s.primary_tone);
   });
+}
+
+// ---------------------------------------------------------------------------
+// Shade overrides — hand-authored content for the top-N shades.
+// Drop a JSON file into src/data/shade-overrides/{any}.json with a
+// "shade_id" field. That shade's page will use the override's
+// hero_commentary as the lead paragraph and replace 2 of the 4 generic
+// FAQs with the shade-specific ones. Files starting with "_" are skipped.
+// The EXAMPLE file lives outside the folder so it never renders.
+// ---------------------------------------------------------------------------
+const _overridesById: Map<string, any> = (() => {
+  const candidates = [
+    join(process.cwd(), 'src', 'data', 'shade-overrides'),
+    join(process.cwd(), 'site', 'src', 'data', 'shade-overrides'),
+  ];
+  const dir = candidates.find(d => existsSync(d));
+  if (!dir) return new Map();
+  const map = new Map<string, any>();
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json') || file.startsWith('_')) continue;
+    try {
+      const raw = readFileSync(join(dir, file), 'utf-8');
+      const data = JSON.parse(raw);
+      if (data && data.shade_id) map.set(data.shade_id, data);
+    } catch (e) {
+      console.warn(`[overrides] Skipped invalid file: ${file}`);
+    }
+  }
+  if (map.size > 0) {
+    console.log(`[overrides] Loaded ${map.size} shade override${map.size === 1 ? '' : 's'}`);
+  }
+  return map;
+})();
+
+export const overridesById = _overridesById;
+export const overridesCount = _overridesById.size;
+export function getOverride(shadeId: string): any | null {
+  return _overridesById.get(shadeId) || null;
 }
