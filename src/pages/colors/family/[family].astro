@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import AdSlot from '../../../components/AdSlot.astro';
-import { familyTitle } from '../../../lib/seo';
+import { familyTitle, familyMetaDescription } from '../../../lib/seo';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { COLOR_FAMILIES } from '../../../lib/families';
 import { getShadesByFamily } from '../../../lib/lookups';
@@ -106,7 +106,7 @@ const schema = [
   faqSchema(faqs),
 ];
 ---
-<Base title={familyTitle(family, familyShades.length)} description={family.shortDescription} canonical={canon} jsonLd={schema}>
+<Base title={familyTitle(family, familyShades.length)} description={familyMetaDescription(editorial, family.shortDescription)} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 

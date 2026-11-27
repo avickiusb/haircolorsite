@@ -4,6 +4,7 @@ import AdSlot from '../../../components/AdSlot.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { shades, brands } from '../../../lib/lookups';
 import { levelName, formulaShort } from '../../../lib/format';
+import { convertLineTitle } from '../../../lib/seo';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 import validPairsData from '../../../data/valid-pairs.json';
 
@@ -77,7 +78,7 @@ const schema = [
   faqSchema(faqs),
 ];
 ---
-<Base title={`${first.product_line} Conversions — Every Cross-Brand Chart`} description={`${destinationCount} verified cross-brand conversion charts for ${first.product_line} from ${brandName}. ${totalMatches} matched shade pairs.`} canonical={canon} jsonLd={schema}>
+<Base title={convertLineTitle(first.product_line)} description={`${destinationCount} verified cross-brand conversion charts for ${first.product_line} from ${brandName}. ${totalMatches} matched shade pairs.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 

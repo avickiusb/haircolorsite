@@ -233,19 +233,42 @@ export function brandTitle(b: string, n: number, lc: number): string {
   return truncate(candidates[0], 60);
 }
 
-// Chart: "X to Y conversion" is the searched phrase
+// Chart: inputs are full product_line names. Map through LINE_SHORT
+// so "Koleston Perfect ME+" becomes "Wella Koleston".
 export function chartTitle(a: string, b: string): string {
-  const aS = shortBrand(a);
-  const bS = shortBrand(b);
+  const aId = LINE_SHORT[a] || a;
+  const bId = LINE_SHORT[b] || b;
   const candidates = [
-    `${aS} to ${bS} Conversion: Shade Equivalents`,
-    `${aS} to ${bS} Conversion Chart`,
-    `${aS} to ${bS} Shade Equivalents`,
+    `${aId} to ${bId} Conversion Chart`,
+    `${aId} to ${bId} Conversion`,
+    `${aId} to ${bId} Shade Equivalents`,
   ];
   for (const c of candidates) {
     if (c.length <= 60) return c;
   }
   return truncate(candidates[0], 60);
+}
+
+// Convert line landing: the "X conversions" page for each source line.
+export function convertLineTitle(productLine: string): string {
+  const id = LINE_SHORT[productLine] || productLine;
+  const candidates = [
+    `${id} Conversions: Every Cross-Brand Chart`,
+    `${id} Cross-Brand Conversion Charts`,
+    `${id} Conversions`,
+  ];
+  for (const c of candidates) {
+    if (c.length <= 60) return c;
+  }
+  return truncate(candidates[0], 60);
+}
+
+// Family meta description: prefer the rich editorial over the thin shortDescription.
+export function familyMetaDescription(editorial: string, shortDesc: string): string {
+  if (editorial && editorial.length >= 100) {
+    return truncate(editorial, 158);
+  }
+  return truncate(shortDesc || '', 158);
 }
 
 // Guide: use the title as-is — it IS the search phrase. No filler suffix.
