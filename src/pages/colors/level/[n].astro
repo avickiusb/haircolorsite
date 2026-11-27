@@ -4,7 +4,7 @@ import AdSlot from '../../../components/AdSlot.astro';
 import { levelTitle } from '../../../lib/seo';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import Strand from '../../../components/Strand.astro';
-import { shades, chemistryRules } from '../../../lib/lookups';
+import { shades, chemistryRules, getLevelOverride } from '../../../lib/lookups';
 import { levelName, pluralize } from '../../../lib/format';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 
@@ -20,6 +20,7 @@ export function getStaticPaths() {
 }
 
 const { level } = Astro.props;
+const override = getLevelOverride(level);
 const levelShades = shades.filter((s) => Math.round(Number(s.level_numeric)) === level);
 const rule = chemistryRules.find((r) => r.level_id === level);
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
@@ -41,11 +42,15 @@ const crumbs = [
   { name: `Level ${level} — ${levelName(level).replace(/^Level \d+ — /, '')}` },
 ];
 
-const faqs = [
+const generatedFaqs = [
   { question: `What is Level ${level} hair color?`, answer: `Level ${level} hair is classified as ${levelName(level).replace(/^Level \d+ — /, '')}. When you lighten hair to Level ${level}, it exposes ${rule?.exposed_underlying_pigment?.toLowerCase() || 'underlying pigment'}. To neutralize it, you need ${rule?.neutralizing_base_required || 'the appropriate neutralizing base'}.` },
   { question: `How many Level ${level} shades exist?`, answer: `Our database contains ${levelShades.length} Level ${level} shades across ${brandCount} brands. They span ${sortedTones.length} tone families: ${sortedTones.map(([t, g]) => t + ' (' + g.length + ')').join(', ')}.` },
   { question: `Is Level ${level} blonde or brown?`, answer: level <= 3 ? `Level ${level} is in the darkest category — black or very dark brown. It's not considered blonde or a typical brown.` : level <= 5 ? `Level ${level} is a brown — specifically ${levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}. Light browns sit at Level 5.` : level <= 7 ? `Level ${level} sits between brown and blonde — dark blonde / light brown territory. It's often called "dirty blonde" at Level 7.` : `Level ${level} is a blonde — specifically ${levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}.` },
 ];
+
+const faqs = (override?.level_faqs && override.level_faqs.length)
+  ? [...override.level_faqs, ...generatedFaqs.slice(0, 2)]
+  : generatedFaqs;
 
 const schema = [
   collectionPageSchema(`Level ${level} Hair Color — ${levelName(level).replace(/^Level \d+ — /, '')}`, `Every Level ${level} shade across ${brandCount} brands.`, canon, levelShades.length),
@@ -88,6 +93,17 @@ const schema = [
       <h2>What is Level {level} hair color?</h2>
       <p>Level {level} is {levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}. When you lighten hair to Level {level}, it exposes {rule?.exposed_underlying_pigment?.toLowerCase() || 'underlying pigment'}. To neutralize it, you need {rule?.neutralizing_base_required || 'the appropriate neutralizing base'}. The {levelShades.length} shades below are grouped by tone family so you can compare across brands at the same level.</p>
     </div>
+
+    {override?.hero_commentary ? (
+      <section style="padding-top: 0 !important;">
+        <div class="answer-block">
+          <div class="eyebrow">Colorist notes on Level {level}</div>
+          {override.hero_commentary.split('\n\n').map((para: string) => (
+            <p style="margin-top: 12px;">{para}</p>
+          ))}
+        </div>
+      </section>
+    ) : null}
       </div>
 
       <section class="ink-section">
@@ -120,8 +136,27 @@ const schema = [
     
       </section>
 
-      <div class="wrap">
+      {override?.neutralizer_guide || override?.underlying_pigment_detail ? (
+        <section class="ink-section" style="background: var(--paper); color: var(--ink);">
+          <div class="wrap">
+            <div class="eyebrow" style="color: var(--sig);">Level {level} neutralizer guide</div>
+            <h2 style="color: var(--ink);">Matching the exact pigment at Level {level}</h2>
+            {override?.underlying_pigment_detail ? (
+              <p style="font-size: 17px; line-height: 1.7; color: var(--ink2); margin-top: 16px; max-width: 72ch;">{override.underlying_pigment_detail}</p>
+            ) : null}
+            {override?.neutralizer_guide ? (
+              <div style="margin-top: 24px; padding: 20px; border-left: 3px solid var(--sig); background: var(--card); border-radius: 6px;">
+                <div class="eyebrow" style="color: var(--sig);">Which neutralizers work</div>
+                {override.neutralizer_guide.split('\n\n').map((para: string) => (
+                  <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{para}</p>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
+      <div class="wrap">
 
     <section>
       <div class="section-head">
@@ -148,6 +183,37 @@ const schema = [
         </details>
       ))}
     </section>
+
+    {override?.best_toners && override.best_toners.length > 0 ? (
+      <section>
+        <div class="section-head">
+          <h2>Best Level {level} toners & shades</h2>
+          <span class="tag">{override.best_toners.length} picks</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px;">
+          {override.best_toners.map((t: any) => (
+            <div class="card" style="padding: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px;">
+                <div style="font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--ink);">{t.code}</div>
+                <span class="tag" style="font-size: 10px;">{t.brand}</span>
+              </div>
+              <div style="font-size: 13px; color: var(--mute); margin-bottom: 10px;">{t.line} {t.shade_name ? '· ' + t.shade_name : ''}</div>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{t.why}</p>
+            </div>
+          ))}
+        </div>
+        {override?.common_mistakes && override.common_mistakes.length > 0 ? (
+          <div class="warn-note" style="margin-top: 24px;">
+            <span class="label">Common mistakes</span>
+            <ul style="margin: 8px 0 0; padding-left: 20px;">
+              {override.common_mistakes.map((m: string) => (
+                <li style="margin-bottom: 6px; font-size: 14px; line-height: 1.6;">{m}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </section>
+    ) : null}
 
     <section class="faq">
       <h2>Frequently asked questions</h2>

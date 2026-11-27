@@ -154,3 +154,37 @@ export const overridesCount = _overridesById.size;
 export function getOverride(shadeId: string): any | null {
   return _overridesById.get(shadeId) || null;
 }
+
+// ---------------------------------------------------------------------------
+// Level overrides — hand-authored content per level (1-10).
+// Drop a JSON file into src/data/level-overrides/{n}.json with "level": N.
+// ---------------------------------------------------------------------------
+const _levelOverridesById: Map<number, any> = (() => {
+  const candidates = [
+    join(process.cwd(), 'src', 'data', 'level-overrides'),
+    join(process.cwd(), 'site', 'src', 'data', 'level-overrides'),
+  ];
+  const dir = candidates.find(d => existsSync(d));
+  if (!dir) return new Map();
+  const map = new Map<number, any>();
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json') || file.startsWith('_')) continue;
+    try {
+      const raw = readFileSync(join(dir, file), 'utf-8');
+      const data = JSON.parse(raw);
+      if (data && typeof data.level === 'number') map.set(data.level, data);
+    } catch (e) {
+      console.warn(`[level-overrides] Skipped invalid file: ${file}`);
+    }
+  }
+  if (map.size > 0) {
+    console.log(`[level-overrides] Loaded ${map.size} level override${map.size === 1 ? '' : 's'}`);
+  }
+  return map;
+})();
+
+export const levelOverridesById = _levelOverridesById;
+export const levelOverridesCount = _levelOverridesById.size;
+export function getLevelOverride(level: number): any | null {
+  return _levelOverridesById.get(level) || null;
+}
