@@ -347,6 +347,24 @@ const markerPos = (levelNum / 10) * 100;
         </div>
       ) : null}
     </section>
+
+      {override?.vs_comparison?.vs_shade_code ? (
+        <section>
+          <div class="section-head">
+            <h2>When to use {shade.shade_code} vs {override.vs_comparison.vs_shade_code}</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="card" style="padding: 20px; border-left: 3px solid var(--ok);">
+              <div class="eyebrow" style="color: var(--ok);">Choose {shade.shade_code}</div>
+              <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{override.vs_comparison.when_this}</p>
+            </div>
+            <div class="card" style="padding: 20px; border-left: 3px solid var(--sig);">
+              <div class="eyebrow" style="color: var(--sig);">Choose {override.vs_comparison.vs_shade_code}</div>
+              <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{override.vs_comparison.when_other}</p>
+            </div>
+          </div>
+        </section>
+      ) : null}
       </div>
 
             <AdSlot id="shade-after-answer" />
@@ -417,6 +435,17 @@ const markerPos = (levelNum / 10) * 100;
         </div>
       </div>
 
+      {override?.mixing_formula ? (
+        <div class="card" style="margin-top: 20px; padding: clamp(20px, 3vw, 28px); border: 1.5px solid var(--sig); background: var(--paper);">
+          <div class="eyebrow" style="color: var(--sig);">Shade-specific formula</div>
+          <h3 style="font-size: 18px; margin: 6px 0 14px;">Exact mixing for {shade.shade_code}</h3>
+          {override.mixing_formula.standard ? <p style="margin: 0 0 10px; font-size: 15px; line-height: 1.65;"><strong style="color: var(--ink);">Standard mix:</strong> {override.mixing_formula.standard}</p> : null}
+          {override.mixing_formula.full_grey ? <p style="margin: 0 0 10px; font-size: 15px; line-height: 1.65;"><strong style="color: var(--ink);">Full grey coverage:</strong> {override.mixing_formula.full_grey}</p> : null}
+          {override.mixing_formula.lower_lift ? <p style="margin: 0 0 10px; font-size: 15px; line-height: 1.65;"><strong style="color: var(--ink);">Lower lift variant:</strong> {override.mixing_formula.lower_lift}</p> : null}
+          {override.mixing_formula.notes ? <p style="margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink2); font-style: italic; line-height: 1.6;">{override.mixing_formula.notes}</p> : null}
+        </div>
+      ) : null}
+
       <div class="card-emph" style="margin-top: 20px; padding: clamp(20px, 3vw, 28px);">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;" class="mix-calculator">
           <div>
@@ -474,6 +503,19 @@ const markerPos = (levelNum / 10) * 100;
             </a>
           ))}
         </div>
+      </section>
+    ) : null}
+
+    {override?.application_notes && override.application_notes.length > 0 ? (
+      <section>
+        <div class="section-head">
+          <h2>Application notes for {shade.shade_code}</h2>
+        </div>
+        <ul style="margin-top: 16px; padding-left: 22px; display: grid; gap: 12px;">
+          {override.application_notes.map((note: string) => (
+            <li style="font-size: 15px; line-height: 1.65; color: var(--ink2);">{note}</li>
+          ))}
+        </ul>
       </section>
     ) : null}
 
