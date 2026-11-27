@@ -1,18 +1,18 @@
 {
   "titleSuffix": "",
   "patterns": {
-    "shade": "{code} {name} Dupes and Equivalents ({brand})",
-    "line": "{line} Shade Chart: {n} Shades Cross-Referenced",
-    "family": "{family} Hair Color: {n} Shades Ranked by Level",
-    "level": "Level {level} Hair Color: Every Brand, One Chart",
-    "levelTone": "Level {level} {tone} Hair Color: {n} Shades",
-    "brand": "{brand} Hair Color: {n} Shades Across {lines} Lines",
-    "chart": "{brandA} to {brandB}: Full Conversion Chart",
-    "guide": "{title}"
+    "shade": "{lineId} {code} {name}: Dupes",
+    "line": "{lineId}: {n} Shades & Color Chart",
+    "family": "{family} Hair Color: {n} Shades Across {brands} Brands",
+    "level": "Level {level} Hair Color: Underlying Pigment & Toners",
+    "levelTone": "Level {level} {tone} Hair: {n} Shades & Toner Match",
+    "brand": "{brand} Color Chart: {n} Shades, {lines} Lines",
+    "chart": "{brandA} to {brandB}: Shade Conversion Chart",
+    "guide": "{title}: Guide & Formula Tips"
   },
   "descriptions": {
-    "shade": "{n} verified cross-brand dupes for {brand} {code} {name}. Ranked by level, tone, and formula chemistry with mixing warnings and buy links.",
-    "line": "{line} has verified equivalents in {nDest} other product lines. Full shade chart with cross-brand references, formula specs, and mixing warnings.",
+    "shade": "{n} verified cross-brand dupes for {lineId} {code} {name}, a Level {level} {tone} shade. See mixing ratios, closest equivalents, and buy options.",
+    "line": "{line} has {n} shades with verified equivalents in {nDest} other product lines. Full shade chart with cross-brand references, formula specs, and mixing warnings.",
     "family": "{n} {family} shades across {brands} brands. Ranked by level from {levelMin} to {levelMax} with the formula chemistry of each sub-family explained.",
     "level": "Every Level {level} shade across {brands} brands. Filtered by tone with formula type, developer requirements, and cross-brand equivalents.",
     "levelTone": "{n} Level {level} {tone} shades across {brands} brands. Compare formulas side by side plus the chemistry of why {tone} works at this level.",
