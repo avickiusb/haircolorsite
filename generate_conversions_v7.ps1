@@ -319,6 +319,11 @@ foreach ($s in $shades) {
 
 $conversions | ConvertTo-Json -Depth 10 | Out-File $convPath -Encoding UTF8
 
+# Auto-copy to Astro src so npm run build never picks up stale conversions
+$srcConvPath = "C:\Users\Holla\Downloads\haircolorsite\src\data\shade_conversions.json"
+Copy-Item -LiteralPath $convPath -Destination $srcConvPath -Force
+Write-Host "Copied shade_conversions.json -> src/data/" -ForegroundColor Green
+
 Write-Host "`n========== V7 COMPLETE ==========" -ForegroundColor Cyan
 Write-Host ("Total links:            {0,6}" -f $totalLinks)
 Write-Host ("Empty shades:           {0,6}" -f $emptyShades)
