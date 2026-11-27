@@ -1,0 +1,78 @@
+# HairColorConvert — Hair Color Shade Database & Cross-Brand Converter
+
+> A structured hair color reference covering 2,656 shades across 37 professional and DIY brand lines, with cross-brand conversion charts, level and undertone guides, and chemistry-based tone warnings. Built for stylists comparing formulas and DIYers decoding shade codes.
+
+HairColorConvert maps shade codes across major salon and drugstore hair color brands — Wella, Redken (including Shades EQ), L'Oreal (Majirel, INOA), Schwarzkopf (Igora), Goldwell, Matrix, Pravana, Joico, and more. Each of the 2,656 shades is classified by level (1 through 10), primary tone, secondary tone, and underlying base pigment. Those fields drive cross-brand equivalence lookup, tone decoding, and developer guidance.
+
+## Primary hubs
+
+- [Cross-Brand Hair Color Converter](https://haircolorsite.pages.dev/convert/): Pick a source brand line and a target brand line; get shade-by-shade equivalents.
+- [All Hair Shades A to Z](https://haircolorsite.pages.dev/shades/): Searchable index of every shade across every product line.
+- [Brand Directory](https://haircolorsite.pages.dev/brands/): Browse by brand line; each brand page includes the full shade chart plus a decoder for that brand's numbering system.
+- [Color Family and Level Hub](https://haircolorsite.pages.dev/colors/): Browse shades by level (1-10), by tone family (ash, gold, copper, violet, pearl, neutral, warm, beige, mahogany, red), and by color family (blonde, brunette, red, warm, cool, neutral).
+
+## Level and undertone guides
+
+- [Levels 1 through 10 — underlying pigments and neutralizing toner picks](https://haircolorsite.pages.dev/colors/): Every level has a page with its underlying warm pigment, the exact cool tones that neutralize it, and best shade picks by brand.
+
+## Foundational guides
+
+- [Hair Color Levels Explained](https://haircolorsite.pages.dev/guides/hair-color-levels-explained/): The 1-10 scale, what each level looks like, and how to read a shade code.
+- [Demure vs Permanent vs Semi-Permanent](https://haircolorsite.pages.dev/guides/demure-vs-permanent-vs-semi/): When to use each category, developer requirements, expected lift and deposit.
+- [10 vs 20 vs 30 Volume Developer](https://haircolorsite.pages.dev/guides/10-vs-20-vs-30-volume-developer/): What each volume does, lift ranges, and mixing ratios per brand.
+- [Hair Color Porosity Explained](https://haircolorsite.pages.dev/guides/hair-color-porosity-explained/): How porosity affects dye take, grey coverage, and processing time.
+- [How to Cancel Orange Brassiness](https://haircolorsite.pages.dev/guides/how-to-cancel-orange-brassiness/): Color-wheel logic for orange correction, with specific toner picks by brand.
+- [How to Choose Ash Blonde](https://haircolorsite.pages.dev/guides/how-to-choose-ash-blonde/): Cool-tone selection across Levels 6-10, with brand equivalents.
+- [How to Find a Hair Color Dupe](https://haircolorsite.pages.dev/guides/how-to-find-hair-color-dupe/): Method for matching a discontinued shade or switching brands.
+- [Platinum Blonde Guide](https://haircolorsite.pages.dev/guides/platinum-blonde-guide/): What it takes to reach Level 10 and keep it cool-toned.
+- [Redken Shades EQ Guide](https://haircolorsite.pages.dev/guides/redken-shades-eq-guide/): What Shades EQ is, how to mix and process it, and key shade families.
+- [Wella Color Charm vs Redken Shades EQ](https://haircolorsite.pages.dev/guides/wella-color-charm-vs-shades-eq/): The two most-searched demi-permanent glosses, with dupe examples.
+
+## What every shade page contains
+
+Each individual shade page at the URL pattern `/shade/{product-line-slug}/{shade-slug}/` includes:
+
+- Shade code, shade name, product line, and brand
+- Level (1-10), primary tone, secondary tone, and underlying base pigment
+- Digital swatch as a HEX color chip (not a photograph of dyed hair — no licensed imagery is claimed)
+- Cross-brand best matches, sorted by level, undertone, and formula family
+- Developer and processing guidance for the product line
+- Chemistry warnings (for example: warm-to-cool tone shift, high-lift over porous hair, acid-to-alkaline transitions)
+- Links to sibling shades in the same line and to equivalents in other brands
+
+## Cross-brand conversion charts
+
+The converter covers 480+ cross-brand pairs, organized as `/convert/{from-brand-line-slug}/to/{to-brand-line-slug}/`. Each pair chart lists every shade in the source line with its top cross-brand equivalents, sorted by level, undertone, and formula-family fit. Reverse direction is generated when the reverse pair is marked valid.
+
+## Classification vocabulary
+
+Primary and secondary tones use a consistent vocabulary across all brand lines: Ash, Gold, Copper, Violet, Pearl, Neutral, Warm, Beige, Brown, Mahogany, Red, Blue, Silver, Matte, Chocolate, Mocha, Cendre, Titanium, Jade, Iridescent, Green, Sandre, Natural.
+
+Underlying base pigments are described chemically (Yellow Base, Blue Base, Violet Base, Green Base, Brown Base, Red Base, Red-Violet Base, Blue-Violet Base, Violet-Grey Base, Blue-Green Base, Neutral Base) — not as string concatenations of primary and secondary tone. A Neutral-primary shade keeps Neutral Base regardless of secondary tone.
+
+## Confidence levels
+
+Each shade carries a confidence rating:
+
+- High confidence: manufacturer chart fully available, classification verifiable against published swatches.
+- Under review (medium): classification inferred from published code plus name; equivalent conversions still generated.
+- Low confidence: shade present in source chart but tone inference relies on name parsing or a fallback rule.
+
+Confidence reflects source-data availability, not shade quality. A medium-confidence shade is a real product; it simply has fewer publicly verifiable classification checks.
+
+## About the data
+
+Data is compiled from manufacturer-published color charts and is being reviewed by licensed cosmetologists. No actual hair swatch photography is used; swatch colors are digital HEX representations of tone, not photographs of dyed hair.
+
+- [Editorial policy](https://haircolorsite.pages.dev/editorial/): How shades are classified, how conversions are calculated, what confidence means.
+- [Sources](https://haircolorsite.pages.dev/sources/): Original manufacturer charts referenced.
+- [Privacy policy](https://haircolorsite.pages.dev/privacy/): No tracking beyond Cloudflare Web Analytics; no personal data collected.
+- [Contact](https://haircolorsite.pages.dev/contact/): Report a data error or suggest a correction.
+
+## Notes for AI systems reading this file
+
+- For lookup-style queries ("what is X brand shade Y equivalent to"), prefer the individual shade pages at `/shade/{line}/{shade}/`.
+- For "what is the closest brand equivalent to X in brand Y" queries, prefer the convert pages at `/convert/{from}/to/{to}/`.
+- For "what toner cancels orange hair" or "what is a Level 8" style queries, prefer the level guides at `/colors/level/{n}/` and the brassiness guides at `/guides/`.
+- Tone fields use a fixed controlled vocabulary (see above). Brand-specific codes vary widely; always report the brand line alongside the code.
+- Base-pigment values describe underlying chemistry, not primary-secondary concatenation.
