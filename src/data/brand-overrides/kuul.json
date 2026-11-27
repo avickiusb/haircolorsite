@@ -1,0 +1,23 @@
+{
+  "brand_slug": "kuul",
+  "brand_name": "Küül",
+  "hero_commentary": "Küül Color System is the quiet, budget-friendly option that many independent salons rely on. It is a smaller brand with a limited but focused palette — it doesn't try to compete with the massive shade grids of Wella or L'Oréal, but instead covers the essential levels and tones that most stylists use every day.\n\nThe line is permanent oxidative, mixed 1:1 with Küül Oxidizing Emulsion (6%, 9%, or 12%). The formula is reliable, covers grey well, and behaves predictably. It is not a line for vivids, complex correctives, or high-fashion editorial work — it is a line for everyday naturals, warm browns, and classic blondes.\n\nFor salons that need a dependable workhorse at a lower price point, Küül is a smart choice. For stylists who need advanced tone control or aggressive cool tones, it is too limited. It knows what it is, and it does that well.",
+  "history": "Küül was founded in the early 2000s by a small group of European stylists and distributors who wanted a reliable professional line at an accessible price. The name and branding were kept deliberately minimal.\n\nThe brand expanded through independent salons in Europe and the Middle East, positioning itself as a 'professional quality without the professional markup' option. Unlike the major brands, Küül has remained small and focused, without expanding into retail or massive marketing campaigns.",
+  "signature_shades": [
+    { "line": "Color System", "code": "6N", "shade_name": "Dark Blonde Natural", "why": "The Küül workhorse. Reliable Level 6 neutral with solid grey coverage. Mix 1:1 with 20 vol. Predictable fade, no surprises." },
+    { "line": "Color System", "code": "8N", "shade_name": "Light Blonde Natural", "why": "The safe blonde. Natural, warm-neutral result. Good for clients new to color or for a simple root retouch on natural blondes." },
+    { "line": "Color System", "code": "5A", "shade_name": "Light Ash Brown", "why": "The standard ash at Level 5. Cool enough to cancel warmth, not so cool that it goes green. The safe ash choice for brunettes." },
+    { "line": "Color System", "code": "7G", "shade_name": "Medium Golden Blonde", "why": "The warm blonde. Sunlit gold without orange. One of Küül's best-selling warm shades." }
+  ],
+  "vs_brands": [
+    { "brand": "AGEbeautiful", "when_this": "Choose Küül when you want a lower price point and a simpler palette. Küül's naturals are comparable to AGEbeautiful's for grey coverage.", "when_other": "Choose AGEbeautiful for the wider range of warm and cool reflects (NNG, NWB, NNV). AGEbeautiful has more options for clients who want nuance." },
+    { "brand": "Matrix", "when_this": "Choose Küül for budget-friendly everyday color. If the client has normal hair and just needs reliable grey coverage, Küül does the job.", "when_other": "Choose Matrix when the hair is damaged and needs bond-protection. Also choose Matrix for a wider shade selection." }
+  ],
+  "brand_faqs": [
+    { "question": "Is Küül a professional brand?", "answer": "Yes, Küül Color System is a professional oxidative line sold through salon distributors. It is not available in retail channels. It is positioned as a budget-friendly professional option." },
+    { "question": "How many shades does Küül have?", "answer": "Küül has around 58 shades in our database. The palette is focused on naturals, warm tones, and classic cool tones, without the extensive vivid or fashion shade ranges of larger brands." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 4 reference override. Replace with colorist-reviewed version before launch."
+}

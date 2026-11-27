@@ -1,0 +1,23 @@
+{
+  "brand_slug": "alfaparf-milano",
+  "brand_name": "Alfaparf Milano",
+  "hero_commentary": "Alfaparf Milano's Evolution of the Color is the Italian answer to precise tone control. What sets it apart is the two-digit secondary tone system. Where most brands give you one digit for the secondary tone (e.g., 7.1 for Ash, 7.4 for Copper), Alfaparf gives you two (e.g., 7.32, 7.15). This allows for micro-adjustments that other brands simply cannot match — you can dial in the exact warmth, coolness, or intensity of a reflect without having to mix two separate tubes.\n\nThe pigment itself is heavily Italian — rich, dimensional, and warm-leaning. Even the cool tones in Alfaparf have a certain warmth to them, which makes them exceptionally flattering on Mediterranean skin tones. But this warmth is also a limitation: if a client wants an ultra-cold, matte ash blonde, Alfaparf's cool tones will not get you there. They are too dimensional, too rich.\n\nAlfaparf is a premium salon brand. It is not cheap, and it is not available in retail. But for stylists who want maximum control over the exact nuance of a tone, it is one of the most capable lines in the professional market.",
+  "history": "Alfaparf Milano was founded in 1980 in Milan, Italy, by a group of stylists and chemists who wanted to create a professional hair care line that prioritized hair health and environmental sustainability. The company was an early adopter of eco-friendly manufacturing practices.\n\nThe Evolution of the Color line was launched in the late 1990s and quickly became popular in Italian and European salons. Alfaparf expanded into the US market in the 2000s, positioning itself as a premium salon-exclusive brand. It remains an independent company, not owned by any of the major multinational beauty conglomerates.",
+  "signature_shades": [
+    { "line": "Evolution of the Color", "code": "7.1", "shade_name": "Medium Blonde Ash", "why": "The classic ash at Level 7. The Alfaparf version is slightly warmer than Wella's /1, which makes it more forgiving on porous hair. Excellent for natural ash blondes that don't look flat." },
+    { "line": "Evolution of the Color", "code": "6.0", "shade_name": "Dark Blonde Natural", "why": "The safe neutral. Predictable, excellent grey coverage, natural fade. Mixes 1:1 with Alfaparf Oxid'o 20 vol." },
+    { "line": "Evolution of the Color", "code": "8.32", "shade_name": "Light Blonde Golden Iridescent", "why": "The two-digit tone system in action. A warm, sunlit blonde with a hint of iridescent violet to keep it from being too yellow. One of Alfaparf's most nuanced shades." },
+    { "line": "Evolution of the Color", "code": "9.1", "shade_name": "Very Light Blonde Ash", "why": "The ash at Level 9. Softer and richer than most competitors' ash at this level, which makes it better for clients who want cool but not grey." }
+  ],
+  "vs_brands": [
+    { "brand": "L'Oreal", "when_this": "Choose Alfaparf when you need nuanced tone control (the two-digit system) and a richer, more dimensional result. Alfaparf's warm tones are exceptional.", "when_other": "Choose L'Oréal for maximum grey coverage and for ultra-cold ash tones. Majirel and INOA outperform Alfaparf on resistant grey and on very cool blondes." },
+    { "brand": "Schwarzkopf", "when_this": "Choose Alfaparf for warm, dimensional blondes and brunettes where the client wants a rich, flattering result. Alfaparf's golds and coppers are more nuanced than Igora's.", "when_other": "Choose Schwarzkopf for ultra-cool, matte, or editorial tones. Igora Royal's 1-series and 3-series are flatter and colder than anything Alfaparf produces." }
+  ],
+  "brand_faqs": [
+    { "question": "What does the two-digit secondary tone mean in Alfaparf?", "answer": "The first number after the dot is the primary tone, and the second number is a modifier. So 7.32 is Level 7, primary tone 3 (Gold), with a 2 (Iridescent) modifier. This allows finer control over the exact warmth or coolness of the shade." },
+    { "question": "Is Alfaparf Evolution of the Color a permanent?", "answer": "Yes. It is a permanent oxidative color that lifts and deposits. Mix 1:1 with Alfaparf Oxid'o developer (10, 20, 30, or 40 vol depending on the goal)." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 4 reference override. Replace with colorist-reviewed version before launch."
+}

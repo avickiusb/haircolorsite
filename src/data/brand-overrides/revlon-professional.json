@@ -1,0 +1,23 @@
+{
+  "brand_slug": "revlon-professional",
+  "brand_name": "Revlon Professional",
+  "hero_commentary": "Revlonissimo Colorsmetique is the professional color line from the Revlon empire, and it carries the brand's signature characteristic: high creaminess. The formulas are exceptionally smooth, which makes them easy to apply and ensures they don't drip, even on vertical sections. For stylists who value speed and precision in application, Revlonissimo is a favorite.\n\nThe tone system uses L'Oréal-style dot notation (.1, .2, .3, etc.), which makes it immediately accessible to stylists trained on Majirel or INOA. The palette is vast — over 110 shades in our database — and includes a wide range of cool, warm, and intense reflects. Revlonissimo is particularly strong in the coppers and reds; the high-creaminess base makes those warm pigments incredibly vibrant and dimensional.\n\nOne thing to watch: Revlonissimo is formulated to be mixed 1:1.5 with its specific oxidant. Using a standard 1:1 ratio will result in a thicker consistency that is harder to work with and may not process evenly.",
+  "history": "Revlon was founded in 1932 by Charles and Joseph Revson, along with chemist Charles Lachman. They invented a revolutionary nail polish that used pigments instead of dyes, which gave it a much wider color range. The company quickly expanded into cosmetics and hair care.\n\nRevlon Professional was established as a separate division to focus on salon-only products. Revlonissimo Colorsmetique became one of the flagship lines in the 1980s and 1990s, heavily used in Latin America and Europe. While Revlon's consumer division faced financial difficulties in the 2000s, the professional division remained strong and profitable, continuing to produce one of the most extensive professional color lines on the market.",
+  "signature_shades": [
+    { "line": "Revlonissimo Colorsmetique", "code": "6.0", "shade_name": "Dark Blonde Natural", "why": "The standard neutral. Excellent grey coverage, predictable fade, high creaminess for easy application. Mix 1:1.5 with 20 vol." },
+    { "line": "Revlonissimo Colorsmetique", "code": "7.43", "shade_name": "Medium Blonde Copper Golden", "why": "The benchmark warm blonde. Rich, dimensional copper-gold that reads sunlit and expensive. One of the most requested warm shades in the Revlon line." },
+    { "line": "Revlonissimo Colorsmetique", "code": "5.0", "shade_name": "Light Brown Natural", "why": "The safe brown at Level 5. Covers grey beautifully, natural result, no unwanted warmth. The workhorse for brunette retouches." },
+    { "line": "Revlonissimo Colorsmetique", "code": "9.1", "shade_name": "Very Light Ash Blonde", "why": "The cool blonde. Less aggressive than Schwarzkopf or Wella ash, but reliable and gentle. Best on pre-lightened Level 9 hair with 20 vol." }
+  ],
+  "vs_brands": [
+    { "brand": "L'Oreal", "when_this": "Choose Revlon when the client wants a warmer, richer, more dimensional result. Revlon's coppers and reds are exceptionally vibrant. Also choose Revlon for the ease of application — the creaminess is unmatched.", "when_other": "Choose L'Oréal for extreme precision cool tones and for INOA's oil-based formula. L'Oréal's cool ash range is colder and flatter than Revlon's." },
+    { "brand": "Wella", "when_this": "Choose Revlon for warm browns and coppers where you want the high-pigment cream base. Also choose Revlon if the client's hair is prone to drying out — the creaminess of Revlonissimo is gentler.", "when_other": "Choose Wella for precise neutrals and cool tones. Koleston Perfect ME+ handles grey and ash more cleanly than Revlonissimo." }
+  ],
+  "brand_faqs": [
+    { "question": "What is the mixing ratio for Revlonissimo Colorsmetique?", "answer": "Mix 1:1.5 with Revlon Professional Oxidant. For example, 30ml color to 45ml developer. Do not use a 1:1 ratio — the formula is designed for the 1:1.5 ratio for optimal consistency and processing." },
+    { "question": "Is Revlonissimo Colorsmetique a permanent color?", "answer": "Yes. It is a permanent oxidative color that lifts, deposits, and covers grey. It requires developer (6%, 9%, or 12% depending on the goal)." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 4 reference override. Replace with colorist-reviewed version before launch."
+}

@@ -1,0 +1,23 @@
+{
+  "brand_slug": "salerm",
+  "brand_name": "Salerm",
+  "hero_commentary": "Salermvison is a Spanish professional line that quietly outperforms its price point. The standout feature is its level range — Salerm offers the full spectrum from Level 1 all the way to Level 12, which is rare even among premium brands. For stylists who need to lift past Level 10 or deal with clients who want an ultra-light platinum blonde, Salerm has shades that most brands don't make.\n\nThe line uses L'Oréal-style dot notation, making it easy for stylists trained on Majirel to transition. However, Salerm's pigment density is slightly lower than L'Oréal's, which makes it a bit more forgiving on the scalp but slightly less effective at 100% grey coverage on the most resistant white hair. For clients with normal-to-medium grey, Salerm performs beautifully. For 100% resistant grey, you may need to drop the developer volume or extend processing time.\n\nSalerm is heavily used in Spain, Portugal, and Latin America. It is a salon-only brand, not available in US retail channels, which means it's typically found in independent salons or specialized import channels.",
+  "history": "Salerm Cosmetics was founded in Barcelona, Spain, in 1954. The company built its reputation on professional hair care products, particularly shampoos and masks, before expanding into color. The 'Salermvison' color line was developed in the 1980s as a professional-only permanent oxidative range.\n\nSalerm has remained a family-owned business, resisting acquisition by the larger multinationals (L'Oréal, Henkel, Kao). This independence has allowed it to keep manufacturing in Spain and maintain its focus on the European and Latin American markets. Today, Salermvison is still one of the most popular professional color lines in Spain.",
+  "signature_shades": [
+    { "line": "Salermvison", "code": "7.1", "shade_name": "Medium Ash Blonde", "why": "The Salerm ash workhorse. A clean Level 7 ash that cancels orange without going flat. Mix 1:1.5 with 20 vol. Slightly gentler than L'Oréal's 7.1, which makes it better for sensitive scalps." },
+    { "line": "Salermvison", "code": "6.0", "shade_name": "Dark Blonde Natural", "why": "The safe neutral at Level 6. Covers grey well, fades predictably, no purple cast. The standard root retouch shade in Spanish salons." },
+    { "line": "Salermvison", "code": "11.1", "shade_name": "Platinum Ash Blonde", "why": "Salerm's signature ultra-light. Level 11 ash blonde — one of the few professional shades that goes beyond Level 10 without being a dedicated high-lift line. Requires 40 vol and a pre-lightened base to show cleanly." },
+    { "line": "Salermvison", "code": "5.3", "shade_name": "Light Brown Golden", "why": "Warm, sunlit brown. The 5.3 is one of Salerm's best warm tones — dimensional gold without orange. Excellent on Mediterranean hair types." }
+  ],
+  "vs_brands": [
+    { "brand": "L'Oreal", "when_this": "Choose Salerm when you want the L'Oréal dot-notation system at a lower price point, or when you need Level 11-12 shades that L'Oréal doesn't offer outside its dedicated Blond Studio line.", "when_other": "Choose L'Oréal when you need maximum pigment density for resistant grey, or when the client has a sensitive scalp and needs INOA's oil-based formula." },
+    { "brand": "Revlon Professional", "when_this": "Choose Salerm for the wider level range and gentler formulation. Salerm's Level 11-12 options make it the better tool for ultra-light blondes.", "when_other": "Choose Revlon when you need stronger grey coverage or a more extensive tone selection. Revlonissimo has a wider shade range at the mid-levels." }
+  ],
+  "brand_faqs": [
+    { "question": "Does Salerm make a Level 11 or 12?", "answer": "Yes. Unlike most mainstream professional brands that stop at Level 10, Salermvison includes Level 11 (Platinum) and Level 12 (Ultra-Platinum). These require 40 vol developer and a pre-lightened base to show correctly." },
+    { "question": "How do I mix Salermvison color?", "answer": "Salerm mixes 1:1.5 with Salerm Vison Oxidant. Use 6%, 9%, or 12% (20, 30, or 40 vol) depending on lift requirement. Always follow the manufacturer's processing time, usually 35 minutes." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 4 reference override. Replace with colorist-reviewed version before launch."
+}
