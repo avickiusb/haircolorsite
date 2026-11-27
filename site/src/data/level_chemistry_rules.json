@@ -1,0 +1,74 @@
+[
+    {
+        "level_id":  1,
+        "level_name":  "Level 1 — Black",
+        "exposed_underlying_pigment":  "Minimal — black with red undertone",
+        "neutralizing_base_required":  "Blue-Green or Blue-Ash to neutralize residual red"
+    },
+    {
+        "level_id":  2,
+        "level_name":  "Level 2 — Very Dark Brown",
+        "exposed_underlying_pigment":  "Red",
+        "neutralizing_base_required":  "Blue-Green or Blue-Ash to cancel red"
+    },
+    {
+        "level_id":  3,
+        "level_name":  "Level 3 — Dark Brown",
+        "exposed_underlying_pigment":  "Red",
+        "neutralizing_base_required":  "Blue-Ash (.1 / A) to cancel red"
+    },
+    {
+        "level_id":  4,
+        "level_name":  "Level 4 — Medium Brown",
+        "exposed_underlying_pigment":  "Red-Orange",
+        "neutralizing_base_required":  "Blue-Green (Ash-Matte) to cancel red-orange"
+    },
+    {
+        "level_id":  5,
+        "level_name":  "Level 5 — Light Brown",
+        "exposed_underlying_pigment":  "Orange-Red",
+        "neutralizing_base_required":  "Blue-Ash to cancel orange-red"
+    },
+    {
+        "level_id":  6,
+        "level_name":  "Level 6 — Dark Blonde",
+        "exposed_underlying_pigment":  "Orange",
+        "neutralizing_base_required":  "Blue-Ash (.1 / A) to cancel orange"
+    },
+    {
+        "level_id":  7,
+        "level_name":  "Level 7 — Medium Blonde",
+        "exposed_underlying_pigment":  "Orange-Gold",
+        "neutralizing_base_required":  "Blue-Violet (.1 /.2 / A / V) to cancel orange-gold"
+    },
+    {
+        "level_id":  8,
+        "level_name":  "Level 8 — Light Blonde",
+        "exposed_underlying_pigment":  "Yellow-Gold",
+        "neutralizing_base_required":  "Violet (.2 / P / V) to cancel yellow"
+    },
+    {
+        "level_id":  9,
+        "level_name":  "Level 9 — Very Light Blonde",
+        "exposed_underlying_pigment":  "Yellow",
+        "neutralizing_base_required":  "Violet (.2 / V) to cancel yellow"
+    },
+    {
+        "level_id":  10,
+        "level_name":  "Level 10 — Lightest Blonde",
+        "exposed_underlying_pigment":  "Pale Yellow",
+        "neutralizing_base_required":  "Violet-Pearl (.2 / P / V) to cancel pale yellow"
+    },
+    {
+        "level_id":  11,
+        "level_name":  "Level 11 — Platinum",
+        "exposed_underlying_pigment":  "Very Pale Yellow (manufacturer high-lift series - not a natural hair level)",
+        "neutralizing_base_required":  "Violet-Pearl toner only; high-lift 11-series lifts natural 6-8 to 9-10 with 30-40 vol developer - never apply to pre-lightened 11 hair"
+    },
+    {
+        "level_id":  12,
+        "level_name":  "Level 12 — Ultra Blonde",
+        "exposed_underlying_pigment":  "Near-White (manufacturer high-lift series - not a natural hair level)",
+        "neutralizing_base_required":  "Violet, Pearl, or Silver toner only; high-lift 12-series lifts natural 6-8 to 9-10 with 30-40 vol developer - never apply to pre-lightened 12 hair"
+    }
+]

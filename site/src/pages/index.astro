@@ -1,0 +1,389 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { shades } from '../lib/lookups';
+import { websiteSchema } from '../lib/schema';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+
+const levelColors = ['#18120F','#261A14','#3A281C','#573C2A','#745236','#936A45','#B08A5A','#CCA96F','#E2C98D','#F0E0B0'];
+const toneTints = [
+  { name: 'Ash', slug: 'ash', color: '#7F9097', strength: 0.30 },
+  { name: 'Neutral', slug: 'neutral', color: '#8A7A68', strength: 0.05 },
+  { name: 'Gold', slug: 'gold', color: '#D2A43C', strength: 0.30 },
+  { name: 'Copper', slug: 'copper', color: '#B5562A', strength: 0.34 },
+  { name: 'Violet', slug: 'violet', color: '#9684B6', strength: 0.26 },
+  { name: 'Red', slug: 'red', color: '#9B2D2A', strength: 0.34 },
+];
+
+function hexToRgb(hex: string) {
+  return [parseInt(hex.slice(1,3), 16), parseInt(hex.slice(3,5), 16), parseInt(hex.slice(5,7), 16)];
+}
+function rgbToHex(r: number, g: number, b: number) {
+  const clamp = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+  return '#' + [clamp(r), clamp(g), clamp(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function mixHex(a: string, b: string, t: number) {
+  const [r1, g1, b1] = hexToRgb(a);
+  const [r2, g2, b2] = hexToRgb(b);
+  return rgbToHex(r1 + (r2-r1)*t, g1 + (g2-g1)*t, b1 + (b2-b1)*t);
+}
+
+const toneMapping: Record<string, string> = {
+  'Ash': 'ash', 'Cendre': 'ash', 'Silver': 'ash', 'Titanium': 'ash', 'Matte': 'ash',
+  'Neutral': 'neutral', 'Natural': 'neutral', 'Grey': 'neutral', 'Brown': 'neutral', 'Chocolate': 'neutral', 'Mocha': 'neutral',
+  'Gold': 'gold', 'Beige': 'gold', 'Warm': 'gold',
+  'Copper': 'copper', 'Orange': 'copper',
+  'Violet': 'violet', 'Pearl': 'violet', 'Iridescent': 'violet',
+  'Red': 'red', 'Mahogany': 'red',
+};
+
+const comboCounts: Record<string, number> = {};
+for (const s of shades) {
+  const lv = Math.round(Number(s.level_numeric));
+  const tone = toneMapping[s.primary_tone];
+  if (!tone) continue;
+  const key = `${lv}-${tone}`;
+  comboCounts[key] = (comboCounts[key] || 0) + 1;
+}
+
+const gridCells: any[] = [];
+for (let lv = 10; lv >= 1; lv--) {
+  gridCells.push({ kind: 'label', level: lv });
+  for (const t of toneTints) {
+    const base = levelColors[lv - 1];
+    const strength = t.strength * (lv <= 3 ? 0.45 : 1);
+    const color = mixHex(base, t.color, strength);
+    const count = comboCounts[`${lv}-${t.slug}`] || 0;
+    const isValid = count >= 3;
+    gridCells.push({
+      kind: 'cell',
+      level: lv,
+      tone: t.slug,
+      href: isValid ? `/colors/level-${lv}-${t.slug}/` : null,
+      color: color,
+      isValid: isValid,
+    });
+  }
+}
+
+const levelRamp = Array.from({ length: 10 }, (_, i) => {
+  const lvl = i + 1;
+  const candidates = shades.filter((s: any) => Math.round(Number(s.level_numeric)) === lvl);
+  return candidates[Math.floor(candidates.length / 2)];
+}).filter(Boolean);
+
+const featuredData = [
+  { fromLine: 'Shades EQ Gloss', fromCode: '09V', toLine: 'Igora Royal', toCode: '9-98', tag1: 'Demi -> permanent', note: 'Zero-lift gloss to a permanent formula. Cut processing to 20 min.' },
+  { fromLine: 'Koleston Perfect ME+', fromCode: '7/1', toLine: 'Majirel', toCode: '7.1', tag1: 'Ratio 1:1 -> 1:1.5', note: 'Ideal level and tone match. Adjust developer volume to the new ratio.' },
+  { fromLine: 'Igora Royal', fromCode: '6-0', toLine: 'Topchic', toCode: '6N', tag1: 'Same formula type', note: 'Neutral to neutral. Same processing time, both 1:1.' },
+];
+const featuredPairs = featuredData.map((p: any) => {
+  const from = shades.find((s: any) => s.product_line === p.fromLine && s.shade_code === p.fromCode);
+  const to = shades.find((s: any) => s.product_line === p.toLine && s.shade_code === p.toCode);
+  if (!from || !to) return null;
+  return { from, to, tag1: p.tag1, note: p.note };
+}).filter(Boolean);
+
+const pigmentRows = [
+  { level: 4, pigment: 'Red', pigmentHex: '#A8322B', cancel: 'Green', cancelHex: '#3E7B57', letters: 'G, matte' },
+  { level: 5, pigment: 'Red-orange', pigmentHex: '#C4532A', cancel: 'Blue-green', cancelHex: '#2F7A7A', letters: 'A, G' },
+  { level: 6, pigment: 'Orange', pigmentHex: '#D9782E', cancel: 'Blue', cancelHex: '#3A5FA8', letters: 'A, B' },
+  { level: 7, pigment: 'Orange-gold', pigmentHex: '#E19A36', cancel: 'Blue-violet', cancelHex: '#5A55B0', letters: 'A, B, .1' },
+  { level: 8, pigment: 'Gold', pigmentHex: '#E6B84A', cancel: 'Violet-blue', cancelHex: '#7660B8', letters: 'A, V' },
+  { level: 9, pigment: 'Pale yellow', pigmentHex: '#EBD276', cancel: 'Violet', cancelHex: '#8F6DB8', letters: 'V, P' },
+  { level: 10, pigment: 'Yellow', pigmentHex: '#F1E3A0', cancel: 'Violet', cancelHex: '#8F6DB8', letters: 'VV, V' },
+];
+
+const schema = [websiteSchema(siteBase, 'HairColorConvert')];
+---
+<Base title="Hair Color Code Converter — Cross-Brand Shade Equivalents" description="Type any shade code and see its verified equivalents across 37 hair color brands. 2,656 shades decoded for level, tone, and formula." canonical={`${siteBase}/`} jsonLd={schema}>
+
+  <section style="padding-top: clamp(32px, 5vw, 64px) !important;">
+    <div class="wrap">
+      <div class="eyebrow">Hair color code converter · salon, beauty-supply and box dye</div>
+      <h1 style="font-size: clamp(44px, 7vw, 96px); max-width: 14ch; margin-bottom: 20px;">Wella <span style="color:var(--sig);">7/1</span> is L'Oréal 7.1 is Matrix 7A.</h1>
+      <p class="lead" style="font-size: clamp(18px, 2vw, 21px); max-width: 60ch; margin-bottom: 32px;">Every brand spells the same shade differently. Type any code and see the matching shade in other lines, checked for level, undertone and formula.</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch;">
+        <div class="card-emph" style="flex: 1 1 420px; display: flex; flex-direction: column;">
+          <h2 style="font-size: 22px; margin-bottom: 16px;">Shade converter</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <div style="flex: 1 1 200px;">
+              <label for="brand-select" class="eyebrow" style="display: block; margin-bottom: 6px;">Brand</label>
+              <select id="brand-select" style="width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:var(--r-md);background:var(--card);font-family:var(--font-body);font-size:15px;font-weight:500;">
+                <option value="">Any brand</option>
+              </select>
+            </div>
+            <div style="flex: 1 1 160px;">
+              <label for="shade-input" class="eyebrow" style="display: block; margin-bottom: 6px;">Shade code</label>
+              <input id="shade-input" type="text" placeholder="7/1, 09V, T18" value="7/1" autocomplete="off" style="width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);border-radius:var(--r-md);background:var(--card);font-family:var(--font-mono);font-size:14px;font-weight:500;" />
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+            <span class="eyebrow" style="margin: 0;">Try</span>
+            <button type="button" data-preset-code="7/1" class="chip chip-sm">7/1</button>
+            <button type="button" data-preset-code="09V" class="chip chip-sm">09V</button>
+            <button type="button" data-preset-code="6.0" class="chip chip-sm">6.0</button>
+            <button type="button" data-preset-code="7A" class="chip chip-sm">7A</button>
+            <button type="button" data-preset-code="6N" class="chip chip-sm">6N</button>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--mute); margin-top: 12px;">Normalized for search: 7/1, 7.1 and 7-1 all resolve to 71.</div>
+          <div id="converter-result" aria-live="polite" style="margin-top: 4px;"></div>
+        </div>
+
+        <div class="card" style="flex: 1 1 360px; background: #E9E7E0;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <div class="eyebrow" style="margin: 0;">The 1-10 level scale</div>
+            <div class="eyebrow" style="margin: 0;">Dark to light</div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; height: 240px;">
+            {levelRamp.map((s: any, i: number) => (
+              <a href={`/shade/${s.product_line_slug}/${s.slug}/`} style="display: flex; flex-direction: column; gap: 4px;">
+                <div style={`flex: 1; border-radius: 4px 4px 24px 24px / 4px 4px 100% 100%; background: linear-gradient(90deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 50%, ${s.swatch_hex_primary} 100%);`}></div>
+                <span style="font-family: var(--font-mono); font-size: 10px; color: var(--ink2); text-align: center;">{i + 1}</span>
+              </a>
+            ))}
+          </div>
+          <p style="font-size: 13px; margin: 10px 0 0; color: var(--ink2); line-height: 1.5;">Level is how light a shade is. Tone is the colour reflect on top: ash, neutral, gold, copper, violet or red. Two shades only match when both agree.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+      <AdSlot id="homepage-top" />
+
+
+  <section>
+    <div class="wrap">
+      <div class="answer-block">
+        <h2>How do you convert a hair color code between brands?</h2>
+        <p>Match three things, not the number: the <strong>level</strong> (1-10 darkness), the <strong>tone</strong> letter or digit after it, and the <strong>formula type</strong> (permanent, demi-permanent or semi-permanent). Wella 7/1, L'Oréal 7.1, Schwarzkopf 7-1 and Matrix 7A are all a level 7 ash blonde, but their mixing ratios differ.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Most-searched salon toners, matched</h2>
+        <a href="/convert/" class="action">All 666 charts</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+        {featuredPairs.map((p: any) => (
+          <a href={`/shade/${p.from.product_line_slug}/${p.from.slug}/`} class="card" style="text-decoration: none; color: inherit; padding: 16px;">
+            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; margin-bottom: 12px;">
+              <div>
+                <div style={`aspect-ratio: 4/5; border-radius: 6px; background: linear-gradient(135deg, ${p.from.swatch_hex_primary} 0%, ${p.from.swatch_hex_highlight} 100%);`}></div>
+                <div style="font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--ink); margin-top: 8px;">{p.from.shade_code}</div>
+                <div style="font-size: 11px; color: var(--mute); margin-top: 2px; line-height: 1.3;">{p.from.product_line}</div>
+              </div>
+              <div style="color: var(--sig); font-family: var(--font-mono); font-size: 14px; padding-bottom: 20px;">&rarr;</div>
+              <div>
+                <div style={`aspect-ratio: 4/5; border-radius: 6px; background: linear-gradient(135deg, ${p.to.swatch_hex_primary} 0%, ${p.to.swatch_hex_highlight} 100%);`}></div>
+                <div style="font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--ink); margin-top: 8px;">{p.to.shade_code}</div>
+                <div style="font-size: 11px; color: var(--mute); margin-top: 2px; line-height: 1.3;">{p.to.product_line}</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px;">
+              <span class="tag tag-ok">Level match</span>
+              <span class="tag tag-warn">{p.tag1}</span>
+            </div>
+            <p style="font-size: 12px; color: var(--ink2); line-height: 1.4; margin: 0;">{p.note}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px; align-items: start;">
+        <div>
+          <div class="eyebrow">Level &amp; undertone finder</div>
+          <h2 style="font-size: clamp(28px, 3vw, 40px); margin-top: 8px;">Start from the colour you want</h2>
+          <p style="margin-top: 16px;">Pick a level and a tone to see every matching shade across brands, side by side. Cells with shades are clickable.</p>
+          <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink2);">
+            <div><span class="tag" style="margin-right: 8px;">Level 1-3</span>Deep brown to black. Tones barely show.</div>
+            <div><span class="tag" style="margin-right: 8px;">Level 4-6</span>Brown to dark blonde. Most DIY mistakes start here.</div>
+            <div><span class="tag" style="margin-right: 8px;">Level 7-10</span>Blondes. Tone is everything.</div>
+          </div>
+        </div>
+        <div>
+          <div style="display: grid; grid-template-columns: 60px repeat(6, 1fr); gap: 4px; max-width: 560px;">
+            <div></div>
+            {toneTints.map((t: any) => (
+              <div style="font-family: var(--font-mono); font-size: 10px; text-align: center; color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em;">{t.name}</div>
+            ))}
+            {gridCells.map((cell: any, idx: number) => {
+              if (cell.kind === 'label') {
+                return <div style={`font-family: var(--font-mono); font-size: 11px; color: var(--mute); text-align: right; padding-right: 4px; display: flex; align-items: center; justify-content: flex-end;`} key={idx}>L{cell.level}</div>;
+              }
+              if (cell.isValid) {
+                return <a href={cell.href} style={`background: ${cell.color}; border-radius: 4px; height: 34px; box-shadow: inset 0 0 0 1px rgba(17,19,24,0.08); display: block;`} key={idx}></a>;
+              }
+              return <div style={`background: ${cell.color}; border-radius: 4px; height: 34px; opacity: 0.35;`} key={idx}></div>;
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ink-section">
+    <div class="wrap">
+      <div class="eyebrow">Why toners go wrong</div>
+      <h2>The pigment hiding at your level decides your tone</h2>
+      <p style="color: #C9CDD5; max-width: 60ch; margin-top: 12px;">Lighten hair and it exposes a warm underlying pigment. Put a neutral shade over it and the warmth wins. Cancel it with the opposite colour instead.</p>
+      <table style="width: 100%; border-collapse: collapse; margin-top: 24px; color: #F3F2EE;">
+        <thead>
+          <tr>
+            <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #A9AFBA; text-align: left; padding: 12px; border-bottom: 1.5px solid #3B404A;">Level</th>
+            <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #A9AFBA; text-align: left; padding: 12px; border-bottom: 1.5px solid #3B404A;">Exposed pigment</th>
+            <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #A9AFBA; text-align: left; padding: 12px; border-bottom: 1.5px solid #3B404A;">Cancel it with</th>
+            <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #A9AFBA; text-align: left; padding: 12px; border-bottom: 1.5px solid #3B404A;">Look for letters</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pigmentRows.map((r: any) => (
+            <tr style="border-bottom: 1px solid #2A2E36;">
+              <td style="padding: 12px; font-family: var(--font-mono); color: #F3F2EE;">{r.level}</td>
+              <td style="padding: 12px; color: #C9CDD5;">
+                <span style={`display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: ${r.pigmentHex}; margin-right: 8px; vertical-align: middle;`}></span>
+                {r.pigment}
+              </td>
+              <td style="padding: 12px; color: #C9CDD5;">
+                <span style={`display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: ${r.cancelHex}; margin-right: 8px; vertical-align: middle;`}></span>
+                {r.cancel}
+              </td>
+              <td style="padding: 12px; color: #A9AFBA; font-family: var(--font-mono); font-size: 13px;">{r.letters}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style="color: #A9AFBA; font-size: 13px; margin-top: 16px;">Letters differ by brand: B means beige in some lines and blue in others. Each shade page decodes the code for its own line.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px;">
+        <div>
+          <div class="eyebrow">Questions colorists get daily</div>
+          <h2 style="font-size: clamp(28px, 3vw, 40px); margin-top: 8px;">Hair color conversion, answered</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>What is the Wella equivalent of L'Oréal 7.1?</summary>
+            <div class="answer">Wella Koleston Perfect 7/1 is the closest direct match - same level 7, same blue-ash base. Mix ratios differ: Koleston is 1:1, Majirel is 1:1.5. If you're using Wella Color Charm, the equivalent is 7A Medium Ash Blonde.</div>
+          </details>
+          <details>
+            <summary>Can a box dye replace Redken Shades EQ?</summary>
+            <div class="answer">Yes, but treat it as a formula change, not a shade swap. Shades EQ is zero-lift acidic; drugstore dyes are permanent oxidative. Pick the same level and tone, then cut the processing time and use the lowest developer the box allows. Strand test first.</div>
+          </details>
+          <details>
+            <summary>Why did my ash toner turn brassy or orange?</summary>
+            <div class="answer">Ash (blue-based) cancels orange, not yellow. If your hair is deeper than level 8, it likely still holds orange. Applying ash over orange produces muddy warmth, not cool. Lift to level 8+ first, or use a violet base like 09V once at pale yellow.</div>
+          </details>
+          <details>
+            <summary>What do N, A, B and V mean in a hair dye code?</summary>
+            <div class="answer">N is neutral, A is ash (blue-based, cancels orange), B is blue in some brands and beige/brown in others, V is violet (cancels yellow). The letter describes tone on top of the level. Each shade page decodes it for its own line.</div>
+          </details>
+          <details>
+            <summary>Does a conversion guarantee the same result?</summary>
+            <div class="answer">No. A shade match aligns level, tone and formula family, but the result depends on your starting level, porosity and developer. Always strand-test, and read the formula warning on the target shade page before substituting.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (async () => {
+      const select = document.getElementById('brand-select');
+      const input = document.getElementById('shade-input');
+      const resultEl = document.getElementById('converter-result');
+      const presetBtns = document.querySelectorAll('[data-preset-code]');
+      let index = null;
+
+      async function loadIndex() {
+        if (!index) {
+          const res = await fetch('/shade-index.json');
+          index = await res.json();
+          const brandSet = new Set();
+          for (const s of index) brandSet.add(s.b);
+          const brandList = Array.from(brandSet).sort();
+          for (const b of brandList) {
+            const opt = document.createElement('option');
+            opt.value = b;
+            opt.textContent = b;
+            select.appendChild(opt);
+          }
+        }
+        return index;
+      }
+
+      function normalize(str) {
+        return str.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^0+(?=\d)/, '');
+      }
+
+      function esc(str) {
+        const s = String(str);
+        let out = '';
+        for (let i = 0; i < s.length; i++) {
+          const ch = s.charCodeAt(i);
+          if (ch === 38) out += '&amp;';
+          else if (ch === 60) out += '&lt;';
+          else if (ch === 62) out += '&gt;';
+          else if (ch === 34) out += '&quot;';
+          else if (ch === 39) out += '&#39;';
+          else out += s[i];
+        }
+        return out;
+      }
+
+      async function search(code) {
+        const norm = normalize(code);
+        if (!norm) { resultEl.innerHTML = ''; return; }
+        const data = await loadIndex();
+        const selectedBrand = select.value;
+        let matches = data.filter(function(s) { return s.c === norm; });
+        if (selectedBrand) matches = matches.filter(function(s) { return s.b === selectedBrand; });
+
+        if (matches.length === 0) {
+          resultEl.innerHTML = '<div style="border-top: 1.5px solid var(--ink); margin-top: 16px; padding-top: 16px; font-size: 14px; color: var(--ink2);">No match for <strong>' + esc(code) + '</strong> yet. Try 7/1, 09V, 6.0, 7A or 6N.</div>';
+          return;
+        }
+
+        const level = Math.round(Number(matches[0].l));
+        const tone = matches[0].t;
+
+        const rows = matches.slice(0, 8).map(function(m) {
+          return '<a href="/shade/' + m.ls + '/' + m.s + '/" style="display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; background: #FBFAF8; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: inherit;">' +
+            '<div style="width: 34px; height: 48px; border-radius: 4px; background: linear-gradient(135deg, ' + m.p + ' 0%, ' + m.h + ' 100%);"></div>' +
+            '<div><div style="font-weight: 600; font-size: 13px; color: var(--ink);">' + esc(m.b) + '</div><div style="font-size: 11px; color: var(--mute); margin-top: 2px;">' + esc(m.ln) + '</div></div>' +
+            '<div style="font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--ink);">' + esc(m.c) + '</div>' +
+          '</a>';
+        }).join('');
+
+        resultEl.innerHTML =
+          '<div style="border-top: 1.5px solid var(--ink); margin-top: 16px; padding-top: 16px;">' +
+            '<div style="font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 4px;">Level ' + level + ' ' + esc(tone.toLowerCase()) + '</div>' +
+            '<p style="font-size: 13px; color: var(--ink2); margin: 0 0 12px;">Same shade, different formulas. ' + matches.length + ' line' + (matches.length !== 1 ? 's' : '') + ' matched.</p>' +
+            '<div style="display: flex; flex-direction: column; gap: 6px;">' + rows + '</div>' +
+            '<p style="font-size: 11px; color: var(--mute); margin: 12px 0 0;">Check mixing ratio and developer on each shade page before you buy.</p>' +
+          '</div>';
+      }
+
+      input.addEventListener('input', function(e) { search(e.target.value); });
+      select.addEventListener('change', function() { search(input.value); });
+      presetBtns.forEach(function(b) {
+        b.addEventListener('click', function() {
+          input.value = b.getAttribute('data-preset-code');
+          search(input.value);
+        });
+      });
+
+      search(input.value);
+    })();
+  </script>
+</Base>

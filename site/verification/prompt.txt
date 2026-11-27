@@ -1,0 +1,29 @@
+# Verification Task
+
+I'm building a hair color cross-reference tool that converts shade codes between professional and retail hair color lines. I need a colorist, cosmetology expert, or someone with deep manufacturer documentation knowledge to verify my data.
+
+The attached manifest (manifest.md) contains 6 sections. For each section, tell me:
+
+**Section A (Tone code mappings):** Is each letter/number correctly mapped to its tone meaning for that brand? Flag any that are wrong, oversimplified, or brand-specific variations I missed.
+
+**Section B (Formula specs):** Are the mixing ratios, developer requirements, and processing behaviors correct? Flag any that are wrong per manufacturer docs.
+
+**Section C (Sample shades):** Does each shade actually have the level and tone we claim? Flag specific shades that are wrong.
+
+**Section D (Sample conversions):** Would you actually recommend each substitution? Or is the match superficial (same swatch but wrong chemistry)?
+
+**Section E (Level chemistry):** Is the underlying pigment per level correct? Is the neutralizer correct?
+
+**Section F (Warning logic):** Are we warning the right things? Missing warnings?
+
+**Format for your response:**
+- For each section, list what's correct (briefly) and what's wrong (specifically)
+- If something is wrong, provide the correct value
+- If something is an oversimplification, say what the real rules are
+- Use "Section [A/B/C/D/E/F] - [item] - WRONG: [what we have] - SHOULD BE: [correct value]"
+
+Be direct. If everything in a section is fine, say "no corrections needed" for that section.
+
+If you can only verify a subset (e.g. you know Wella and L'Oréal deeply but not Schwarzkopf), say which subset you're confident about.
+
+# Attached: manifest.md

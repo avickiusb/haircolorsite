@@ -1,0 +1,11 @@
+{
+  "name": "HairColorConvert",
+  "domain": "haircolorsite.pages.dev",
+  "siteUrl": "https://haircolorsite.pages.dev",
+  "locale": "en",
+  "contactEmail": "hello@haircolorsite.pages.dev",
+  "social": [
+    { "platform": "Pinterest", "url": "https://pinterest.com/haircolorconvert" }
+  ],
+  "tagline": "Salon-grade shade conversion, undertone decoding, and dupe matching for 2,656 professional and retail hair dyes."
+}

@@ -1,0 +1,24 @@
+{
+  "titleSuffix": "",
+  "patterns": {
+    "shade": "{code} {name} Dupes and Equivalents ({brand})",
+    "line": "{line} Shade Chart: {n} Shades Cross-Referenced",
+    "family": "{family} Hair Color: {n} Shades Ranked by Level",
+    "level": "Level {level} Hair Color: Every Brand, One Chart",
+    "levelTone": "Level {level} {tone} Hair Color: {n} Shades",
+    "brand": "{brand} Hair Color: {n} Shades Across {lines} Lines",
+    "chart": "{brandA} to {brandB}: Full Conversion Chart",
+    "guide": "{title}"
+  },
+  "descriptions": {
+    "shade": "{n} verified cross-brand dupes for {brand} {code} {name}. Ranked by level, tone, and formula chemistry with mixing warnings and buy links.",
+    "line": "{line} has verified equivalents in {nDest} other product lines. Full shade chart with cross-brand references, formula specs, and mixing warnings.",
+    "family": "{n} {family} shades across {brands} brands. Ranked by level from {levelMin} to {levelMax} with the formula chemistry of each sub-family explained.",
+    "level": "Every Level {level} shade across {brands} brands. Filtered by tone with formula type, developer requirements, and cross-brand equivalents.",
+    "levelTone": "{n} Level {level} {tone} shades across {brands} brands. Compare formulas side by side plus the chemistry of why {tone} works at this level.",
+    "brand": "All {n} {brand} shades ranked by level and tone. Cross-referenced against {lines} product lines with formula warnings and mixing ratios.",
+    "chart": "Full conversion chart between {brandA} and {brandB}. {n} verified matches with level delta, tone alignment, and formula warnings.",
+    "guide": "{description}"
+  },
+  "ogImageDefault": "/og-default.jpg"
+}

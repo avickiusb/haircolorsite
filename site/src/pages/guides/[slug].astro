@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { guideTitle } from '../../lib/seo';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+import { collectionPageSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map(g => ({ params: { slug: g.slug }, props: { guide: g } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await guide.render();
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/guides/${guide.slug}/`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+  { name: guide.data.title },
+];
+---
+<Base title={guideTitle(guide.data.title)} description={guide.data.description} canonical={canon} jsonLd={[collectionPageSchema(guide.data.title, guide.data.description, canon, 1)]} ogType="article">
+  <div class="wrap-narrow">
+    <Breadcrumb items={crumbs} />
+    <article style="padding-top: var(--space-4);">
+      <h1>{guide.data.title}</h1>
+      <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-3) 0 var(--space-5); font-size: var(--text-sm); color: var(--ink-3);">
+        <span>{guide.data.category}</span>
+        <span>·</span>
+        <span>By {guide.data.author}</span>
+        <span>·</span>
+        <span>Published {new Date(guide.data.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+      </div>
+      <p class="lead">{guide.data.description}</p>
+      <div class="prose"><Content /></div>
+    </article>
+          <AdSlot id="guide-end" />
+<section style="border-top: 1px solid var(--rule); padding: var(--space-5) 0; margin-top: var(--space-6); color: var(--ink-3); font-size: var(--text-sm);">
+      <p>Related: <a href="/guides/">All guides</a> · <a href="/colors/">Color families</a> · <a href="/shades/">Browse shades</a></p>
+    </section>
+      <AdSlot id="guide-top" />
+
+  </div>
+</Base>

@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { brandTitle } from '../../lib/seo';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { brands, shades, slugify } from '../../lib/lookups';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+import brandDescriptions from '../../data/brand-descriptions.json';
+
+export function getStaticPaths() {
+  const seen = new Set<string>();
+  const paths: any[] = [];
+  for (const b of brands) {
+    const slug = slugify(b.brand_name);
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    paths.push({ params: { brand: slug }, props: { brandSlug: slug } });
+  }
+  return paths;
+}
+
+const { brandSlug } = Astro.props;
+const brandLines = brands.filter((b: any) => slugify(b.brand_name) === brandSlug);
+const brandName = brandLines[0]?.brand_name || brandSlug;
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/brands/${brandSlug}/`;
+
+const linesData = brandLines.map((b: any) => {
+  const lineShades = shades.filter((s: any) => s.product_line === b.product_line);
+  return { ...b, shades: lineShades, lineSlug: lineShades[0]?.product_line_slug };
+}).filter((l: any) => l.shades.length > 0);
+const totalShades = linesData.reduce((sum: number, l: any) => sum + l.shades.length, 0);
+
+// Dominant tone in this brand
+const toneCounts: Record<string, number> = {};
+for (const line of linesData) {
+  for (const s of line.shades) {
+    const t = s.primary_tone;
+    toneCounts[t] = (toneCounts[t] || 0) + 1;
+  }
+}
+const topTones = Object.entries(toneCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+
+const description = (brandDescriptions as any)[brandName] || `${brandName} produces ${totalShades} shades across ${linesData.length} product line${linesData.length !== 1 ? 's' : ''} in our database.`;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Brands', href: '/brands/' },
+  { name: brandName },
+];
+
+const faqs = [
+  { question: `How many ${brandName} shades are in the database?`, answer: `We have ${totalShades} ${brandName} shades across ${linesData.length} product line${linesData.length !== 1 ? 's' : ''}: ${linesData.map((l: any) => `${l.product_line} (${l.shades.length})`).join(', ')}.` },
+  { question: `What is ${brandName} known for?`, answer: description },
+];
+
+const schema = [
+  collectionPageSchema(brandName, `All ${brandName} shades across ${linesData.length} product lines.`, canon, totalShades),
+  breadcrumbSchema(crumbs.filter(c => c.href).map(c => ({ name: c.name, href: siteBase + c.href })).concat([{ name: brandName, href: canon }])),
+  faqSchema(faqs),
+];
+---
+<Base title={brandTitle(brandName, totalShades, linesData.length)} description={`${brandName} hair color: ${totalShades} shades across ${linesData.length} product lines. Full shade charts, formula specs, and cross-brand equivalents.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+      <div class="eyebrow">Brand · {linesData.length} product lines · {totalShades} shades</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px);">{brandName}</h1>
+      <p class="lead" style="margin-top: 20px; max-width: 72ch;">{description}</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;">
+        <span class="tag tag-sig">{totalShades} shades</span>
+        <span class="tag">{linesData.length} lines</span>
+        {topTones.slice(0, 2).map(([tone, count]) => (
+          <span class="tag">{tone} · {count}</span>
+        ))}
+      </div>
+    </section>
+      <AdSlot id="brand-top" />
+
+
+    <section>
+      <div class="section-head">
+        <h2>Product lines</h2>
+        <span class="tag">{linesData.length} total</span>
+      </div>
+      <div style="display: grid; gap: 10px;">
+        {linesData.map(line => (
+          <a href={`/shade/${line.lineSlug}/`} style="display: grid; grid-template-columns: 100px 1fr auto; gap: 16px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); text-decoration: none; color: inherit;">
+            <div style="display: flex; gap: 3px; height: 56px;">
+              {line.shades.slice(0, 3).map((s: any) => (
+                <div style={`flex: 1; border-radius: 3px; background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+              ))}
+            </div>
+            <div>
+              <div style="font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink);">{line.product_line}</div>
+              <div style="font-size: 13px; color: var(--ink2); margin-top: 2px;">{line.formula_type}{line.default_mixing_ratio ? ' · ' + line.default_mixing_ratio : ''}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-family: var(--font-mono); font-size: 15px; color: var(--ink); font-weight: 500;">{line.shades.length}</div>
+              <div style="font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em;">shades</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+          <AdSlot id="brand-end" />
+<div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/brands/">All brands</a>
+        <a href="/shades/">All shades</a>
+        <a href="/colors/">Color families</a>
+        <a href="/convert/">Conversion charts</a>
+      </div>
+    </div>
+  </div>
+</Base>

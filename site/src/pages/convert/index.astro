@@ -1,0 +1,212 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { shades, brands } from '../../lib/lookups';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+import validPairsData from '../../data/valid-pairs.json';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/convert/`;
+
+const lineStats = new Map<string, any>();
+for (const p of validPairsData as any[]) {
+  for (const slug of [p.from, p.to]) {
+    if (!lineStats.has(slug)) {
+      const shade = shades.find((s: any) => s.product_line_slug === slug);
+      const brandInfo = brands.find((b: any) => b.product_line === shade?.product_line);
+      lineStats.set(slug, {
+        slug,
+        lineName: shade?.product_line || slug,
+        brandName: brandInfo?.brand_name || shade?.brand_title || 'Unknown',
+        destinations: 0,
+        totalMatches: 0,
+      });
+    }
+    const stat = lineStats.get(slug);
+    stat.destinations += 1;
+    stat.totalMatches += p.total;
+  }
+}
+const allLines = Array.from(lineStats.values()).sort((a, b) => b.totalMatches - a.totalMatches);
+
+const byBrand = new Map<string, any[]>();
+for (const l of allLines) {
+  if (!byBrand.has(l.brandName)) byBrand.set(l.brandName, []);
+  byBrand.get(l.brandName)!.push(l);
+}
+const brandGroups = Array.from(byBrand.entries()).map(([brand, lines]) => ({
+  brand,
+  lines: lines.sort((a, b) => b.totalMatches - a.totalMatches),
+  totalMatches: lines.reduce((s, l) => s + l.totalMatches, 0),
+})).sort((a, b) => b.totalMatches - a.totalMatches);
+
+const featured = [...(validPairsData as any[])].sort((a, b) => b.total - a.total).slice(0, 4).map(p => {
+  const fromShade = shades.find((s: any) => s.product_line_slug === p.from);
+  const toShade = shades.find((s: any) => s.product_line_slug === p.to);
+  return {
+    url: `/convert/${p.from}/to/${p.to}/`,
+    fromShade,
+    toShade,
+    total: p.total,
+  };
+}).filter(f => f.fromShade && f.toShade);
+
+const totalPairs = (validPairsData as any[]).length;
+const totalMatches = (validPairsData as any[]).reduce((s: number, p: any) => s + p.total, 0);
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Converter' }];
+const schema = [
+  collectionPageSchema('Brand-to-Brand Hair Color Converter', `${totalPairs} verified conversion charts across ${allLines.length} product lines.`, canon, totalPairs),
+  breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Converter', href: canon }]),
+];
+---
+<Base title={`Brand-to-Brand Converter — ${totalPairs} Verified Charts`} description={`Cross-reference every shade between ${allLines.length} product lines. ${totalPairs} conversion charts covering ${totalMatches} matched pairs. Search by line or brand.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
+      <div class="eyebrow">Converter · {allLines.length} source lines · {totalPairs} charts</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Brand-to-brand converter</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every cross-reference in our database — {totalPairs} verified charts across {totalMatches} matched shade pairs. Click any line below to see all its destinations.</p>
+
+      <div class="category-strip">
+        <a href="/shades/" class="category-pill">
+          <span class="num">01</span>
+          <span class="label">All shades</span>
+          <span class="meta">2,656</span>
+        </a>
+        <a href="/brands/" class="category-pill">
+          <span class="num">02</span>
+          <span class="label">All brands</span>
+          <span class="meta">17</span>
+        </a>
+        <a href="/colors/" class="category-pill">
+          <span class="num">03</span>
+          <span class="label">Color families</span>
+          <span class="meta">14</span>
+        </a>
+      </div>
+    </section>
+      <AdSlot id="convert-index-top" />
+
+
+    {featured.length > 0 && (
+      <section style="padding-top: 32px !important;">
+        <div class="section-head">
+          <h2>Featured conversions</h2>
+          <span class="tag">Highest match count</span>
+        </div>
+        <div class="convert-featured">
+          {featured.map((p: any) => (
+            <a href={p.url} class="convert-featured-card">
+              <div class="pair">
+                <div>
+                  <div class="swatch-block" style={`background: linear-gradient(135deg, ${p.fromShade.swatch_hex_primary} 0%, ${p.fromShade.swatch_hex_highlight} 100%);`}></div>
+                  <div class="meta-block">
+                    <div class="code">{p.fromShade.shade_code}</div>
+                    <div class="brand">{p.fromShade.product_line}</div>
+                  </div>
+                </div>
+                <div class="arrow">&rarr;</div>
+                <div>
+                  <div class="swatch-block" style={`background: linear-gradient(135deg, ${p.toShade.swatch_hex_primary} 0%, ${p.toShade.swatch_hex_highlight} 100%);`}></div>
+                  <div class="meta-block">
+                    <div class="code">{p.toShade.shade_code}</div>
+                    <div class="brand">{p.toShade.product_line}</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <span class="tag tag-ok">{p.total} matches</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section>
+      <div class="section-head">
+        <h2>All {allLines.length} source lines</h2>
+        <span class="tag">{totalPairs} charts · {totalMatches} matches</span>
+      </div>
+      <div class="line-search-bar">
+        <input type="text" id="conv-filter" placeholder="Filter by brand or line (e.g. Wella, Shades EQ)" aria-label="Filter source lines" />
+        <span class="count" id="conv-count" style="font-family: var(--font-mono); font-size: 12px; color: var(--mute);">Showing {allLines.length} of {allLines.length}</span>
+      </div>
+      <div id="conv-groups">
+        {brandGroups.map((group: any) => (
+          <div class="convert-brand-group" data-brand={group.brand}>
+            <div class="convert-brand-heading">
+              <span>{group.brand}</span>
+              <span class="brand-count">{group.lines.length} line{group.lines.length !== 1 ? 's' : ''} · {group.totalMatches} matches</span>
+            </div>
+            <div class="convert-line-grid">
+              {group.lines.map((l: any) => (
+                <a
+                  href={`/convert/${l.slug}/`}
+                  class="convert-line-card"
+                  data-search={`${l.brandName} ${l.lineName}`}
+                >
+                  <div>
+                    <div class="name">{l.lineName}</div>
+                    <div class="brand">{l.destinations} destinations</div>
+                  </div>
+                  <div class="stats">
+                    <div class="stat-number">{l.totalMatches}</div>
+                    <div class="stat-label">matches</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section style="padding-top: 0 !important;">
+      <div class="answer-block">
+        <h2>What is a brand-to-brand conversion chart?</h2>
+        <p>A conversion chart lists every shade in one product line next to its closest match in another line. We score each pair for level (within ±0.5), tone alignment, and formula type. Wella 7/1 matches L'Oréal 7.1, Schwarzkopf 7-1, and Matrix 7A — but their mixing ratios and developer requirements differ. Only charts with at least 3 verified matches are shown here; thin or zero-match pairs are excluded.</p>
+      </div>
+    </section>
+
+    <div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/shades/">All shades</a>
+        <a href="/brands/">All brands</a>
+        <a href="/colors/">Color families</a>
+        <a href="/guides/">Guides</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var input = document.getElementById('conv-filter');
+      var groups = document.querySelectorAll('[data-brand]');
+      var countEl = document.getElementById('conv-count');
+      if (!input) return;
+      var totalCards = document.querySelectorAll('[data-search]').length;
+      function update() {
+        var q = input.value.toLowerCase().trim();
+        var shown = 0;
+        groups.forEach(function(group) {
+          var cards = group.querySelectorAll('[data-search]');
+          var anyVisible = false;
+          cards.forEach(function(c) {
+            var hay = (c.getAttribute('data-search') || '').toLowerCase();
+            var vis = !q || hay.indexOf(q) !== -1;
+            c.style.display = vis ? '' : 'none';
+            if (vis) { shown++; anyVisible = true; }
+          });
+          group.style.display = anyVisible ? '' : 'none';
+        });
+        if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + totalCards;
+      }
+      input.addEventListener('input', update);
+    })();
+  </script>
+</Base>

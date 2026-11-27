@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { brands, shades, slugify } from '../../lib/lookups';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/brands/`;
+
+const brandMap = new Map<string, any>();
+for (const b of brands) {
+  const slug = slugify(b.brand_name);
+  if (!brandMap.has(slug)) {
+    brandMap.set(slug, { slug, name: b.brand_name, lines: [] as any[], shadeCount: 0, samples: [] as any[] });
+  }
+  const entry = brandMap.get(slug);
+  const lineShades = shades.filter((s: any) => s.product_line === b.product_line);
+  entry.lines.push({ line: b.product_line, count: lineShades.length });
+  entry.shadeCount += lineShades.length;
+  if (entry.samples.length < 4 && lineShades.length > 0) entry.samples.push(lineShades[0]);
+}
+const allBrands = Array.from(brandMap.values()).sort((a, b) => b.shadeCount - a.shadeCount);
+
+const heroBrand = allBrands[0];
+const featureBrands = allBrands.slice(1, 5);
+const smallBrands = allBrands.slice(5);
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Brands' }];
+const schema = [
+  collectionPageSchema('Hair Color Brands', `${allBrands.length} brands in our database.`, canon, allBrands.length),
+  breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Brands', href: canon }]),
+];
+---
+<Base title={`Hair Color Brands — ${allBrands.length} Brands, ${shades.length} Shades`} description={`Browse every hair color brand — ${allBrands.length} brands, ${brands.length} product lines, ${shades.length} shades. Full shade charts and cross-brand equivalents.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
+      <div class="eyebrow">Brand directory · {allBrands.length} brands</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Hair color brands</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every brand in our database, sorted by shade count. Click any brand to see its product lines and full shade charts.</p>
+
+      <div class="category-strip">
+        <a href="/shades/" class="category-pill">
+          <span class="num">01</span>
+          <span class="label">All shades</span>
+          <span class="meta">2,656</span>
+        </a>
+        <a href="/colors/" class="category-pill">
+          <span class="num">02</span>
+          <span class="label">Color families</span>
+          <span class="meta">14</span>
+        </a>
+        <a href="/convert/" class="category-pill">
+          <span class="num">03</span>
+          <span class="label">Converter</span>
+          <span class="meta">666 charts</span>
+        </a>
+      </div>
+    </section>
+      <AdSlot id="brands-index-top" />
+
+
+    {heroBrand && (
+      <section style="padding-top: 32px !important;">
+        <a href={`/brands/${heroBrand.slug}/`} class="brand-hero">
+          <div>
+            <div class="eyebrow">Largest in database</div>
+            <h2>{heroBrand.name}</h2>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="tag tag-sig">{heroBrand.shadeCount} shades</span>
+              <span class="tag">{heroBrand.lines.length} product lines</span>
+            </div>
+            <div class="line-list">{heroBrand.lines.map((l: any) => `${l.line} (${l.count})`).join(' · ')}</div>
+          </div>
+          <div class="mosaic">
+            {heroBrand.samples.slice(0, 4).map((s: any) => (
+              <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+            ))}
+          </div>
+        </a>
+      </section>
+    )}
+
+    {featureBrands.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>Top brands</h2>
+          <span class="tag">{featureBrands.length} brands</span>
+        </div>
+        <div class="brand-feature-grid">
+          {featureBrands.map((b: any) => (
+            <a href={`/brands/${b.slug}/`} class="brand-feature">
+              <h3>{b.name}</h3>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <span class="tag">{b.shadeCount} shades</span>
+                <span class="tag">{b.lines.length} lines</span>
+              </div>
+              <div class="preview">
+                {b.samples.slice(0, 4).map((s: any) => (
+                  <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {smallBrands.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>More brands</h2>
+          <span class="tag">{smallBrands.length} brands</span>
+        </div>
+        <div class="brand-small-grid">
+          {smallBrands.map((b: any) => (
+            <a href={`/brands/${b.slug}/`} class="brand-small">
+              <h3>{b.name}</h3>
+              <div class="meta">{b.shadeCount} shades · {b.lines.length} line{b.lines.length !== 1 ? 's' : ''}</div>
+              <div class="preview">
+                {b.samples.slice(0, 3).map((s: any) => (
+                  <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/shades/">All {shades.length} shades</a>
+        <a href="/colors/">Color families</a>
+        <a href="/convert/">Conversion charts</a>
+        <a href="/guides/">Guides</a>
+      </div>
+    </div>
+  </div>
+</Base>

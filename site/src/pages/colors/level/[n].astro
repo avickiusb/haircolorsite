@@ -1,0 +1,172 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { levelTitle } from '../../../lib/seo';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Strand from '../../../components/Strand.astro';
+import { shades, chemistryRules } from '../../../lib/lookups';
+import { levelName, pluralize } from '../../../lib/format';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  const levelCounts = new Map();
+  for (const s of shades) {
+    const lv = Math.round(Number(s.level_numeric));
+    levelCounts.set(lv, (levelCounts.get(lv) || 0) + 1);
+  }
+  return Array.from(levelCounts.entries())
+    .filter(([, count]) => count >= 3)
+    .map(([lv]) => ({ params: { n: String(lv) }, props: { level: lv } }));
+}
+
+const { level } = Astro.props;
+const levelShades = shades.filter((s) => Math.round(Number(s.level_numeric)) === level);
+const rule = chemistryRules.find((r) => r.level_id === level);
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/colors/level/${level}/`;
+
+const byTone = new Map();
+for (const s of levelShades) {
+  const t = s.primary_tone;
+  if (!byTone.has(t)) byTone.set(t, []);
+  byTone.get(t).push(s);
+}
+const sortedTones = Array.from(byTone.entries()).sort((a, b) => b[1].length - a[1].length);
+const brandCount = new Set(levelShades.map((s) => s.brand_title)).size;
+const heroSwatches = levelShades.slice(0, 4);
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Color families', href: '/colors/' },
+  { name: `Level ${level} — ${levelName(level).replace(/^Level \d+ — /, '')}` },
+];
+
+const faqs = [
+  { question: `What is Level ${level} hair color?`, answer: `Level ${level} hair is classified as ${levelName(level).replace(/^Level \d+ — /, '')}. When you lighten hair to Level ${level}, it exposes ${rule?.exposed_underlying_pigment?.toLowerCase() || 'underlying pigment'}. To neutralize it, you need ${rule?.neutralizing_base_required || 'the appropriate neutralizing base'}.` },
+  { question: `How many Level ${level} shades exist?`, answer: `Our database contains ${levelShades.length} Level ${level} shades across ${brandCount} brands. They span ${sortedTones.length} tone families: ${sortedTones.map(([t, g]) => t + ' (' + g.length + ')').join(', ')}.` },
+  { question: `Is Level ${level} blonde or brown?`, answer: level <= 3 ? `Level ${level} is in the darkest category — black or very dark brown. It's not considered blonde or a typical brown.` : level <= 5 ? `Level ${level} is a brown — specifically ${levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}. Light browns sit at Level 5.` : level <= 7 ? `Level ${level} sits between brown and blonde — dark blonde / light brown territory. It's often called "dirty blonde" at Level 7.` : `Level ${level} is a blonde — specifically ${levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}.` },
+];
+
+const schema = [
+  collectionPageSchema(`Level ${level} Hair Color — ${levelName(level).replace(/^Level \d+ — /, '')}`, `Every Level ${level} shade across ${brandCount} brands.`, canon, levelShades.length),
+  breadcrumbSchema(crumbs.filter(c => c.href).map(c => ({ name: c.name, href: siteBase + c.href })).concat([{ name: `Level ${level}`, href: canon }])),
+  faqSchema(faqs),
+];
+---
+<Base title={levelTitle(level, levelShades.length)} description={`Every Level ${level} hair color shade: ${levelShades.length} shades across ${brandCount} brands and ${sortedTones.length} tone families. Chemistry, underlying pigment, and cross-brand reference.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding: clamp(32px, 5vw, 56px) 0 clamp(24px, 4vw, 40px);">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center;">
+        <div style="flex: 2 1 460px;">
+          <div class="eyebrow">/colors/level/{level}/</div>
+          <h1 style="font-size: clamp(38px, 6.2vw, 88px);">Level {level} {levelName(level).replace(/^Level \d+ — /, '').toLowerCase()} hair color, every brand</h1>
+          <p class="lead" style="margin-top: 20px;">{levelShades.length} Level {level} shades across {brandCount} brands and {sortedTones.length} tone families, side by side. Same level, different tones and formulas.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;">
+            <span class="tag tag-sig">Level {level}</span>
+            <span class="tag">{brandCount} brands</span>
+            <span class="tag">{sortedTones.length} tone families</span>
+          </div>
+        </div>
+        <div style="flex: 1 1 280px;">
+          <div style="display: flex; gap: 10px; align-items: flex-end;">
+            {heroSwatches.map((s, i) => (
+              <div style={`flex: 1; height: ${[200, 180, 190, 170][i] || 180}px;`}>
+                <Strand primary={s.swatch_hex_primary} highlight={s.swatch_hex_highlight} width="100%" height="100%" radius="6px 6px 40px 40px" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+      <AdSlot id="level-top" />
+
+
+    <div class="answer-block">
+      <div class="eyebrow">Short answer</div>
+      <h2>What is Level {level} hair color?</h2>
+      <p>Level {level} is {levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}. When you lighten hair to Level {level}, it exposes {rule?.exposed_underlying_pigment?.toLowerCase() || 'underlying pigment'}. To neutralize it, you need {rule?.neutralizing_base_required || 'the appropriate neutralizing base'}. The {levelShades.length} shades below are grouped by tone family so you can compare across brands at the same level.</p>
+    </div>
+      </div>
+
+      <section class="ink-section">
+        
+      <div class="wrap">
+        <div class="eyebrow">Level chemistry</div>
+        <h2>What hides at Level {level}</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-top: 24px;">
+          <div style="flex: 2 1 460px;">
+            <p style="font-size: 18px; color: #D5D8DE; margin: 0;">{rule ? `Lifting to Level ${level} exposes ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}` : `The underlying pigment at Level ${level} determines which tone family neutralizes it.`}</p>
+          </div>
+          <div style="flex: 1 1 240px; display: flex; align-items: center; gap: 12px;">
+            <div style="text-align: center;">
+              <div style="width: 84px; height: 84px; border-radius: 50%; background: #E19A36;"></div>
+              <div style="font-family: var(--font-mono); font-size: 13px; color: #A9AFBA; margin-top: 8px;">{rule?.exposed_underlying_pigment || 'Pigment'}</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 28px; color: #F2A58A;">+</div>
+            <div style="text-align: center;">
+              <div style="width: 84px; height: 84px; border-radius: 50%; background: #5A55B0;"></div>
+              <div style="font-family: var(--font-mono); font-size: 13px; color: #A9AFBA; margin-top: 8px;">Neutralizer</div>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 28px; color: #F2A58A;">=</div>
+            <div style="text-align: center;">
+              <div style="width: 84px; height: 84px; border-radius: 50%; background: #A99A7E;"></div>
+              <div style="font-family: var(--font-mono); font-size: 13px; color: #A9AFBA; margin-top: 8px;">Clean result</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      </section>
+
+      <div class="wrap">
+
+
+    <section>
+      <div class="section-head">
+        <h2>All Level {level} shades by tone</h2>
+        <span class="tag">{sortedTones.length} families</span>
+      </div>
+      {sortedTones.map(([tone, group], i) => (
+        <details open={i === 0}>
+          <summary style="cursor: pointer; font-weight: 700; font-size: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display);">
+            {tone} <span style="color: var(--mute); font-weight: 400; font-family: var(--font-body); font-size: 15px;">({pluralize(group.length, 'shade')})</span>
+          </summary>
+          <div class="grid grid-4" style="margin: 20px 0 32px;">
+            {group.map(s => (
+              <a href={`/shade/${s.product_line_slug}/${s.slug}/`} class="shade-card-lg" style="text-decoration: none;">
+                <Strand primary={s.swatch_hex_primary} highlight={s.swatch_hex_highlight} width="100%" height="110px" radius="0" />
+                <div class="body">
+                  <div class="code">{s.shade_code}</div>
+                  <div class="name">{s.shade_name}</div>
+                  <div class="line">{s.product_line}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+          <AdSlot id="level-end" />
+<div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/colors/">All color families</a>
+        <a href="/shades/">All shades</a>
+        <a href="/guides/">Color guides</a>
+      </div>
+    </div>
+  </div>
+</Base>

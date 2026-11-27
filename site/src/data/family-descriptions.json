@@ -1,0 +1,58 @@
+{
+  "warm": {
+    "editorial": "The warm family is the largest in our database because it includes every shade built on gold, copper, red, mahogany, or brown pigments — the tones that dominate the natural hair color spectrum. Warm shades are the most requested in salons because they mimic the sunlit warmth of natural hair. But they're also the fastest-fading: warm pigment molecules are larger than cool ones, which is why a warm brunette refreshes every 3-4 weeks while an ash brown can hold 6-8.",
+    "dominantNote": "Warm tones fade 2-3x faster than cool ones"
+  },
+  "cool": {
+    "editorial": "The cool family includes every shade built on ash, violet, pearl, blue, silver, or grey pigments — the tones that neutralize warmth. Cool shades are the corrective workhorses of the salon world: they cancel brassiness, tame orange lifts, and produce the icy platinum finishes that dominate current trends. They also fade slower than warm tones because cool pigment molecules are more stable once deposited.",
+    "dominantNote": "Cool tones fade slower — refresh every 4-6 weeks"
+  },
+  "red": {
+    "editorial": "Red hair is the rarest natural hair color — less than 2% of the world's population — but it's one of the most-requested at the salon. The red family includes every shade from copper through mahogany to true fire-engine red. All reds fade faster than any other tone family because red pigment molecules are the largest and release earliest during the wash cycle. Expect weekly maintenance for salon reds.",
+    "dominantNote": "Reds fade in 3-4 washes — the fastest of any tone"
+  },
+  "copper": {
+    "editorial": "Copper is pure orange-based warmth. It's the base of every natural redhead's color and the most visible warm tone at Levels 5-7. Copper shades work beautifully on olive and warm undertones but can wash out on cool-skinned users. They also require a developer volume below 30 to avoid over-deposit — copper over-develops faster than any other warm tone.",
+    "dominantNote": "Copper over-develops — use 20 volume maximum"
+  },
+  "mahogany": {
+    "editorial": "Mahogany sits between red and violet — deeper and cooler than copper, but warmer than a true violet. It's the base of the classic chocolate and 'cherry cola' shades. Mahogany is one of the most requested professional tones because it flatters every skin tone and ages beautifully as it fades through red into brown.",
+    "dominantNote": "Mahogany fades into brown — lower maintenance than pure red"
+  },
+  "brown": {
+    "editorial": "Brown is the most-worn hair color in the world — over 60% of women dye their hair brown at some point. The family covers every natural brown from Level 4 chocolate to Level 6 warm mocha, and it's the safest entry point for anyone new to coloring because it covers grey, matches most natural bases, and fades gracefully into its underlying warmth.",
+    "dominantNote": "Brown is the most forgiving family for corrective work"
+  },
+  "ash": {
+    "editorial": "Ash is the corrective family — every shade built on blue, green, or grey pigments designed to neutralize warmth. Ash brunettes and ash blondes dominate salon requests because the majority of DIY color disasters are 'too brassy' and ash is the fix. The ash family is also the least forgiving: applied over orange, it goes muddy; applied over pre-lightened hair, it goes green.",
+    "dominantNote": "Ash goes muddy over orange — pre-lighten first"
+  },
+  "violet": {
+    "editorial": "Violet is the platinum family — every shade built on violet, pearl, or iridescent pigments designed to cancel yellow. Violet shades are used almost exclusively as toners at Levels 9-10, over pre-lightened or bleached hair. The violet family is the most-requested toner range on the market — Redken Shades EQ 09V alone drives more dupe searches than any other single shade code.",
+    "dominantNote": "Violet cancels yellow — for platinum only, not brunette"
+  },
+  "gold": {
+    "editorial": "Gold is the warmth family — every shade built on yellow, beige, or gold pigments. Gold tones add natural shine and depth to hair without visible orange or red. They're the safest warm choice for users nervous about looking 'too warm' because gold fades gracefully into neutral. The gold family covers the widest level range — from Level 3 dark golden brown to Level 10 pale gold blonde.",
+    "dominantNote": "Gold fades to neutral — safe entry to warm tones"
+  },
+  "neutral": {
+    "editorial": "Neutral shades are the grey-coverage workhorses — every shade built with balanced, non-visible tone. They're used as the safest grey-coverage match, the base layer of corrective color, and the deposit-only refresh between salon visits. The NN and 00 series in the neutral family are specifically formulated for 100% white hair coverage, with higher pigment concentration than standard shades.",
+    "dominantNote": "NN and 00 series provide 100% grey coverage"
+  },
+  "blonde": {
+    "editorial": "The blonde family spans Levels 6 through 10 across every tone subfamily — ash, gold, violet, pearl, and neutral. Blonde is the most-requested salon color and the most challenging to maintain, because every shade above Level 8 requires pre-lightening to show its intended tone. Blondes also fade fastest to visible brassiness, which is why the blonde family generates the highest volume of cross-brand dupe searches on our site.",
+    "dominantNote": "Blonde requires pre-lightening above Level 8"
+  },
+  "brunette": {
+    "editorial": "Brunette spans Levels 3 through 5 — dark brown, medium brown, and light brown. It's the most-common natural hair color family globally, and the most forgiving for first-time colorists because brunette shades cover grey easily, match natural bases well, and rarely require pre-lightening. The brunette family is the largest segment of the retail box-dye market.",
+    "dominantNote": "Brunette rarely requires pre-lightening"
+  },
+  "black": {
+    "editorial": "The black family covers Levels 1 and 2 — pure black and near-black shades. It's the most challenging family to remove once applied (black pigment is densest and most permanent), so every shade in this family requires a strand test before full application. Black is also the most-requested color for corrective work (covering over-processed or uneven color) because its opacity hides underlying inconsistencies.",
+    "dominantNote": "Black is the hardest tone to remove — strand test first"
+  },
+  "platinum": {
+    "editorial": "Platinum is the lightest and coolest segment of the blonde family — Levels 9 through 10 in ash, violet, pearl, and cendre tones. Every platinum shade requires a pre-lightened base, usually to Level 10 or above, and is applied as a toner or demi-permanent gloss rather than a permanent color. Platinum is the highest-maintenance color family in our database: expect a 4-6 week refresh cycle and weekly purple shampoo.",
+    "dominantNote": "Platinum requires Level 10 pre-lightening"
+  }
+}

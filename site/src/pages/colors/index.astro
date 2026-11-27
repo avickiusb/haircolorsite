@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { COLOR_FAMILIES } from '../../lib/families';
+import { getShadesByFamily } from '../../lib/lookups';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/colors/`;
+
+const familiesWithData = COLOR_FAMILIES
+  .map(f => ({ ...f, shades: getShadesByFamily(f.slug) }))
+  .filter(f => f.shades.length > 0)
+  .sort((a, b) => b.shades.length - a.shades.length);
+
+const topFamilies = familiesWithData.slice(0, 3);
+const restFamilies = familiesWithData.slice(3);
+
+function preview(shades: any[], count: number) {
+  if (shades.length <= count) return shades;
+  const sorted = [...shades].sort((a: any, b: any) => Number(a.level_numeric) - Number(b.level_numeric));
+  const step = Math.max(1, Math.floor(sorted.length / count));
+  return Array.from({ length: count }, (_, i) => sorted[Math.min(sorted.length - 1, i * step)]);
+}
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Color families' }];
+const schema = [
+  collectionPageSchema('Hair Color Families', `${familiesWithData.length} families across every product line.`, canon, familiesWithData.length),
+  breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Color families', href: canon }]),
+];
+---
+<Base title="Hair Color Families — Every Tone Across 2,656 Shades" description="Browse hair color by family — blonde, warm, neutral, cool, brunette, red, ash, gold, platinum, mahogany, violet, copper, brown, black. 14 families across 37 product lines." canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
+      <div class="eyebrow">Color families · {familiesWithData.length} families</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Hair color families</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every shade grouped by color family — blonde, warm, neutral, cool, brunette, red, ash, gold, platinum, mahogany, violet, copper, brown, black.</p>
+
+      <div class="category-strip">
+        <a href="/shades/" class="category-pill">
+          <span class="num">01</span>
+          <span class="label">All shades</span>
+          <span class="meta">2,656</span>
+        </a>
+        <a href="/colors/level/7/" class="category-pill">
+          <span class="num">02</span>
+          <span class="label">Browse by level</span>
+          <span class="meta">1-12</span>
+        </a>
+        <a href="/brands/" class="category-pill">
+          <span class="num">03</span>
+          <span class="label">Browse by brand</span>
+          <span class="meta">17 brands</span>
+        </a>
+      </div>
+    </section>
+      <AdSlot id="colors-index-top" />
+
+
+    {topFamilies.length > 0 && (
+      <section style="padding-top: 32px !important;">
+        <div class="section-head">
+          <h2>Biggest families</h2>
+          <span class="tag">Top {topFamilies.length} by shade count</span>
+        </div>
+        <div class="family-hero-grid">
+          {topFamilies.map((f: any) => {
+            const previews = preview(f.shades, 4);
+            return (
+              <a href={`/colors/family/${f.slug}/`} class="family-hero-card">
+                <div class="family-hero-mosaic">
+                  {previews.map((s: any) => (
+                    <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                  ))}
+                </div>
+                <div class="family-hero-body">
+                  <div class="family-name">{f.label.replace(' Hair Color', '')}</div>
+                  <div class="family-count">{f.shades.length.toLocaleString()} shades</div>
+                  <div class="family-desc">{f.shortDescription}</div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {restFamilies.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>More families</h2>
+          <span class="tag">{restFamilies.length} families</span>
+        </div>
+        <div class="family-compact-grid">
+          {restFamilies.map((f: any) => {
+            const previews = preview(f.shades, 3);
+            return (
+              <a href={`/colors/family/${f.slug}/`} class="family-compact-card">
+                <div class="family-compact-preview">
+                  {previews.map((s: any) => (
+                    <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                  ))}
+                </div>
+                <div class="family-compact-name">{f.label.replace(' Hair Color', '')}</div>
+                <div class="family-compact-count">{f.shades.length.toLocaleString()} shades</div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    <section style="padding-top: 0 !important;">
+      <div class="answer-block">
+        <h2>What is a hair color family?</h2>
+        <p>A color family groups shades by their dominant tone — blonde for lightness, warm for gold/copper/red, neutral for balanced brunettes, cool for ash/violet/silver. Each family page lists every shade at that tone across all 37 product lines, grouped by level so you can compare at the same lightness.</p>
+      </div>
+    </section>
+
+    <div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/shades/">All 2,656 shades</a>
+        <a href="/brands/">All brands</a>
+        <a href="/convert/">Conversion charts</a>
+        <a href="/guides/">Guides</a>
+      </div>
+    </div>
+  </div>
+</Base>

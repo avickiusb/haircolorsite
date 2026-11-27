@@ -1,0 +1,21 @@
+---
+interface Props {
+  primary: string;
+  highlight?: string;
+  width?: string;
+  height?: string;
+  radius?: string;
+  class?: string;
+}
+const {
+  primary,
+  highlight,
+  width = '34px',
+  height = '52px',
+  radius = '8px',
+  class: extraClass = ''
+} = Astro.props;
+const bValue = highlight || `color-mix(in srgb, ${primary} 66%, white)`;
+const style = `--a:${primary};--b:${bValue};width:${width};height:${height};border-radius:${radius};`;
+---
+<span class={`strand ${extraClass}`} style={style} aria-hidden="true"></span>

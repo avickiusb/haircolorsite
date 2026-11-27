@@ -1,0 +1,33 @@
+---
+import adsConfig from '../data/ads.json';
+import AdSlot from './AdSlot.astro';
+const globalEnabled = (adsConfig as any).globalEnabled;
+const slot = (adsConfig as any).slots.find((s: any) => s.id === 'anchor-mobile');
+const shouldRender = Boolean(globalEnabled && slot && slot.enabled);
+---
+{shouldRender && (
+  <div class="anchor-mobile" id="anchor-mobile-slot" role="complementary" aria-label="Advertisement">
+    <button class="anchor-close" type="button" aria-label="Close advertisement">×</button>
+    <AdSlot id="anchor-mobile" />
+  </div>
+)}
+{shouldRender && (
+  <script>
+    (function() {
+      var anchor = document.getElementById('anchor-mobile-slot');
+      if (!anchor) return;
+      var dismissed = false;
+      try { dismissed = sessionStorage.getItem('hcc-anchor-dismissed') === '1'; } catch (e) {}
+      if (dismissed) { anchor.style.display = 'none'; return; }
+      document.body.classList.add('has-anchor');
+      var close = anchor.querySelector('.anchor-close');
+      if (close) {
+        close.addEventListener('click', function() {
+          anchor.style.display = 'none';
+          document.body.classList.remove('has-anchor');
+          try { sessionStorage.setItem('hcc-anchor-dismissed', '1'); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+)}

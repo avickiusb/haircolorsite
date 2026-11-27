@@ -1,0 +1,242 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { familyTitle } from '../../../lib/seo';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { COLOR_FAMILIES } from '../../../lib/families';
+import { getShadesByFamily } from '../../../lib/lookups';
+import { levelName, pluralize } from '../../../lib/format';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
+import familyDescriptions from '../../../data/family-descriptions.json';
+
+export function getStaticPaths() {
+  return COLOR_FAMILIES.map(f => ({ params: { family: f.slug }, props: { family: f } }));
+}
+
+const { family } = Astro.props;
+const familyShades = getShadesByFamily(family.slug);
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/colors/family/${family.slug}/`;
+
+// Editorial description (hand-written)
+const editorial = (familyDescriptions as any)[family.slug]?.editorial || family.longDescription;
+const dominantNote = (familyDescriptions as any)[family.slug]?.dominantNote || '';
+
+// Level distribution
+const byLevel = new Map<number, any[]>();
+for (const s of familyShades) {
+  const lv = Math.round(Number(s.level_numeric));
+  if (!byLevel.has(lv)) byLevel.set(lv, []);
+  byLevel.get(lv).push(s);
+}
+const sortedLevels = Array.from(byLevel.keys()).sort((a, b) => a - b);
+const maxLevelCount = Math.max(...Array.from(byLevel.values()).map(g => g.length));
+
+// Subfamilies (only for composites)
+const subfamilies: { tone: string; shades: any[] }[] = [];
+if (family.tones.length >= 3) {
+  for (const tone of family.tones) {
+    const group = familyShades.filter(s => s.primary_tone === tone);
+    if (group.length >= 10) subfamilies.push({ tone, shades: group });
+  }
+}
+subfamilies.sort((a, b) => b.shades.length - a.shades.length);
+
+// Wide mosaic — 12 shades across all levels and tones
+function sampleWide(shades: any[], count: number) {
+  if (shades.length <= count) return shades;
+  const sorted = [...shades].sort((a, b) => {
+    const lvDiff = Number(a.level_numeric) - Number(b.level_numeric);
+    if (lvDiff !== 0) return lvDiff;
+    return a.primary_tone.localeCompare(b.primary_tone);
+  });
+  const step = Math.max(1, Math.floor(sorted.length / count));
+  const picks: any[] = [];
+  for (let i = 0; i < count; i++) {
+    const idx = Math.min(sorted.length - 1, i * step);
+    picks.push(sorted[idx]);
+  }
+  return picks;
+}
+const mosaic = sampleWide(familyShades, 12);
+
+// Featured — 6 high-confidence shades spread across levels
+function featuredShades(shades: any[], count: number) {
+  const byLv = new Map<number, any[]>();
+  for (const s of shades) {
+    const lv = Math.round(Number(s.level_numeric));
+    if (!byLv.has(lv)) byLv.set(lv, []);
+    byLv.get(lv).push(s);
+  }
+  const levels = Array.from(byLv.keys()).sort((a, b) => a - b);
+  const picks: any[] = [];
+  const step = Math.max(1, Math.floor(levels.length / count));
+  for (let i = 0; i < levels.length && picks.length < count; i += step) {
+    const group = byLv.get(levels[i]);
+    picks.push(group[Math.floor(group.length / 2)]);
+  }
+  return picks;
+}
+const featured = featuredShades(familyShades, 6);
+
+const byLine = new Map<string, any>();
+for (const s of familyShades) {
+  if (!byLine.has(s.product_line)) byLine.set(s.product_line, { line: s.product_line, lineSlug: s.product_line_slug, brand: s.brand_title, shades: [] });
+  byLine.get(s.product_line).shades.push(s);
+}
+const linesSorted = Array.from(byLine.values()).sort((a, b) => b.shades.length - a.shades.length);
+
+const brandCount = new Set(familyShades.map((s: any) => s.brand_title)).size;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Color families', href: '/colors/' },
+  { name: family.label.replace(' Hair Color', '') },
+];
+
+const faqs = [
+  { question: `How many ${family.label.toLowerCase()} shades exist?`, answer: `Our database contains ${pluralize(familyShades.length, 'shade')} in the ${family.label.toLowerCase()} family, across ${pluralize(linesSorted.length, 'product line')} from ${pluralize(brandCount, 'brand')}, spanning Levels ${family.levelMin} through ${family.levelMax}.` },
+  { question: `What tones are in the ${family.label.toLowerCase()} family?`, answer: family.tones.length > 0 ? `The ${family.label.toLowerCase()} family includes ${family.tones.join(', ')} tones.` : `The ${family.label.toLowerCase()} family is defined by level rather than tone, spanning Levels ${family.levelMin} to ${family.levelMax}.` },
+  { question: `Which level is most common in the ${family.label.toLowerCase()} family?`, answer: `Level ${sortedLevels.reduce((max, lv) => byLevel.get(lv)!.length > byLevel.get(max)!.length ? lv : max, sortedLevels[0])} has the most ${family.label.toLowerCase()} shades — ${pluralize(Math.max(...Array.from(byLevel.values()).map(g => g.length)), 'shade')}. ${dominantNote}` },
+];
+
+const schema = [
+  collectionPageSchema(family.label, family.shortDescription, canon, familyShades.length),
+  breadcrumbSchema(crumbs.filter(c => c.href).map(c => ({ name: c.name, href: siteBase + c.href })).concat([{ name: family.label, href: canon }])),
+  faqSchema(faqs),
+];
+---
+<Base title={familyTitle(family, familyShades.length)} description={family.shortDescription} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+      <div class="eyebrow">{pluralize(familyShades.length, 'shade')} · {pluralize(linesSorted.length, 'line')} · {pluralize(brandCount, 'brand')}</div>
+      <h1 style="font-size: clamp(44px, 7vw, 96px); margin-bottom: 20px;">{family.label}</h1>
+      {dominantNote && (
+        <div style="font-family: var(--font-mono); font-size: 13px; color: var(--sig); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.06em;">◆ {dominantNote}</div>
+      )}
+      <p class="lead" style="max-width: 72ch;">{editorial}</p>
+
+      {/* Wide mosaic — 12 shades */}
+      <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 80px; margin-top: 32px; border-radius: var(--r-md); overflow: hidden;">
+        {mosaic.map((s: any) => (
+          <a href={`/shade/${s.product_line_slug}/${s.slug}/`} style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></a>
+        ))}
+      </div>
+    </section>
+      <AdSlot id="family-top" />
+
+
+    {/* Level distribution chart */}
+    <section>
+      <div class="section-head">
+        <h2 style="font-size: 20px;">Shade distribution by level</h2>
+        <span class="tag">Levels {family.levelMin}–{family.levelMax}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 12px;">
+        {sortedLevels.map(lv => {
+          const count = byLevel.get(lv)!.length;
+          const widthPct = Math.round((count / maxLevelCount) * 100);
+          return (
+            <a href={`/colors/level/${lv}/`} style="display: grid; grid-template-columns: 100px 1fr 60px; gap: 12px; align-items: center; text-decoration: none; color: inherit; padding: 4px 0;">
+              <span style="font-size: 12px; color: var(--ink2);">L{lv} {levelName(lv).replace(/^Level \d+ — /, '')}</span>
+              <div style="background: var(--paper); height: 20px; border-radius: 3px; overflow: hidden;">
+                <div style={`height: 100%; width: ${widthPct}%; background: var(--sig); opacity: 0.85;`}></div>
+              </div>
+              <span style="font-family: var(--font-mono); font-size: 12px; color: var(--mute); text-align: right;">{count}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    {/* Subfamilies — composite only */}
+    {subfamilies.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2 style="font-size: 20px;">Within {family.label.toLowerCase()}</h2>
+          <span class="tag">{subfamilies.length} tone families</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+          {subfamilies.map(sub => (
+            <a href={`/colors/family/${family.slug}/#${sub.tone.toLowerCase()}`} style="padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); text-decoration: none; color: inherit;">
+              <div style="font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px;">{sub.tone}</div>
+              <div style="font-family: var(--font-mono); font-size: 12px; color: var(--mute); margin-bottom: 10px;">{sub.shades.length} shades</div>
+              <div style="display: flex; gap: 3px; height: 40px;">
+                {sub.shades.slice(0, 4).map((s: any) => (
+                  <div style={`flex: 1; border-radius: 3px; background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                ))}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* Featured shades */}
+    <section>
+      <div class="section-head">
+        <h2 style="font-size: 20px;">Featured {family.label.toLowerCase()} shades</h2>
+        <span class="tag">Spread across levels</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+        {featured.map((s: any) => (
+          <a href={`/shade/${s.product_line_slug}/${s.slug}/`} style="padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); text-decoration: none; color: inherit;">
+            <div style={`aspect-ratio: 3/2; border-radius: 4px; margin-bottom: 8px; background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+            <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--ink);">{s.shade_code}</div>
+            <div style="font-size: 12px; color: var(--ink2); margin-top: 2px; line-height: 1.3;">{s.shade_name}</div>
+            <div style="font-size: 11px; color: var(--mute); margin-top: 4px;">L{Math.round(s.level_numeric)} · {s.product_line}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {/* By-level full grid */}
+    <section>
+      <div class="section-head">
+        <h2 style="font-size: 20px;">All {family.label.toLowerCase()} shades by level</h2>
+      </div>
+      {sortedLevels.map(lv => (
+        <details>
+          <summary style="cursor: pointer; font-weight: 700; font-size: 17px; padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+            <span>Level {lv} — {levelName(lv).replace(/^Level \d+ — /, '')}</span>
+            <span style="color: var(--mute); font-weight: 400; font-family: var(--font-mono); font-size: 12px;">{pluralize(byLevel.get(lv)!.length, 'shade')}</span>
+          </summary>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); gap: 8px; margin: 14px 0 24px; justify-content: start;">
+            {byLevel.get(lv)!.sort((a: any, b: any) => a.brand_title.localeCompare(b.brand_title)).map((s: any) => (
+              <a href={`/shade/${s.product_line_slug}/${s.slug}/`} style="text-decoration: none; color: inherit; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); overflow: hidden;">
+                <div style={`height: 60px; background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                <div style="padding: 8px 10px;">
+                  <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink);">{s.shade_code}</div>
+                  <div style="font-size: 11px; color: var(--ink2); margin-top: 2px; line-height: 1.3;">{s.shade_name}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+          <AdSlot id="family-end" />
+<div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/colors/">All color families</a>
+        <a href="/shades/">All 2,656 shades</a>
+        <a href="/brands/">All brands</a>
+        <a href="/guides/">Color guides</a>
+      </div>
+    </div>
+  </div>
+</Base>

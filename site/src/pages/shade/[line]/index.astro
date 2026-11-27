@@ -1,0 +1,327 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { lineTitle } from '../../../lib/seo';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { shades, brands, slugify, getShadesByLine } from '../../../lib/lookups';
+import { conversions, shadeMap } from '../../../lib/lookups';
+import { levelName, formulaShort } from '../../../lib/format';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  const seen = new Set<string>();
+  const paths: any[] = [];
+  for (const s of shades) {
+    const slug = s.product_line_slug;
+    if (!slug || seen.has(slug)) continue;
+    seen.add(slug);
+    paths.push({ params: { line: slug }, props: { lineSlug: slug } });
+  }
+  return paths;
+}
+
+const { lineSlug } = Astro.props;
+const lineShades = getShadesByLine(lineSlug);
+const first = lineShades[0];
+const line = brands.find((b: any) => b.product_line === first.product_line) || {};
+const brandName = line.brand_name || first.brand_title;
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/shade/${lineSlug}/`;
+
+const allLevels = lineShades.map((s: any) => Math.round(Number(s.level_numeric))).filter((n: number) => n >= 1 && n <= 12);
+const levelMin = Math.min(...allLevels);
+const levelMax = Math.max(...allLevels);
+
+const toneSet = new Set<string>();
+for (const s of lineShades) if (s.primary_tone) toneSet.add(s.primary_tone);
+const tones = Array.from(toneSet).sort();
+
+function getTopEquivalents(shadeId: string, currentLine: string) {
+  const c = conversions[shadeId];
+  if (!c) return [];
+  const all = [...(c.best_match || []), ...(c.sections?.salon || []), ...(c.sections?.diy || [])];
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const id of all) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const m = shadeMap.get(id);
+    if (!m) continue;
+    if (m.product_line === currentLine) continue;
+    result.push(m.shade_code);
+    if (result.length >= 3) break;
+  }
+  return result;
+}
+
+const decoderShade = lineShades.find((s: any) => /[A-Za-z]/.test(s.shade_code) && s.shade_code.length > 2) || first;
+const decoderLevelPart = decoderShade.shade_code.replace(/[A-Za-z].*$/, '');
+const decoderTonePart = decoderShade.shade_code.match(/[A-Za-z].*$/)?.[0] || '';
+const decoderLevel = Math.round(Number(decoderShade.level_numeric));
+const decoderTone = decoderShade.primary_tone;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Brands', href: '/brands/' },
+  { name: brandName, href: `/brands/${slugify(brandName)}/` },
+  { name: first.product_line },
+];
+
+const faqs = [
+  { question: `What is ${first.product_line}?`, answer: `${first.product_line} is a ${line.formula_type || 'hair color'} line from ${brandName}. It contains ${lineShades.length} shades spanning Levels ${levelMin} through ${levelMax}. ${line.default_mixing_ratio ? 'Mix ' + line.default_mixing_ratio + ' with ' + (line.recommended_developer || 'developer') + '.' : 'It is ready to use.'}` },
+  { question: `Does ${first.product_line} lighten hair?`, answer: line.formula_family === 'demi' ? `No. ${first.product_line} is a demi-permanent formula — zero lift, deposit only. It tones and adds gloss.` : line.formula_family === 'semi' ? `No. ${first.product_line} is a semi-permanent direct dye — deposit only. Apply over pre-lightened hair.` : `Yes. ${first.product_line} is permanent and can lift 1-4 levels depending on developer volume.` },
+  { question: `What is the developer for ${first.product_line}?`, answer: line.recommended_developer ? `${first.product_line} requires ${line.recommended_developer} at a ${line.default_mixing_ratio || '1:1'} mixing ratio. Using a different developer alters lift and deposit behaviour.` : `${first.product_line} is a direct dye and requires no developer.` },
+  { question: `How many ${first.product_line} shades are there?`, answer: `${first.product_line} includes ${lineShades.length} shades in our database, spanning Levels ${levelMin} (${levelName(levelMin).replace(/^Level \d+ — /, '')}) through Level ${levelMax} (${levelName(levelMax).replace(/^Level \d+ — /, '')}).` },
+];
+
+const schema = [
+  collectionPageSchema(first.product_line, `${lineShades.length} shades from ${brandName} ${first.product_line}`, canon, lineShades.length),
+  breadcrumbSchema(crumbs.filter((c: any) => c.href).map((c: any) => ({ name: c.name, href: siteBase + c.href })).concat([{ name: first.product_line, href: canon }])),
+  faqSchema(faqs),
+];
+---
+<Base title={lineTitle(line, lineShades.length)} description={`Complete ${first.product_line} shade chart: ${lineShades.length} shades from ${brandName}, mix ratio ${line.default_mixing_ratio || 'ready to use'}, ${line.formula_type || 'color'}. Cross-brand equivalents for every shade.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: end;">
+        <div style="flex: 2 1 460px;">
+          <div class="eyebrow">Brand line · {line.market_tier || 'Professional salon'} · {formulaShort(line.formula_type || '')}</div>
+          <h1 style="font-size: clamp(40px, 6vw, 88px);">{first.product_line} shade chart &amp; equivalents</h1>
+          <p class="lead" style="margin-top: 20px;">Every {first.product_line} shade decoded, with the closest match in other salon, beauty-supply and retail lines. {line.formula_family === 'demi' ? 'Zero lift, deposit only, usually 20 minutes.' : line.formula_family === 'semi' ? 'Direct dye, no developer, 20-30 minutes.' : 'Permanent oxidative formula, 30-35 minutes.'}</p>
+        </div>
+        <div style="flex: 1 1 300px;">
+          <div class="line-chemistry-grid">
+            <div class="line-chemistry-tile">
+              <div class="eyebrow">Mix</div>
+              <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 500; color: var(--ink);">{line.default_mixing_ratio || 'RTU'}</div>
+            </div>
+            <div class="line-chemistry-tile">
+              <div class="eyebrow">Developer</div>
+              <div style="font-weight: 600; font-size: 13px; color: var(--ink); line-height: 1.3;">{line.recommended_developer || 'None'}</div>
+            </div>
+            <div class="line-chemistry-tile">
+              <div class="eyebrow">Process</div>
+              <div style="font-weight: 600; font-size: 13px; color: var(--ink);">{line.formula_family === 'demi' ? '20 min' : line.formula_family === 'semi' ? '20-30 min' : '30-35 min'}</div>
+            </div>
+            <div class="line-chemistry-tile">
+              <div class="eyebrow">Lift</div>
+              <div style="font-weight: 600; font-size: 13px; color: var(--ink);">{line.formula_family === 'demi' || line.formula_family === 'semi' ? '0 levels' : '1-4 levels'}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <AdSlot id="line-hub-top" />
+
+
+    <section style="padding-top: 0 !important;">
+      <div class="answer-block">
+        <h2>What is {first.product_line} and how do you mix it?</h2>
+        <p>{first.product_line} is a {line.formula_type || 'hair color'} line from {brandName}, containing {lineShades.length} shades across Levels {levelMin}-{levelMax}. {line.default_mixing_ratio ? 'Mix ' + line.default_mixing_ratio + ' with ' + (line.recommended_developer || 'the matching developer') + '.' : 'It is ready to use with no developer.'} {line.formula_family === 'demi' ? 'It deposits colour and tone but does not lift, so it is a toner for already-lightened hair — not a bleach replacement.' : line.formula_family === 'semi' ? 'It is a direct dye that deposits only, best applied over pre-lightened hair for vivid results.' : 'It lifts and deposits, so it can lighten natural hair by 1-4 levels depending on developer strength.'}</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Searchable shade chart</h2>
+        <span class="tag"><span id="shade-count">{lineShades.length}</span> of {lineShades.length} shades</span>
+      </div>
+      <p style="margin-bottom: 16px; font-size: 14px; color: var(--ink2);">Filter by tone; search accepts <code style="font-family: var(--font-mono); background: var(--bg); padding: 1px 5px; border-radius: 3px;">{decoderShade.shade_code}</code> or a partial name.</p>
+
+      <div class="shade-search-bar">
+        <input type="text" id="shade-search" placeholder="Search code or name ({decoderShade.shade_code}, neutral, ash...)" aria-label="Search shades" />
+        <div class="tone-filter-bar" role="group" aria-label="Filter by tone">
+          <button type="button" data-tone-filter="all" aria-pressed="true">All</button>
+          {tones.map((t: string) => (
+            <button type="button" data-tone-filter={t} aria-pressed="false">{t}</button>
+          ))}
+        </div>
+      </div>
+
+      <table class="shade-chart-table">
+        <caption class="sr">{first.product_line} shade chart with cross-brand equivalents</caption>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Code</th>
+            <th scope="col">Name</th>
+            <th scope="col">Level</th>
+            <th scope="col">Tone</th>
+            <th scope="col">Equivalents</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {lineShades.map((s: any) => {
+            const eq = getTopEquivalents(s.shade_id, s.product_line);
+            return (
+              <tr data-shade-row data-code={s.shade_code} data-name={s.shade_name} data-tone={s.primary_tone}>
+                <td><div style={`width: 30px; height: 44px; border-radius: 4px; background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div></td>
+                <td class="code-cell">{s.shade_code}</td>
+                <td>{s.shade_name}</td>
+                <td style="font-family: var(--font-mono); font-size: 13px; color: var(--ink2);">{Math.round(Number(s.level_numeric))}</td>
+                <td><span class="tag" style="font-size: 10px;">{s.primary_tone}</span></td>
+                <td class="equiv-cell">{eq.length > 0 ? eq.join(' · ') : '—'}</td>
+                <td><a href={`/shade/${s.product_line_slug}/${s.slug}/`} style="font-family: var(--font-mono); font-size: 12px; color: var(--sig);">View &rarr;</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+      </div>
+
+      <section class="ink-section">
+        
+      <div class="wrap">
+        <div class="eyebrow">Formula chemistry</div>
+        <h2>Permanent, demi or semi: what changes</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px;">
+          <div style="border: 1px solid #3B404A; border-radius: 14px; padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h3 style="color: #F3F2EE; font-size: 17px; margin: 0;">Permanent oxidative</h3>
+              {line.formula_family === 'permanent' && <span class="tag tag-ok" style="font-size: 10px;">This line</span>}
+            </div>
+            <p style="color: #C9CDD5; font-size: 14px; margin: 10px 0 0; line-height: 1.5;">Alkaline, mixed with 10-40 vol developer. Lifts and deposits, covers grey, lasts until regrowth. Examples: Koleston Perfect, Majirel, Igora Royal.</p>
+          </div>
+          <div style="border: 1px solid #3B404A; border-radius: 14px; padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h3 style="color: #F3F2EE; font-size: 17px; margin: 0;">Demi-permanent</h3>
+              {line.formula_family === 'demi' && <span class="tag tag-ok" style="font-size: 10px;">This line</span>}
+            </div>
+            <p style="color: #C9CDD5; font-size: 14px; margin: 10px 0 0; line-height: 1.5;">Low pH, no lift. Adds gloss and tone, fades in 4-6 weeks. Best for refreshing toner on lightened hair.</p>
+          </div>
+          <div style="border: 1px solid #3B404A; border-radius: 14px; padding: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h3 style="color: #F3F2EE; font-size: 17px; margin: 0;">Semi-permanent</h3>
+              {line.formula_family === 'semi' && <span class="tag tag-ok" style="font-size: 10px;">This line</span>}
+            </div>
+            <p style="color: #C9CDD5; font-size: 14px; margin: 10px 0 0; line-height: 1.5;">No developer, no chemical change. Coats the cuticle, washes out in 4-8 shampoos. Vivid lines like Arctic Fox.</p>
+          </div>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 14px; color: #A9AFBA; margin-top: 24px;">Mixing example: 30 g {first.product_line} + 30 g {line.recommended_developer || 'developer'} = 60 g total, enough for shoulder-length hair.</p>
+      </div>
+    
+      </section>
+
+      <div class="wrap">
+
+
+    <section>
+      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center;">
+        <div>
+          <div class="eyebrow">Numbering system</div>
+          <h2 style="font-size: clamp(28px, 3vw, 40px); margin-top: 8px;">How to read a {first.product_line} code</h2>
+          <p style="margin-top: 16px; font-size: 14px; color: var(--ink2);">Two digits for the level, then letters or digits for the base tone. Doubled letters mean stronger reflect.</p>
+        </div>
+        <div>
+          <div class="card-emph" style="padding: clamp(20px, 3vw, 28px);">
+            <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+              <div style="font-family: var(--font-mono); font-size: clamp(52px, 8vw, 84px); letter-spacing: -0.03em; line-height: 1; color: var(--ink);">
+                {decoderLevelPart}<span style="color: var(--sig);">{decoderTonePart}</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 180px;">
+                <div style="display: flex; gap: 8px; align-items: baseline;">
+                  <span style="font-family: var(--font-mono); font-size: 12px; background: var(--bg); padding: 2px 6px; border-radius: 3px;">{decoderLevelPart}</span>
+                  <span style="font-size: 14px; color: var(--ink2);">Level {decoderLevel}, {levelName(decoderLevel).replace(/^Level \d+ — /, '').toLowerCase()}</span>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: baseline;">
+                  <span style="font-family: var(--font-mono); font-size: 12px; background: var(--sigbg); color: var(--sig); padding: 2px 6px; border-radius: 3px;">{decoderTonePart}</span>
+                  <span style="font-size: 14px; color: var(--ink2);">{decoderTone} base</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Convert this line to another</h2>
+        <a href={`/convert/`} class="action">All charts</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+        {[lineShades.find((s: any) => s.product_line !== first.product_line)?.product_line_slug, 'redken-shades-eq', 'wella-koleston'].map((slug: any, i: number) => {
+          if (!slug) return null;
+          const targetLine = brands.find((b: any) => b.product_line_slug === slug) || brands.find((b: any) => slug === b.product_line.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+          if (!targetLine) return null;
+          const targetShades = shades.filter((s: any) => s.product_line === targetLine.product_line);
+          if (targetShades.length === 0) return null;
+          const sorted = [first.product_line_slug, targetShades[0].product_line_slug].sort();
+          return (
+            <a href={`/convert/${sorted[0]}/to/${sorted[1]}/`} class="card" style="text-decoration: none; padding: 16px;">
+              <div style="font-family: var(--font-mono); font-size: 11px; color: var(--mute); margin-bottom: 6px;">/convert/</div>
+              <div style="font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink);">{first.product_line} &harr; {targetLine.product_line}</div>
+            </a>
+          );
+        }).filter(Boolean)}
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>{first.product_line} questions</h2>
+      {faqs.map((f: any) => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+          <AdSlot id="line-hub-end" />
+<div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/brands/">All brands</a>
+        <a href={`/brands/${slugify(brandName)}/`}>{brandName}</a>
+        <a href="/shades/">All shades</a>
+        <a href="/convert/">Conversion charts</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var search = document.getElementById('shade-search');
+      var countEl = document.getElementById('shade-count');
+      var rows = document.querySelectorAll('[data-shade-row]');
+      var chips = document.querySelectorAll('[data-tone-filter]');
+      if (!search || rows.length === 0) return;
+      var activeTone = 'all';
+
+      function normalize(str) {
+        return String(str).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^0+(?=\d)/, '');
+      }
+
+      function update() {
+        var q = normalize(search.value);
+        var nameQ = search.value.toLowerCase().trim();
+        var shown = 0;
+        rows.forEach(function(row) {
+          var rowTone = row.getAttribute('data-tone') || '';
+          var code = normalize(row.getAttribute('data-code') || '');
+          var name = (row.getAttribute('data-name') || '').toLowerCase();
+          var toneOk = activeTone === 'all' || rowTone === activeTone;
+          var textOk = !q || code.indexOf(q) !== -1 || name.indexOf(nameQ) !== -1;
+          var vis = toneOk && textOk;
+          row.style.display = vis ? '' : 'none';
+          if (vis) shown++;
+        });
+        if (countEl) countEl.textContent = shown;
+      }
+
+      search.addEventListener('input', update);
+      chips.forEach(function(chip) {
+        chip.addEventListener('click', function() {
+          chips.forEach(function(c) { c.setAttribute('aria-pressed', 'false'); });
+          chip.setAttribute('aria-pressed', 'true');
+          activeTone = chip.getAttribute('data-tone-filter');
+          update();
+        });
+      });
+    })();
+  </script>
+</Base>

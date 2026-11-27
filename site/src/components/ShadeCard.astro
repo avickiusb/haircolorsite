@@ -1,0 +1,18 @@
+---
+import Strand from './Strand.astro';
+interface Props {
+  shade: any;
+  href?: string;
+  showLine?: boolean;
+}
+const { shade, href, showLine = true } = Astro.props;
+const url = href || `/shade/${shade.product_line_slug}/${shade.slug}/`;
+---
+<a href={url} class="shade-card">
+  <Strand primary={shade.swatch_hex_primary} highlight={shade.swatch_hex_highlight} width="34px" height="52px" />
+  <div class="info">
+    <div class="code">{shade.shade_code}</div>
+    <div class="name">{shade.shade_name}</div>
+    {showLine && <div class="line">{shade.product_line} · Level {Math.round(shade.level_numeric)} · {shade.primary_tone}</div>}
+  </div>
+</a>

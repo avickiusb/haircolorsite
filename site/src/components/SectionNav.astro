@@ -1,0 +1,11 @@
+---
+interface Props {
+  items: { id: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+<div class="section-nav">
+  <nav>
+    {items.map(item => <a href={`#${item.id}`}>{item.label}</a>)}
+  </nav>
+</div>

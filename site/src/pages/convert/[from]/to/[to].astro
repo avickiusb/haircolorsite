@@ -1,0 +1,223 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import AdSlot from '../../../../components/AdSlot.astro';
+import { chartTitle } from '../../../../lib/seo';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import Strand from '../../../../components/Strand.astro';
+import { shades, conversions, brands, shadeMap } from '../../../../lib/lookups';
+import { formulaShort, pluralize } from '../../../../lib/format';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../../lib/schema';
+
+import validPairsData from '../../../../data/valid-pairs.json';
+export function getStaticPaths() {
+  return (validPairsData as any[]).map((p: any) => ({
+    params: { from: p.from, to: p.to },
+    props: { fromSlug: p.from, toSlug: p.to }
+  }));
+}
+
+const { fromSlug, toSlug } = Astro.props;
+const fromShades = shades.filter(s => s.product_line_slug === fromSlug);
+const toShades = shades.filter(s => s.product_line_slug === toSlug);
+const fromLine = fromShades[0];
+const toLine = toShades[0];
+const fromBrand = brands.find(b => b.product_line === fromLine.product_line) || {};
+const toBrand = brands.find(b => b.product_line === toLine.product_line) || {};
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/convert/${fromSlug}/to/${toSlug}/`;
+
+function bestMatchInLine(shadeId: string, targetLine: string) {
+  const c = conversions[shadeId];
+  if (!c) return null;
+  const all = [...(c.best_match || []), ...(c.sections?.salon || []), ...(c.sections?.diy || [])];
+  for (const id of all) {
+    const t = shadeMap.get(id);
+    if (t && t.product_line === targetLine) return t;
+  }
+  return null;
+}
+
+const forward = fromShades.map(s => ({ from: s, to: bestMatchInLine(s.shade_id, toLine.product_line) }));
+const reverse = toShades.map(s => ({ from: s, to: bestMatchInLine(s.shade_id, fromLine.product_line) }));
+const forwardMatched = forward.filter(r => r.to).length;
+const reverseMatched = reverse.filter(r => r.to).length;
+
+const levelDeltas = forward.filter(r => r.to).map(r => Math.abs(Number(r.from.level_numeric) - Number(r.to.level_numeric)));
+const avgDelta = levelDeltas.length ? (levelDeltas.reduce((a, b) => a + b, 0) / levelDeltas.length).toFixed(1) : '0';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Converter', href: '/convert/' },
+  { name: `${fromLine.product_line} ↔ ${toLine.product_line}` },
+];
+
+const faqs = [
+  { question: `Is ${toLine.product_line} the same as ${fromLine.product_line}?`, answer: `No, but several shades match closely. ${fromLine.product_line} is ${formulaShort(fromBrand.formula_type || 'color')}, while ${toLine.product_line} is ${formulaShort(toBrand.formula_type || 'color')}. Pick the ${toLine.product_line} shade at the same level and tone, then cut the processing time and strand test.` },
+  { question: `How many ${fromLine.product_line} shades have a ${toLine.product_line} match?`, answer: `${forwardMatched} of ${fromShades.length} ${fromLine.product_line} shades have a verified equivalent in ${toLine.product_line} at the same level and tone family. Average level delta across all matches is ${avgDelta}.` },
+  { question: `What if my shade has no match?`, answer: `${fromShades.length - forwardMatched} ${fromLine.product_line} shades have no ${toLine.product_line} match at the same level and tone. For those, choose the nearest match by shifting one level or one tone-step away, or stay within the source line for that specific shade.` },
+];
+
+const schema = [
+  collectionPageSchema(`${fromLine.product_line} to ${toLine.product_line} Converter`, `Full conversion table between ${fromLine.product_line} and ${toLine.product_line}.`, canon, forwardMatched + reverseMatched),
+  breadcrumbSchema(crumbs.filter(c => c.href).map(c => ({ name: c.name, href: siteBase + c.href })).concat([{ name: `${fromLine.product_line} ↔ ${toLine.product_line}`, href: canon }])),
+  faqSchema(faqs),
+];
+---
+<Base title={chartTitle(fromLine.product_line, toLine.product_line)} description={`${forwardMatched} ${fromLine.product_line} shades matched to ${toLine.product_line}, plus ${reverseMatched} reverse matches. Verified conversion table with level, tone, and formula comparison.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+      <div class="eyebrow">Conversion chart</div>
+      <h1 style="max-width: 22ch;">{fromLine.product_line} to {toLine.product_line}</h1>
+      <p class="lead" style="margin-top: 16px;">Each {fromLine.product_line} shade with its nearest {toLine.product_line} equivalent, scored for level, tone and formula. {formulaShort(fromBrand.formula_type || '')} to {formulaShort(toBrand.formula_type || '')}.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px;">
+        <span class="tag tag-ok" style="padding: 6px 12px; font-size: 13px;">{fromLine.product_line}</span>
+        <span style="font-family: var(--font-mono); color: var(--sig);">⇄</span>
+        <span class="tag tag-warn" style="padding: 6px 12px; font-size: 13px;">{toLine.product_line}</span>
+        <a href="#reverse" class="btn btn-ghost" style="min-height: 40px; padding: 0 14px; font-size: 13px;">Jump to reverse ↓</a>
+      </div>
+    </section>
+      <AdSlot id="chart-top" />
+
+
+    <section>
+      <div class="answer-block">
+        <h2>Is {toLine.product_line} the same as {fromLine.product_line}?</h2>
+        <p>No, but several shades match closely. {fromLine.product_line} is {formulaShort(fromBrand.formula_type || 'color')}, while {toLine.product_line} is {formulaShort(toBrand.formula_type || 'color')}. Pick the {toLine.product_line} shade at the same level and tone, then cut the processing time and strand test.</p>
+        <div style="display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap;">
+          <div style="flex: 1 1 200px; background: var(--paper); padding: 12px; border-radius: var(--r-md);">
+            <div class="eyebrow" style="margin-bottom: 4px;">Shades matched</div>
+            <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 500; color: var(--ink);">{forwardMatched} of {fromShades.length}</div>
+          </div>
+          <div style="flex: 1 1 200px; background: var(--paper); padding: 12px; border-radius: var(--r-md);">
+            <div class="eyebrow" style="margin-bottom: 4px;">Avg level Δ</div>
+            <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 500; color: var(--ink);">{avgDelta}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {fromBrand.formula_type !== toBrand.formula_type && (
+      <section style="padding-top: 0 !important;">
+        <div class="warn-note">
+          <span class="label">Formula shift</span>
+          {fromLine.product_line} is {fromBrand.formula_type}, while {toLine.product_line} is {toBrand.formula_type}. Developer volume and processing time differ — check the destination line's specs before substituting.
+        </div>
+      </section>
+    )}
+
+    <section>
+      <h2>{fromLine.product_line} → {toLine.product_line} ({pluralize(forwardMatched, 'match', 'matches')})</h2>
+      <div style="background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; margin-top: 16px;">
+        <table style="width: 100%; min-width: 800px; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px 12px 16px; border-bottom: 1.5px solid var(--ink);">Level</th>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);">{fromLine.product_line}</th>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);"></th>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 16px 12px 8px; border-bottom: 1.5px solid var(--ink);">{toLine.product_line}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {forward.map(r => (
+              <tr style="border-bottom: 1px solid var(--line);">
+                <td style="padding: 8px 8px 8px 16px; font-family: var(--font-mono); color: var(--ink2); font-size: 13px;">L{Math.round(Number(r.from.level_numeric))}</td>
+                <td style="padding: 8px;">
+                  <a href={`/shade/${r.from.product_line_slug}/${r.from.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
+                    <Strand primary={r.from.swatch_hex_primary} highlight={r.from.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
+                    <span>
+                      <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.from.shade_code}</span>
+                      <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.from.shade_name}</span>
+                    </span>
+                  </a>
+                </td>
+                <td style="padding: 8px; color: var(--sig); font-family: var(--font-mono); font-size: 12px;">→</td>
+                <td style="padding: 8px 16px 8px 8px;">
+                  {r.to ? (
+                    <a href={`/shade/${r.to.product_line_slug}/${r.to.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
+                      <Strand primary={r.to.swatch_hex_primary} highlight={r.to.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
+                      <span>
+                        <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.to.shade_code}</span>
+                        <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.to.shade_name}</span>
+                      </span>
+                    </a>
+                  ) : (
+                    <span style="color: var(--mute); font-style: italic; font-size: 13px;">no safe match</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reverse">
+      <h2>{toLine.product_line} → {fromLine.product_line} ({pluralize(reverseMatched, 'match', 'matches')})</h2>
+      <div style="background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; margin-top: 16px;">
+        <table style="width: 100%; min-width: 800px; border-collapse: collapse;">
+          <thead>
+            <tr>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px 12px 16px; border-bottom: 1.5px solid var(--ink);">Level</th>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);">{toLine.product_line}</th>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);"></th>
+              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 16px 12px 8px; border-bottom: 1.5px solid var(--ink);">{fromLine.product_line}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reverse.map(r => (
+              <tr style="border-bottom: 1px solid var(--line);">
+                <td style="padding: 8px 8px 8px 16px; font-family: var(--font-mono); color: var(--ink2); font-size: 13px;">L{Math.round(Number(r.from.level_numeric))}</td>
+                <td style="padding: 8px;">
+                  <a href={`/shade/${r.from.product_line_slug}/${r.from.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
+                    <Strand primary={r.from.swatch_hex_primary} highlight={r.from.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
+                    <span>
+                      <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.from.shade_code}</span>
+                      <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.from.shade_name}</span>
+                    </span>
+                  </a>
+                </td>
+                <td style="padding: 8px; color: var(--sig); font-family: var(--font-mono); font-size: 12px;">→</td>
+                <td style="padding: 8px 16px 8px 8px;">
+                  {r.to ? (
+                    <a href={`/shade/${r.to.product_line_slug}/${r.to.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
+                      <Strand primary={r.to.swatch_hex_primary} highlight={r.to.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
+                      <span>
+                        <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.to.shade_code}</span>
+                        <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.to.shade_name}</span>
+                      </span>
+                    </a>
+                  ) : (
+                    <span style="color: var(--mute); font-style: italic; font-size: 13px;">no safe match</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+          <AdSlot id="chart-end" />
+<div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href={`/shade/${fromSlug}/`}>{fromLine.product_line}</a>
+        <a href={`/shade/${toSlug}/`}>{toLine.product_line}</a>
+        <a href="/convert/">All conversion charts</a>
+        <a href="/shades/">All shades</a>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,182 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { shades, brands } from '../../lib/lookups';
+import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/shades/`;
+
+const byLine = new Map<string, any>();
+for (const s of shades) {
+  const ln = s.product_line;
+  if (!byLine.has(ln)) {
+    const brandInfo = brands.find((b: any) => b.product_line === ln) || {};
+    byLine.set(ln, {
+      line: ln,
+      lineSlug: s.product_line_slug,
+      brand: brandInfo.brand_name || s.brand_title,
+      formulaType: brandInfo.formula_type || '',
+      shades: [] as any[],
+    });
+  }
+  byLine.get(ln).shades.push(s);
+}
+const allLines = Array.from(byLine.values()).sort((a, b) =>
+  a.brand.localeCompare(b.brand) || a.line.localeCompare(b.line)
+);
+
+const featuredShadeQueries = [
+  { line: 'Shades EQ Gloss', code: '09V' },
+  { line: 'Shades EQ Gloss', code: '09N' },
+  { line: 'Shades EQ Gloss', code: '06T' },
+  { line: 'Koleston Perfect ME+', code: '7/1' },
+  { line: 'Koleston Perfect ME+', code: '6/0' },
+  { line: 'Igora Royal', code: '6-0' },
+  { line: 'Igora Royal', code: '9-98' },
+  { line: 'Majirel', code: '7.1' },
+  { line: 'Color Charm Permanent Liquid', code: '7A' },
+  { line: 'SoColor Pre-Bonded', code: '7A' },
+  { line: 'Topchic', code: '6N' },
+  { line: 'Illumina Color', code: '7/' },
+];
+function findShade(line: string, code: string) {
+  const normCode = code.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return shades.find((s: any) =>
+    s.product_line === line && s.shade_code.toLowerCase().replace(/[^a-z0-9]/g, '') === normCode
+  ) || null;
+}
+const featuredShades = featuredShadeQueries.map((q: any) => findShade(q.line, q.code)).filter(Boolean);
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'All shades' }];
+const schema = [
+  collectionPageSchema('All Hair Color Shades', `${shades.length} shades across ${allLines.length} product lines.`, canon, shades.length),
+  breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'All shades', href: canon }]),
+];
+---
+<Base title={`All Hair Color Shades — ${shades.length} Across ${allLines.length} Lines`} description={`Complete shade database: ${shades.length} hair color shades across ${allLines.length} product lines. Search by code, browse by product line.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
+      <div class="eyebrow">Shade database · {shades.length} shades · {allLines.length} lines</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">All hair color shades</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every shade in our database, grouped by product line. Search by line or brand below to jump straight to a chart.</p>
+
+      <div class="category-strip">
+        <a href="/brands/" class="category-pill">
+          <span class="num">01</span>
+          <span class="label">Browse by brand</span>
+          <span class="meta">17 brands</span>
+        </a>
+        <a href="/colors/" class="category-pill">
+          <span class="num">02</span>
+          <span class="label">Browse by color family</span>
+          <span class="meta">14 families</span>
+        </a>
+        <a href="/colors/level/7/" class="category-pill">
+          <span class="num">03</span>
+          <span class="label">Browse by level</span>
+          <span class="meta">Levels 1-12</span>
+        </a>
+      </div>
+    </section>
+      <AdSlot id="shades-index-top" />
+
+
+    <section style="padding-top: 24px !important;">
+      <div class="section-head">
+        <h2>All {allLines.length} product lines</h2>
+        <span class="tag">{shades.length} shades total</span>
+      </div>
+      <div class="line-search-bar">
+        <input type="text" id="line-filter" placeholder="Filter by brand or line (e.g. Redken, Shades EQ, Igora)" aria-label="Filter product lines" />
+        <span class="count" id="line-count" style="font-family: var(--font-mono); font-size: 12px; color: var(--mute);">Showing {allLines.length} of {allLines.length}</span>
+      </div>
+      <div class="line-grid" id="line-grid">
+        {allLines.map((l: any) => (
+          <a
+            href={`/shade/${l.lineSlug}/`}
+            class="line-card"
+            data-search={`${l.brand} ${l.line} ${l.formulaType}`}
+          >
+            <div class="preview">
+              {l.shades.slice(0, 3).map((s: any) => (
+                <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+              ))}
+            </div>
+            <div class="body">
+              <div class="name">{l.line}</div>
+              <div class="brand">{l.brand}</div>
+              <div class="count">{l.shades.length} shades</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {featuredShades.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>Featured shades</h2>
+          <span class="tag">Most-searched</span>
+        </div>
+        <div class="featured-compact">
+          {featuredShades.map((s: any) => (
+            <a href={`/shade/${s.product_line_slug}/${s.slug}/`} class="line-card">
+              <div class="preview" style="grid-template-columns: 1fr;">
+                <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+              </div>
+              <div class="body">
+                <div class="name">{s.shade_code}</div>
+                <div class="brand">{s.brand_title}</div>
+                <div class="count">Level {Math.round(Number(s.level_numeric))}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section style="padding-top: 0 !important;">
+      <div class="answer-block">
+        <h2>How do I find a specific shade?</h2>
+        <p>Search any code on the <a href="/" style="color: var(--sig); text-decoration: underline;">homepage converter</a> to see cross-brand equivalents instantly. Browse the 37 product lines above if you know which line you want, or jump to <a href="/colors/" style="color: var(--sig); text-decoration: underline;">color families</a> to browse by tone (blonde, red, ash, platinum).</p>
+      </div>
+    </section>
+
+    <div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/brands/">All brands</a>
+        <a href="/colors/">Color families</a>
+        <a href="/convert/">Conversion charts</a>
+        <a href="/guides/">Guides</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var input = document.getElementById('line-filter');
+      var grid = document.getElementById('line-grid');
+      var countEl = document.getElementById('line-count');
+      if (!input || !grid) return;
+      var cards = grid.querySelectorAll('[data-search]');
+      var total = cards.length;
+      function update() {
+        var q = input.value.toLowerCase().trim();
+        var shown = 0;
+        cards.forEach(function(a) {
+          var hay = (a.getAttribute('data-search') || '').toLowerCase();
+          var vis = !q || hay.indexOf(q) !== -1;
+          a.style.display = vis ? '' : 'none';
+          if (vis) shown++;
+        });
+        if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + total;
+      }
+      input.addEventListener('input', update);
+    })();
+  </script>
+</Base>

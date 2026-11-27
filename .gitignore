@@ -1,0 +1,36 @@
+# Node
+node_modules/
+
+# Astro build artifacts (also covered by site/.gitignore — redundant, safe)
+site/dist/
+site/.astro/
+
+# Regenerable intermediates (produced by parse.ps1 / v7)
+parsed/
+
+# Local scraped source (force-add with `git add -f raw/` if you decide to track it)
+raw/
+
+# Unused snapshot copy — should never be tracked
+site - Copy/
+
+# Backups
+*.bak
+*.bak-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*

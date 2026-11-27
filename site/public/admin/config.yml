@@ -1,0 +1,143 @@
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/haircolorsite
+  branch: main
+  # base_url: https://haircolorsite-auth.YOUR-SUBDOMAIN.workers.dev   # for OAuth later
+
+site_url: https://haircolorsite.pages.dev
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: guides
+    label: Guides
+    folder: src/content/guides
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Publish Date, name: pubDate, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: Last Reviewed, name: lastReviewed, widget: datetime, date_format: YYYY-MM-DD, time_format: false, required: false }
+      - { label: Author, name: author, widget: string, default: "HairColorConvert Editorial" }
+      - { label: Category, name: category, widget: select, options: [Basics, Techniques, Troubleshooting, "Product Guides"] }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: pages
+    label: Static Pages
+    folder: src/content/pages
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text }
+      - { label: Last Reviewed, name: lastReviewed, widget: datetime, date_format: YYYY-MM-DD, time_format: false, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: site-settings
+    label: Site Settings
+    files:
+      - name: global
+        label: Global Configuration
+        file: src/data/site.config.json
+        fields:
+          - { label: Site Name, name: name, widget: string }
+          - { label: Domain, name: domain, widget: string }
+          - { label: Site URL, name: siteUrl, widget: string }
+          - { label: Contact Email, name: contactEmail, widget: string }
+          - { label: Locale, name: locale, widget: string }
+          - { label: Tagline, name: tagline, widget: text }
+          - label: Social Links
+            name: social
+            widget: list
+            fields:
+              - { label: Platform, name: platform, widget: string }
+              - { label: URL, name: url, widget: string }
+
+  - name: seo-defaults
+    label: SEO Defaults
+    files:
+      - name: seo
+        label: SEO Configuration
+        file: src/data/seo.config.json
+        fields:
+          - { label: Site Title Suffix, name: titleSuffix, widget: string }
+          - { label: Shade Page Title Pattern, name: shadeTitlePattern, widget: string, hint: "Available: {code}, {name}, {brand}, {line}, {level}, {tone}" }
+          - { label: Shade Page Description Pattern, name: shadeDescPattern, widget: text, hint: "Available: {code}, {name}, {brand}, {line}, {level}, {tone}, {count}" }
+          - { label: Default OG Image, name: ogImageDefault, widget: string }
+
+  - name: ad-slots
+    label: Ad Slots
+    files:
+      - name: ad-config
+        label: Ad Slot Configuration
+        file: src/data/ads.json
+        fields:
+          - { label: Global Ads Enabled, name: globalEnabled, widget: boolean, hint: "Kill switch — turn off all ads at once" }
+          - label: Ad Slots
+            name: slots
+            widget: list
+            summary: "{{fields.label}} ({{fields.id}})"
+            fields:
+              - { label: Slot ID, name: id, widget: string }
+              - { label: Enabled, name: enabled, widget: boolean }
+              - { label: Ad Code (HTML), name: code, widget: code, output_code_only: true }
+              - { label: Label, name: label, widget: string }
+              - { label: Size, name: size, widget: select, options: [lb, bb, rc2, rail, tall, feed, mb, anchor] }
+              - { label: Position, name: position, widget: string }
+
+  - name: featured-content
+    label: Featured Content
+    files:
+      - name: featured
+        label: Homepage Configuration
+        file: src/data/featured.json
+        fields:
+          - { label: Hero Headline, name: heroHeadline, widget: string }
+          - { label: Hero Subtitle, name: heroSubtitle, widget: text }
+          - { label: Featured Shade ID, name: featuredShadeId, widget: string, required: false }
+
+  - name: static-files
+    label: Static Files
+    files:
+      - { name: robots-txt, label: robots.txt, file: public/robots.txt, fields: [{ name: body, label: Content, widget: code, output_code_only: true }] }
+      - { name: ads-txt, label: ads.txt, file: public/ads.txt, fields: [{ name: body, label: Content, widget: code, output_code_only: true }] }
+      - { name: manifest, label: manifest.json, file: public/manifest.json, fields: [{ name: body, label: Content, widget: code, output_code_only: true }] }
+
+  - name: brand-lines
+    label: Brand Lines
+    files:
+      - name: all-lines
+        label: All Product Lines
+        file: src/data/brand_lines.json
+        fields:
+          - label: Product Lines
+            name: lines
+            widget: list
+            summary: "{{fields.brand_name}} — {{fields.product_line}}"
+            fields:
+              - { label: Brand, name: brand_name, widget: string }
+              - { label: Product Line, name: product_line, widget: string }
+              - { label: Market Tier, name: market_tier, widget: select, options: ["Professional Salon", "Beauty Supply DIY", "Retail Box Dye", "Vivid Direct Dye"] }
+              - { label: Formula Type, name: formula_type, widget: string }
+              - { label: Mixing Ratio, name: default_mixing_ratio, widget: string }
+              - { label: Developer, name: recommended_developer, widget: string }
+              - { label: Affiliate Merchant, name: affiliate_merchant, widget: string }
+              - { label: Affiliate URL Template, name: affiliate_url_template, widget: string, hint: "Use {encoded} for the URL-encoded shade query" }
+
+  - name: chemistry-rules
+    label: Chemistry Rules
+    files:
+      - name: rules
+        label: Level Chemistry Reference
+        file: src/data/level_chemistry_rules.json
+        fields:
+          - label: Levels
+            name: levels
+            widget: list
+            summary: "Level {{fields.level_id}} — {{fields.level_name}}"
+            fields:
+              - { label: Level Number, name: level_id, widget: number }
+              - { label: Name, name: level_name, widget: string }
+              - { label: Underlying Pigment, name: exposed_underlying_pigment, widget: string }
+              - { label: Neutralizing Base Required, name: neutralizing_base_required, widget: string }

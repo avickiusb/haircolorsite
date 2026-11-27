@@ -1,0 +1,22 @@
+---
+const currentPath = Astro.url.pathname;
+function isActive(href: string) {
+  if (href === '/' && currentPath === '/') return true;
+  return href !== '/' && currentPath.startsWith(href);
+}
+---
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="site-logo" aria-label="HairColorConvert home">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span>HairColorConvert</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/shades/" class:list={[{ active: isActive('/shades/') }]}>Shades</a>
+      <a href="/colors/" class:list={[{ active: isActive('/colors/') }]}>Color families</a>
+      <a href="/brands/" class:list={[{ active: isActive('/brands/') }]}>Brands</a>
+      <a href="/convert/" class:list={[{ active: isActive('/convert/') }]}>Converter</a>
+      <a href="/guides/" class:list={[{ active: isActive('/guides/') }]}>Guides</a>
+    </nav>
+  </div>
+</header>

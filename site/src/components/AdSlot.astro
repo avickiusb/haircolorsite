@@ -1,0 +1,22 @@
+---
+import adsConfig from '../data/ads.json';
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: extraClass = '' } = Astro.props;
+const config = (adsConfig as any).slots.find((s: any) => s.id === id);
+const globalEnabled = (adsConfig as any).globalEnabled;
+
+if (!config) {
+  if (import.meta.env.DEV) console.warn(`[AdSlot] Unknown slot ID: "${id}"`);
+  return null;
+}
+const enabled = globalEnabled && config.enabled;
+if (!enabled) return null;
+const sizeClass = config.size || '';
+const className = `ad ${sizeClass} ${extraClass}`.trim();
+---
+<div class={className} data-slot={id} data-ad-label={config.label}>
+  {config.code ? <Fragment set:html={config.code} /> : <span style="color:var(--ink-3);font-size:var(--text-xs);padding:var(--space-3);text-align:center;display:block;">Advertisement</span>}
+</div>

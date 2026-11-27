@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+---
+<Base title="Page Not Found" description="The page you're looking for doesn't exist." canonical={`${siteBase}/404/`}>
+  <div class="wrap" style="text-align: center; padding: var(--space-8) 0;">
+    <h1 style="font-size: var(--text-4xl);">404</h1>
+    <p class="lead" style="margin: var(--space-3) auto var(--space-5); max-width: 500px;">The page you're looking for doesn't exist. Try browsing from here:</p>
+    <div style="display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap;">
+      <a href="/shades/" class="btn">All Shades</a>
+      <a href="/colors/" class="btn btn-outline">Color Families</a>
+      <a href="/brands/" class="btn btn-outline">Brands</a>
+    </div>
+  </div>
+</Base>

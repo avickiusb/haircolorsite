@@ -1,0 +1,202 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { shades, brands } from '../../../lib/lookups';
+import { levelName, formulaShort } from '../../../lib/format';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
+import validPairsData from '../../../data/valid-pairs.json';
+
+export function getStaticPaths() {
+  const linesWithDest = new Set<string>();
+  for (const p of validPairsData as any[]) {
+    linesWithDest.add(p.from);
+    linesWithDest.add(p.to);
+  }
+  return Array.from(linesWithDest).map((slug: string) => ({
+    params: { from: slug },
+    props: { lineSlug: slug }
+  }));
+}
+
+const { lineSlug } = Astro.props;
+const lineShades = shades.filter((s: any) => s.product_line_slug === lineSlug);
+const first = lineShades[0];
+const line = brands.find((b: any) => b.product_line === first.product_line) || {};
+const brandName = line.brand_name || first.brand_title;
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/convert/${lineSlug}/`;
+
+const allPairs = (validPairsData as any[]).filter((p: any) => p.from === lineSlug || p.to === lineSlug);
+
+const destinations = allPairs.map((p: any) => {
+  const otherSlug = p.from === lineSlug ? p.to : p.from;
+  const otherLine = shades.find((s: any) => s.product_line_slug === otherSlug);
+  const otherBrand = brands.find((b: any) => b.product_line === otherLine?.product_line);
+  return {
+    url: `/convert/${p.from}/to/${p.to}/`,
+    slug: otherSlug,
+    lineName: otherLine?.product_line || otherSlug,
+    brandName: otherBrand?.brand_name || otherLine?.brand_title || 'Unknown',
+    total: p.total,
+    sampleShade: otherLine,
+  };
+}).filter((d: any) => d.lineName);
+
+const byBrand = new Map<string, any[]>();
+for (const d of destinations) {
+  if (!byBrand.has(d.brandName)) byBrand.set(d.brandName, []);
+  byBrand.get(d.brandName)!.push(d);
+}
+const brandGroups = Array.from(byBrand.entries()).map(([brand, dests]) => ({
+  brand,
+  destinations: dests.sort((a, b) => b.total - a.total),
+  totalMatches: dests.reduce((s, d) => s + d.total, 0),
+})).sort((a, b) => b.totalMatches - a.totalMatches);
+
+const featured = [...destinations].sort((a, b) => b.total - a.total).slice(0, 3);
+const destinationCount = destinations.length;
+const totalMatches = destinations.reduce((s, d) => s + d.total, 0);
+const topDestination = featured[0] || null;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Converter', href: '/convert/' },
+  { name: first.product_line },
+];
+
+const faqs = [
+  { question: `What can I convert ${first.product_line} to?`, answer: `${first.product_line} has verified cross-brand equivalents in ${destinationCount} other product lines. The biggest overlap is ${topDestination ? topDestination.lineName + ' (' + topDestination.total + ' matches)' : 'not applicable'}, followed by the other ${destinationCount - 1} lines shown below.` },
+  { question: `How many ${first.product_line} conversions exist?`, answer: `We have ${totalMatches} verified conversions across ${destinationCount} destination lines for ${first.product_line}. Each conversion is scored for level within ±0.5, tone alignment, and formula compatibility.` },
+  { question: `Is ${first.product_line} the same as other brands?`, answer: `No. ${first.product_line} is ${line.formula_type || 'a hair colour line'} from ${brandName}. Other brands may produce similar shades, but mixing ratios, developer requirements, and processing times differ.` },
+];
+
+const schema = [
+  collectionPageSchema(`${first.product_line} Conversions`, `Cross-brand conversion charts from ${first.product_line} to ${destinationCount} other lines.`, canon, destinationCount),
+  breadcrumbSchema(crumbs.filter((c: any) => c.href).map((c: any) => ({ name: c.name, href: siteBase + c.href })).concat([{ name: first.product_line, href: canon }])),
+  faqSchema(faqs),
+];
+---
+<Base title={`${first.product_line} Conversions — Every Cross-Brand Chart`} description={`${destinationCount} verified cross-brand conversion charts for ${first.product_line} from ${brandName}. ${totalMatches} matched shade pairs.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
+      <div class="eyebrow">Converter · {brandName} · {destinationCount} destinations</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">{first.product_line} — every cross-brand conversion</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 24px;">All {totalMatches} verified conversions from {first.product_line} across {destinationCount} other product lines, grouped by destination brand.</p>
+
+      <div class="line-chemistry-grid" style="max-width: 700px;">
+        <div class="line-chemistry-tile">
+          <div class="eyebrow">Mix</div>
+          <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 500;">{line.default_mixing_ratio || 'RTU'}</div>
+        </div>
+        <div class="line-chemistry-tile">
+          <div class="eyebrow">Developer</div>
+          <div style="font-weight: 600; font-size: 12px; line-height: 1.3;">{line.recommended_developer || 'None'}</div>
+        </div>
+        <div class="line-chemistry-tile">
+          <div class="eyebrow">Process</div>
+          <div style="font-weight: 600; font-size: 12px;">{line.formula_family === 'demi' ? '20 min' : line.formula_family === 'semi' ? '20-30 min' : '30-35 min'}</div>
+        </div>
+        <div class="line-chemistry-tile">
+          <div class="eyebrow">Destinations</div>
+          <div style="font-weight: 600; font-size: 12px;">{destinationCount} lines</div>
+        </div>
+      </div>
+    </section>
+      <AdSlot id="line-landing-top" />
+
+
+    <section style="padding-top: 32px !important;">
+      <div class="answer-block">
+        <h2>What can I convert {first.product_line} to?</h2>
+        <p>{first.product_line} has verified cross-brand equivalents in <strong>{destinationCount} other product lines</strong> — {totalMatches} total matched shade pairs. {topDestination ? 'The biggest overlap is ' + topDestination.lineName + ' (' + topDestination.total + ' matches).' : ''} Every chart below scores each match for level within ±0.5, tone alignment, and formula compatibility.</p>
+      </div>
+    </section>
+
+    {featured.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>Biggest conversion destinations</h2>
+          <span class="tag">Top {featured.length} by match count</span>
+        </div>
+        <div class="convert-featured">
+          {featured.map((d: any) => (
+            <a href={d.url} class="convert-featured-card">
+              <div class="pair">
+                <div>
+                  <div class="swatch-block" style={`background: linear-gradient(135deg, ${first.swatch_hex_primary} 0%, ${first.swatch_hex_highlight} 100%);`}></div>
+                  <div class="meta-block">
+                    <div class="code">{first.shade_code}</div>
+                    <div class="brand">{first.product_line}</div>
+                  </div>
+                </div>
+                <div class="arrow">&rarr;</div>
+                <div>
+                  <div class="swatch-block" style={`background: linear-gradient(135deg, ${d.sampleShade?.swatch_hex_primary || '#ccc'} 0%, ${d.sampleShade?.swatch_hex_highlight || '#eee'} 100%);`}></div>
+                  <div class="meta-block">
+                    <div class="code">{d.sampleShade?.shade_code || '—'}</div>
+                    <div class="brand">{d.lineName}</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+                <span class="tag tag-ok">{d.total} matches</span>
+                <span class="tag">{d.brandName}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section>
+      <div class="section-head">
+        <h2>All {destinationCount} destinations, grouped by brand</h2>
+        <span class="tag">{totalMatches} total matches</span>
+      </div>
+      {brandGroups.map((group: any) => (
+        <div class="convert-brand-group">
+          <div class="convert-brand-heading">
+            <span>{group.brand}</span>
+            <span class="brand-count">{group.destinations.length} line{group.destinations.length !== 1 ? 's' : ''} · {group.totalMatches} matches</span>
+          </div>
+          <div class="destination-list">
+            {group.destinations.map((d: any) => (
+              <a href={d.url} class="destination-row">
+                <div class="info">
+                  <div class="line-name">{d.lineName}</div>
+                  <div class="meta">{d.total} verified matches</div>
+                </div>
+                <div class="count">{d.total}</div>
+                <div class="arrow">&rarr;</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f: any) => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+          <AdSlot id="line-landing-end" />
+<div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href={`/shade/${lineSlug}/`}>All {first.product_line} shades</a>
+        <a href="/convert/">All 37 source lines</a>
+        <a href="/brands/">All brands</a>
+        <a href="/shades/">All 2,656 shades</a>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,572 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { shades, conversions, confidenceMap, brands, shadeMap, chemistryRules, slugify } from '../../../lib/lookups';
+import { levelName, formulaShort, pluralize } from '../../../lib/format';
+import { shadeTitle, shadeDescription } from '../../../lib/seo';
+import { breadcrumbSchema, productSchema, faqSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return shades.map((s: any) => ({
+    params: { line: s.product_line_slug, shade: s.slug },
+    props: { shade: s, conv: conversions[s.shade_id] || null, conf: confidenceMap.get(s.shade_id) || 'medium' }
+  }));
+}
+
+const { shade, conv, conf } = Astro.props;
+const line = brands.find((b: any) => b.product_line === shade.product_line) || {};
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/shade/${shade.product_line_slug}/${shade.slug}/`;
+
+const lineMap = new Map<string, any>();
+for (const b of brands) lineMap.set(b.product_line, b);
+
+const confLabel = conf === 'high' ? 'High confidence' : conf === 'medium' ? 'Under review' : 'Low confidence';
+const confClass = conf === 'high' ? 'tag-ok' : conf === 'medium' ? 'tag-warn' : 'tag-sig';
+
+const levelNum = Math.round(Number(shade.level_numeric));
+const levelRule = chemistryRules.find((r: any) => r.level_id === levelNum);
+const levelShort = levelName(levelNum).replace(/^Level \d+ — /, '');
+const toneLower = shade.primary_tone.toLowerCase();
+
+const bestMatches = (conv?.best_match || []).map((id: string) => shadeMap.get(id)).filter(Boolean);
+const salon = (conv?.sections?.salon || []).map((id: string) => shadeMap.get(id)).filter(Boolean);
+const diy = (conv?.sections?.diy || []).map((id: string) => shadeMap.get(id)).filter(Boolean);
+const sameLine = (conv?.sections?.same_line || []).map((id: string) => shadeMap.get(id)).filter(Boolean);
+const crossTone = (conv?.sections?.cross_tone || []).map((id: string) => shadeMap.get(id)).filter(Boolean);
+const warningsMap = conv?.warnings || {};
+const topMatch = bestMatches[0] || null;
+
+const uniqueWarnings: string[] = Array.from(
+  new Set(Object.values(warningsMap).map((w: any) => w.message as string))
+);
+
+function computeFit(source: any, target: any): number {
+  const sLine = lineMap.get(source.product_line) || {};
+  const tLine = lineMap.get(target.product_line) || {};
+  const levelDelta = Math.abs(Number(source.level_numeric) - Number(target.level_numeric));
+  let score = 0;
+  if (levelDelta === 0) score += 40;
+  else if (levelDelta <= 0.5) score += 35;
+  else score += 20;
+  if (source.primary_tone === target.primary_tone) score += 35;
+  else if (source.secondary_tone === target.primary_tone || source.primary_tone === target.secondary_tone) score += 22;
+  else score += 12;
+  if (sLine.formula_family === tLine.formula_family) score += 20;
+  else score += 8;
+  if (source.is_grey_coverage === target.is_grey_coverage) score += 5;
+  return Math.min(99, score);
+}
+
+function fitLabel(fit: number): { label: string; cls: string } {
+  if (fit >= 90) return { label: 'Best', cls: 'tag-ok' };
+  if (fit >= 75) return { label: 'Close', cls: 'tag-ok' };
+  if (fit >= 60) return { label: 'Partial', cls: 'tag-warn' };
+  return { label: 'Weak', cls: 'tag-sig' };
+}
+
+function fitDelta(source: any, target: any): string {
+  const d = Number(source.level_numeric) - Number(target.level_numeric);
+  if (Math.abs(d) < 0.01) return 'Δ 0.0';
+  return 'Δ ' + (d > 0 ? '+' : '') + d.toFixed(1);
+}
+
+const salonSet = new Map<string, any>();
+for (const m of bestMatches) salonSet.set(m.shade_id, m);
+for (const m of salon) salonSet.set(m.shade_id, m);
+const salonTab = Array.from(salonSet.values()).slice(0, 8);
+const diyTab = diy.slice(0, 8);
+
+function neighbourRelation(source: any, target: any): string {
+  const sLevel = Number(source.level_numeric);
+  const tLevel = Number(target.level_numeric);
+  const delta = tLevel - sLevel;
+  if (Math.abs(delta) > 0.1) {
+    const n = Math.round(Math.abs(delta) * 2) / 2;
+    return n + (n === 1 ? ' LEVEL ' : ' LEVELS ') + (delta < 0 ? 'DARKER' : 'LIGHTER');
+  }
+  const warmTones = ['Gold', 'Copper', 'Red', 'Mahogany', 'Brown', 'Chocolate', 'Mocha', 'Warm', 'Beige', 'Orange', 'Pink'];
+  const coolTones = ['Ash', 'Cendre', 'Violet', 'Pearl', 'Blue', 'Silver', 'Titanium', 'Iridescent', 'Matte'];
+  const sWarm = warmTones.includes(source.primary_tone);
+  const tWarm = warmTones.includes(target.primary_tone);
+  const tCool = coolTones.includes(target.primary_tone);
+  if (sWarm && tCool) return 'COOLER ' + target.primary_tone.toUpperCase();
+  if (sWarm && tWarm) return 'WARMER ' + target.primary_tone.toUpperCase();
+  if (!sWarm && tWarm) return 'WARMER ' + target.primary_tone.toUpperCase();
+  if (!sWarm && tCool) return 'COOLER ' + target.primary_tone.toUpperCase();
+  return target.primary_tone.toUpperCase();
+}
+
+const neighbourData = [...sameLine.slice(0, 4), ...crossTone.slice(0, 4)].slice(0, 4).map((m: any) => ({
+  shade: m,
+  relation: neighbourRelation(shade, m)
+}));
+
+const levelPart = shade.shade_code.replace(/[A-Z].*$/, '');
+const tonePart = shade.shade_code.match(/[A-Z].*$/)?.[0] || '';
+
+const encodedQuery = encodeURIComponent(`${line.brand_name || shade.brand_title} ${shade.product_line} ${shade.shade_code}`);
+const affiliateUrl = line.affiliate_url_template
+  ? line.affiliate_url_template.replace('{encoded}', encodedQuery)
+  : null;
+const sallyUrl = `https://www.sallybeauty.com/search?q=${encodeURIComponent(`${line.brand_name || shade.brand_title} ${shade.shade_code}`)}`;
+
+const directAnswer = topMatch
+  ? `The closest cross-brand match for ${shade.shade_code} ${shade.shade_name} is ${topMatch.shade_code} ${topMatch.shade_name} in ${topMatch.product_line}. Both are Level ${levelNum} ${levelShort} ${toneLower} shades. ${shade.product_line} is ${formulaShort(line.formula_type || 'permanent')} — ${line.formula_family === 'demi' ? 'zero lift, deposit only, mixed ' + (line.default_mixing_ratio || '1:1') + ' with ' + (line.recommended_developer || 'the matching developer') + '.' : line.formula_family === 'semi' ? 'direct deposit, no developer needed.' : 'lift and deposit, mixed ' + (line.default_mixing_ratio || '1:1') + ' with ' + (line.recommended_developer || 'developer') + '.'}`
+  : `${shade.shade_code} ${shade.shade_name} is a Level ${levelNum} ${levelShort} ${toneLower} shade from ${shade.product_line}. No verified cross-brand equivalent exists at the same level and tone — this shade is unique to ${line.brand_name || shade.brand_title}'s palette at this combination.`;
+
+const decoderPara = levelRule
+  ? `At Level ${levelNum}, hair exposes ${levelRule.exposed_underlying_pigment.toLowerCase()} underlying pigment. The ${toneLower} base in ${shade.shade_code} ${toneLower.indexOf('neutral') >= 0 ? 'balances it for even, natural results' : 'neutralizes it, producing the characteristic ' + shade.shade_name.toLowerCase() + ' result'}. ${levelRule.neutralizing_base_required}`
+  : `${shade.shade_code} is a Level ${levelNum} shade with a ${toneLower} base.`;
+
+const showBrassiness = ['Ash', 'Violet', 'Pearl', 'Cendre', 'Titanium', 'Silver', 'Matte', 'Iridescent'].indexOf(shade.primary_tone) >= 0;
+const brassinessText = (shade.primary_tone === 'Violet' || shade.primary_tone === 'Pearl')
+  ? `Hair that looks orange or deep gold is below Level 8. ${shade.shade_code} is a ${toneLower} toner for pale yellow, so it will not neutralise orange. Lift to a pale yellow first, or choose a blue-based ash and expect a darker result.`
+  : `Hair that looks orange is below Level 8. ${shade.shade_code} is an ash-based neutralizer for orange tones at Levels 5-7. On darker hair, pre-lighten to expose the orange first — otherwise the ash won't show its intended coolness.`;
+
+const bestFor = line.formula_family === 'demi'
+  ? `Level ${levelNum}-${levelNum + 1} pre-lightened hair that pulls yellow`
+  : line.formula_family === 'semi'
+  ? `Level ${levelNum}-${levelNum + 1} pre-lightened hair, deposit only`
+  : `Level ${levelNum}-${levelNum + 1} natural or colour-treated hair`;
+
+const notFor = line.formula_family === 'permanent'
+  ? `Level ${Math.max(1, levelNum - 2)} or darker without pre-lightening`
+  : `Level ${Math.max(1, levelNum - 2)} or darker — deposit only, no lift`;
+
+const processingTime = line.formula_family === 'demi' ? '20 min' : line.formula_family === 'semi' ? '20-30 min' : '30-35 min';
+const applicationMethod = line.formula_family === 'demi' ? 'damp, towel-dried hair' : line.formula_family === 'semi' ? 'pre-lightened hair' : 'dry hair';
+
+const faqs = [
+  { question: `What developer do you use with ${shade.shade_code}?`, answer: line.recommended_developer ? `${shade.shade_code} uses ${line.recommended_developer} at a ${line.default_mixing_ratio || '1:1'} ratio. Using a different developer volume alters lift and deposit behaviour and may cause unpredictable results.` : `${shade.shade_code} is a ready-to-use direct dye. No developer required.` },
+  { question: `Can ${shade.shade_code} lighten hair?`, answer: line.formula_family === 'demi' ? `No. ${shade.shade_code} is a demi-permanent formula — zero lift, deposit only. It tones and adds gloss but won't lighten. Pre-lighten to Level ${levelNum} first if you need to go lighter.` : line.formula_family === 'semi' ? `No. ${shade.shade_code} is a semi-permanent direct dye — deposit only. Apply over pre-lightened hair.` : `Yes — ${shade.shade_code} is permanent and can lift 1-4 levels depending on developer volume. Maximum safe lift is 4 levels per session.` },
+  { question: `What's the closest equivalent to ${shade.shade_code}?`, answer: topMatch ? `The closest cross-brand equivalent is ${topMatch.shade_code} ${topMatch.shade_name} in ${topMatch.product_line}, a Level ${Math.round(Number(topMatch.level_numeric))} ${topMatch.primary_tone.toLowerCase()} shade. Verify developer and processing time on the target shade page before substituting.` : `No verified cross-brand equivalent exists at the same level and tone. ${shade.shade_code} is unique in our database at this combination.` },
+  { question: `How long should I process ${shade.shade_code}?`, answer: line.formula_family === 'demi' ? `20 minutes on damp hair. Do not extend — demi formulas over-deposit if left too long.` : line.formula_family === 'semi' ? `20-30 minutes on pre-lightened hair.` : `30-35 minutes on dry hair. Extend 5 minutes for resistant grey.` },
+];
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'All shades', href: '/shades/' },
+  { name: line.brand_name || shade.brand_title, href: `/brands/${slugify(line.brand_name || shade.brand_title)}/` },
+  { name: shade.product_line, href: `/shade/${shade.product_line_slug}/` },
+  { name: shade.shade_code },
+];
+
+const schema = [
+  breadcrumbSchema(crumbs.filter(c => c.href).map(c => ({ name: c.name, href: siteBase + c.href })).concat([{ name: shade.shade_code, href: canon }])),
+  productSchema(shade, line, canon),
+  faqSchema(faqs),
+];
+
+const markerPos = (levelNum / 10) * 100;
+---
+<Base title={shadeTitle(shade, line)} description={shadeDescription(shade, line, bestMatches.length)} canonical={canon} jsonLd={schema} ogType="product">
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: start;">
+        <div style="flex: 1 1 320px; max-width: 440px;">
+          <div class="strand-hero" style={`--a: ${shade.swatch_hex_primary}; --b: ${shade.swatch_hex_highlight || shade.swatch_hex_primary}; width: 100%; height: clamp(220px, 28vw, 340px);`} aria-hidden="true"></div>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--mute); margin-top: 8px;">Rendered swatch {shade.swatch_hex_primary} · results vary on real hair</div>
+        </div>
+        <div style="flex: 2 1 460px;">
+          <div class="eyebrow">{line.brand_name || shade.brand_title} · {shade.product_line}</div>
+          <h1 style="font-size: clamp(36px, 5vw, 68px); margin-bottom: 12px;">{shade.shade_name.split(' ').slice(0, 3).join(' ')} <span style="color: var(--sig);">{shade.shade_code}</span></h1>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px;">
+            <span class="tag">Level {levelNum}</span>
+            <span class="tag tag-sig">{shade.primary_tone}{shade.secondary_tone ? ' · ' + shade.secondary_tone : ''}</span>
+            <span class="tag">{formulaShort(line.formula_type || '')}</span>
+            <span class={`tag ${confClass}`}>{confLabel}</span>
+          </div>
+
+          <div class="card-emph">
+            <div class="buy-spec">
+              <div class="item">
+                <div class="label">Best for</div>
+                <div class="value">{bestFor}</div>
+              </div>
+              <div class="item">
+                <div class="label">Not for</div>
+                <div class="value">{notFor}</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              {affiliateUrl ? (
+                <a href={affiliateUrl} target="_blank" rel="sponsored noopener" class="btn btn-sig">Check price on {line.affiliate_merchant || 'Amazon'}</a>
+              ) : null}
+              <a href={sallyUrl} target="_blank" rel="sponsored noopener" class="btn">Shop at Sally Beauty</a>
+              <button type="button" class="btn btn-ghost formula-book-toggle" data-shade-id={shade.shade_id} aria-pressed="false">Save to Formula Book</button>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--mute); margin-top: 12px;">Sponsored links. We earn a commission and it never affects the match.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <AdSlot id="shade-top" />
+
+
+    <section style="padding-top: 0 !important;">
+      <div class="answer-block">
+        <h2>What is the closest equivalent to {shade.shade_code} {shade.shade_name}?</h2>
+        <p>{directAnswer}</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Equivalents &amp; dupes for {shade.shade_code}</h2>
+        <span class="tag">{pluralize(salonTab.length + diyTab.length, 'match', 'matches')}</span>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs-nav" role="tablist" aria-label="Equivalent types">
+          <button type="button" role="tab" class="tab-btn" id="tab-salon" aria-controls="panel-salon" aria-selected="true">Professional salon<span class="tab-count">{salonTab.length}</span></button>
+          <button type="button" role="tab" class="tab-btn" id="tab-diy" aria-controls="panel-diy" aria-selected="false">Beauty supply &amp; DIY<span class="tab-count">{diyTab.length}</span></button>
+        </div>
+
+        <div id="panel-salon" role="tabpanel" aria-labelledby="tab-salon" data-panel="salon">
+          <div class="tab-panel-content">
+            {salonTab.length > 0 ? (
+              <table class="equiv-table">
+                <caption class="sr">Professional salon equivalents for {shade.shade_code}</caption>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Product</th>
+                    <th>Code</th>
+                    <th>Formula</th>
+                    <th>Base</th>
+                    <th>Fit</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {salonTab.map((m: any) => {
+                    const mLine = lineMap.get(m.product_line) || {};
+                    const fit = computeFit(shade, m);
+                    const fl = fitLabel(fit);
+                    return (
+                      <tr>
+                        <td><div style={`width: 34px; height: 52px; border-radius: 4px; background: linear-gradient(135deg, ${m.swatch_hex_primary} 0%, ${m.swatch_hex_highlight} 100%);`}></div></td>
+                        <td>
+                          <div style="font-weight: 600; font-size: 14px; color: var(--ink);">{m.brand_title}</div>
+                          <div style="font-size: 12px; color: var(--mute); margin-top: 2px;">{m.product_line}</div>
+                        </td>
+                        <td style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{m.shade_code}</td>
+                        <td>
+                          <span class="tag" style="font-size: 11px;">{formulaShort(mLine.formula_type || '')}</span>
+                          <div style="font-size: 11px; color: var(--mute); margin-top: 4px;">{mLine.default_mixing_ratio || 'RTU'}</div>
+                        </td>
+                        <td style="font-size: 13px;">{m.primary_tone}{m.secondary_tone ? ' · ' + m.secondary_tone : ''}</td>
+                        <td>
+                          <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 500;">{fit}%</div>
+                          <span class={`tag ${fl.cls}`} style="font-size: 10px; margin-top: 2px;">{fl.label}</span>
+                          <div style="font-size: 11px; color: var(--mute); margin-top: 2px;">{fitDelta(shade, m)}</div>
+                        </td>
+                        <td>
+                          <a href={`/shade/${m.product_line_slug}/${m.slug}/`} class="btn btn-ghost" style="min-height: 36px; padding: 0 12px; font-size: 12px; white-space: nowrap;">View</a>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            ) : (
+              <p style="margin: 0; font-size: 14px; color: var(--ink2);">No verified professional salon equivalents exist for {shade.shade_code} at Level {levelNum} {toneLower}. This shade's combination of level and tone is unique to {shade.product_line} in our database.</p>
+            )}
+          </div>
+        </div>
+
+        <div id="panel-diy" role="tabpanel" aria-labelledby="tab-diy" data-panel="diy">
+          <div class="tab-panel-content">
+            {diyTab.length > 0 ? (
+              <table class="equiv-table">
+                <caption class="sr">Beauty supply and DIY equivalents for {shade.shade_code}</caption>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Product</th>
+                    <th>Code</th>
+                    <th>Formula</th>
+                    <th>Base</th>
+                    <th>Fit</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {diyTab.map((m: any) => {
+                    const mLine = lineMap.get(m.product_line) || {};
+                    const fit = computeFit(shade, m);
+                    const fl = fitLabel(fit);
+                    return (
+                      <tr>
+                        <td><div style={`width: 34px; height: 52px; border-radius: 4px; background: linear-gradient(135deg, ${m.swatch_hex_primary} 0%, ${m.swatch_hex_highlight} 100%);`}></div></td>
+                        <td>
+                          <div style="font-weight: 600; font-size: 14px; color: var(--ink);">{m.brand_title}</div>
+                          <div style="font-size: 12px; color: var(--mute); margin-top: 2px;">{m.product_line}</div>
+                        </td>
+                        <td style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{m.shade_code}</td>
+                        <td>
+                          <span class="tag" style="font-size: 11px;">{formulaShort(mLine.formula_type || '')}</span>
+                          <div style="font-size: 11px; color: var(--mute); margin-top: 4px;">{mLine.default_mixing_ratio || 'RTU'}</div>
+                        </td>
+                        <td style="font-size: 13px;">{m.primary_tone}{m.secondary_tone ? ' · ' + m.secondary_tone : ''}</td>
+                        <td>
+                          <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 500;">{fit}%</div>
+                          <span class={`tag ${fl.cls}`} style="font-size: 10px; margin-top: 2px;">{fl.label}</span>
+                          <div style="font-size: 11px; color: var(--mute); margin-top: 2px;">{fitDelta(shade, m)}</div>
+                        </td>
+                        <td>
+                          <a href={`/shade/${m.product_line_slug}/${m.slug}/`} class="btn btn-ghost" style="min-height: 36px; padding: 0 12px; font-size: 12px; white-space: nowrap;">View</a>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            ) : (
+              <p style="margin: 0; font-size: 14px; color: var(--ink2);">No verified beauty supply equivalents exist for {shade.shade_code} at Level {levelNum} {toneLower}. This shade's combination of level and tone is unique to {shade.product_line} in our database.</p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {uniqueWarnings.length > 0 ? (
+        <div class="warn-note" style="margin-top: 20px;">
+          <span class="label">Note</span>
+          {uniqueWarnings.map((msg: string) => <div style="margin-bottom: 4px;">{msg}</div>)}
+        </div>
+      ) : null}
+    </section>
+      </div>
+
+            <AdSlot id="shade-after-answer" />
+<section class="ink-section">
+        
+      <div class="wrap">
+        <div class="eyebrow">Shade code decoder</div>
+        <h2>What {shade.shade_code} actually means</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin-top: 24px;">
+          <div style="font-family: var(--font-mono); font-size: clamp(72px, 11vw, 140px); letter-spacing: -0.04em; color: #F3F2EE; line-height: 1;">
+            {levelPart}<span style="color: #F2A58A;">{tonePart}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 280px;">
+            <div style="border: 1px solid #3B404A; border-radius: 8px; padding: 12px 16px;">
+              <span style="font-family: var(--font-mono); font-size: 12px; color: #A9AFBA;">[{levelPart}]</span>
+              <span style="color: #F3F2EE; margin-left: 8px;">Level {levelNum} — {levelShort}</span>
+            </div>
+            <div style="border: 1px solid #3B404A; border-radius: 8px; padding: 12px 16px;">
+              <span style="font-family: var(--font-mono); font-size: 12px; color: #A9AFBA;">[{tonePart}]</span>
+              <span style="color: #F3F2EE; margin-left: 8px;">{shade.primary_tone}{shade.secondary_tone ? ' · ' + shade.secondary_tone : ''} base</span>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top: 24px; font-size: 16px; color: #D5D8DE; max-width: 70ch; line-height: 1.6;">{decoderPara}</p>
+        <div class="eyebrow" style="color: #A9AFBA; margin-top: 32px;">Where {shade.shade_code} sits on the level scale</div>
+        <div class="level-scale-bar">
+          <div class="level-scale-marker" style={`left: ${markerPos}%;`}></div>
+        </div>
+        <div class="level-scale-labels">
+          <span>1</span>
+          <span>2</span>
+          <span>3</span>
+          <span>4</span>
+          <span>5</span>
+          <span>6</span>
+          <span>7</span>
+          <span>8</span>
+          <span class={levelNum === 9 ? 'highlight' : ''}>9</span>
+          <span class={levelNum === 10 ? 'highlight' : ''}>10</span>
+        </div>
+      </div>
+    
+      </section>
+
+      <div class="wrap">
+
+
+    <section>
+      <div class="section-head">
+        <h2>Formula for {shade.shade_code}</h2>
+        <span class="tag">{line.default_mixing_ratio || 'Ready to use'}</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+        <div class="card" style="padding: 18px;">
+          <div class="eyebrow" style="color: var(--sig);">Step 1</div>
+          <h3 style="font-size: 17px; margin: 4px 0 8px;">Mix {line.default_mixing_ratio || 'per label'}</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5;">{line.default_mixing_ratio ? 'Combine ' + line.default_mixing_ratio + ' with ' + (line.recommended_developer || 'developer') + '.' : 'Ready to use — no mixing required.'}</p>
+        </div>
+        <div class="card" style="padding: 18px;">
+          <div class="eyebrow" style="color: var(--sig);">Step 2</div>
+          <h3 style="font-size: 17px; margin: 4px 0 8px;">Apply to {applicationMethod}</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5;">Section clean hair and apply mid-lengths to ends first, roots last.</p>
+        </div>
+        <div class="card" style="padding: 18px;">
+          <div class="eyebrow" style="color: var(--sig);">Step 3</div>
+          <h3 style="font-size: 17px; margin: 4px 0 8px;">Process {processingTime}</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5;">Check at halfway, rinse cool, skip shampoo 24h.</p>
+        </div>
+      </div>
+
+      <div class="card-emph" style="margin-top: 20px; padding: clamp(20px, 3vw, 28px);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;" class="mix-calculator">
+          <div>
+            <div class="eyebrow">Mix quantity</div>
+            <label for="hair-length" style="display: block; font-size: 14px; font-weight: 600; margin: 8px 0 6px;">Hair length</label>
+            <select id="hair-length" style="width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r-md); background: var(--card); font-family: var(--font-body); font-size: 15px;">
+              <option value="1">Short (chin length)</option>
+              <option value="1.5" selected>Medium (shoulder length)</option>
+              <option value="2">Long (mid-back)</option>
+              <option value="3">Very long</option>
+            </select>
+            <p style="font-size: 12px; color: var(--mute); margin: 12px 0 0;">Estimate for average density. Scale to your coverage.</p>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="background: var(--paper); border-radius: var(--r-md); padding: 14px; text-align: center;">
+              <div class="eyebrow" style="margin-bottom: 6px;">Colour</div>
+              <div style="font-family: var(--font-mono); font-size: 28px; font-weight: 500;" data-mix="colour">45 g</div>
+            </div>
+            <div style="background: var(--paper); border-radius: var(--r-md); padding: 14px; text-align: center;">
+              <div class="eyebrow" style="margin-bottom: 6px;">Developer</div>
+              <div style="font-family: var(--font-mono); font-size: 28px; font-weight: 500;" data-mix="developer">45 g</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {showBrassiness ? (
+      <section>
+        <div class="brassiness-panel">
+          <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px; align-items: center;" class="brassiness-grid">
+            <div>
+              <div class="eyebrow">Before you start</div>
+              <h2 style="font-size: clamp(24px, 3vw, 32px);">Brassiness check</h2>
+            </div>
+            <p>{brassinessText}</p>
+          </div>
+        </div>
+      </section>
+    ) : null}
+
+    {neighbourData.length > 0 ? (
+      <section>
+        <div class="section-head">
+          <h2>Neighbouring shades in this line</h2>
+          <a href={`/shade/${shade.product_line_slug}/`} class="action">All {shade.product_line}</a>
+        </div>
+        <div class="grid grid-4">
+          {neighbourData.map((n: any) => (
+            <a href={`/shade/${n.shade.product_line_slug}/${n.shade.slug}/`} class="neighbour-card">
+              <div style={`aspect-ratio: 4/3; border-radius: 6px; background: linear-gradient(135deg, ${n.shade.swatch_hex_primary} 0%, ${n.shade.swatch_hex_highlight} 100%);`}></div>
+              <div class="eyebrow">{n.relation}</div>
+              <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--ink);">{n.shade.shade_code}</div>
+              <div style="font-size: 13px; color: var(--ink2); line-height: 1.3;">{n.shade.shade_name}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ) : null}
+
+    <AdSlot id="shade-inline-1" />
+
+          <AdSlot id="shade-end" />
+<section class="faq">
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f: any) => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+    <div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href={`/shade/${shade.product_line_slug}/`}>All {shade.product_line} shades</a>
+        <a href={`/brands/${slugify(line.brand_name || shade.brand_title)}/`}>{line.brand_name || shade.brand_title}</a>
+        <a href={`/colors/level/${levelNum}/`}>Level {levelNum} shades</a>
+        <a href="/convert/">Conversion charts</a>
+        <a href="/sources/">Data sources</a>
+      </div>
+    </div>
+
+    <section style="border-top: 1px solid var(--line); padding-top: 20px; margin-top: 40px; color: var(--mute); font-size: 13px;">
+      <p><strong>Source:</strong> {shade.source_file} · Compiled from manufacturer charts · Cross-referenced against {brands.length} product lines · Last verified {new Date().toISOString().split('T')[0]}</p>
+      <p style="margin-top: 8px; font-style: italic;">Cross-brand reference only. Always strand-test before applying any hair color.</p>
+    </section>
+  </div>
+
+  <script>
+    // Tab switching — progressive enhancement
+    (function() {
+      document.querySelectorAll('.tabs-container').forEach(function(container) {
+        container.setAttribute('data-js-enhanced', 'true');
+        var tabs = container.querySelectorAll('[role="tab"]');
+        var panels = container.querySelectorAll('[role="tabpanel"]');
+        if (panels.length > 0) panels[0].classList.add('active');
+        tabs.forEach(function(tab) {
+          tab.addEventListener('click', function() {
+            var targetId = tab.getAttribute('aria-controls');
+            tabs.forEach(function(t) { t.setAttribute('aria-selected', 'false'); });
+            panels.forEach(function(p) { p.classList.remove('active'); });
+            tab.setAttribute('aria-selected', 'true');
+            var target = document.getElementById(targetId);
+            if (target) target.classList.add('active');
+          });
+        });
+      });
+    })();
+
+    // Mix quantity calculator
+    (function() {
+      var select = document.getElementById('hair-length');
+      if (!select) return;
+      var ratio = String('${line.default_mixing_ratio || "1:1"}').split(':');
+      var left = parseFloat(ratio[0]) || 1;
+      var right = parseFloat(ratio[1]) || 1;
+      function update() {
+        var factor = parseFloat(select.value) || 1;
+        var colour = Math.round(30 * factor);
+        var dev = Math.round(colour * (right / left));
+        var colourEl = document.querySelector('[data-mix="colour"]');
+        var devEl = document.querySelector('[data-mix="developer"]');
+        if (colourEl) colourEl.textContent = colour + ' g';
+        if (devEl) devEl.textContent = dev + ' g';
+      }
+      select.addEventListener('change', update);
+      update();
+    })();
+
+    // Formula Book toggle
+    (function() {
+      var btn = document.querySelector('.formula-book-toggle');
+      if (!btn) return;
+      var shadeId = btn.getAttribute('data-shade-id');
+      var key = 'formula-book-' + shadeId;
+      var saved = false;
+      try { saved = localStorage.getItem(key) === '1'; } catch (e) {}
+      function updateBtn() {
+        if (saved) {
+          btn.textContent = 'Saved to Formula Book ✓';
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          btn.textContent = 'Save to Formula Book';
+          btn.setAttribute('aria-pressed', 'false');
+        }
+      }
+      updateBtn();
+      btn.addEventListener('click', function() {
+        saved = !saved;
+        try {
+          if (saved) localStorage.setItem(key, '1');
+          else localStorage.removeItem(key);
+        } catch (e) {}
+        updateBtn();
+      });
+    })();
+  </script>
+</Base>

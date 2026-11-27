@@ -1,0 +1,14 @@
+---
+interface Props {
+  items: { name: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  {items.map((item, i) => (
+    <>
+      {i > 0 && <span class="sep">›</span>}
+      {item.href ? <a href={item.href}>{item.name}</a> : <span>{item.name}</span>}
+    </>
+  ))}
+</nav>

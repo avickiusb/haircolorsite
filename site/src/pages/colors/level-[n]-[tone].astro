@@ -1,0 +1,307 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { levelToneTitle } from '../../lib/seo';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { COLOR_FAMILIES } from '../../lib/families';
+import { getShadesByFamily } from '../../lib/lookups';
+import { levelName, pluralize } from '../../lib/format';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  const toneSlugs = ['ash', 'neutral', 'gold', 'copper', 'violet', 'red'];
+  const seen = new Set<string>();
+  const paths: any[] = [];
+  for (const tone of toneSlugs) {
+    const famShades = getShadesByFamily(tone);
+    const byLevel = new Map<number, number>();
+    for (const s of famShades) {
+      const lv = Math.round(Number(s.level_numeric));
+      if (lv < 1 || lv > 12) continue;
+      byLevel.set(lv, (byLevel.get(lv) || 0) + 1);
+    }
+    for (const [lv, count] of byLevel) {
+      if (count < 3) continue;
+      const key = `${lv}-${tone}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      paths.push({ params: { n: String(lv), tone }, props: { level: lv, toneSlug: tone } });
+    }
+  }
+  return paths;
+}
+
+const { level, toneSlug } = Astro.props;
+const family = COLOR_FAMILIES.find(f => f.slug === toneSlug);
+const familyShades = getShadesByFamily(toneSlug);
+const levelShades = familyShades.filter((s: any) => Math.round(Number(s.level_numeric)) === level);
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/colors/level-${level}-${toneSlug}/`;
+const familyLabel = family?.label.replace(' Hair Color', '') || toneSlug;
+const brandCount = new Set(levelShades.map((s: any) => s.brand_title)).size;
+
+function canonFamily(sec: string | null | undefined, primary: string): string {
+  if (!sec) return 'Pure';
+  const raw = String(sec).trim().toUpperCase();
+  const prim = String(primary || '').trim().toUpperCase();
+  if (!raw) return 'Pure';
+  // If secondary equals primary, it's a pure shade — merge into Pure
+  if (raw === prim) return 'Pure';
+  if (raw === 'COOL' || raw === 'OOL' || raw === 'O' || raw === 'C' || raw === 'I') return 'Cool';
+  if (raw === 'COPPER') return 'Copper';
+  if (raw === 'B') return 'Brown';
+  if (raw === 'N') return 'Neutral';
+  if (raw === 'G') return 'Gold';
+  if (raw === 'A' || raw === 'S' || raw === 'V') return 'Cool';
+  if (raw === 'K') return 'Copper';
+  if (raw === 'R') return 'Red';
+  if (/^(GOLD|WARM|SANDRE|BEIGE|@G|@B[KP]?)/.test(raw)) return 'Gold';
+  if (/^(RED|MAHOGANY|@VR)/.test(raw)) return 'Red';
+  if (/^(BROWN|CHOCOLATE|MOCHA)/.test(raw)) return 'Brown';
+  if (/^(ASH|BLUE|CENDRE|SILVER|IRIDESCENT|VIOLET|PEARL|MATTE|@BS)/.test(raw)) return 'Cool';
+  if (/^(NEUTRAL)/.test(raw)) return 'Neutral';
+  return 'Other';
+}
+
+const familyOrder = ['Pure', 'Gold', 'Copper', 'Red', 'Brown', 'Neutral', 'Cool', 'Other'];
+const familyLabels: Record<string, string> = {
+  Pure: 'Pure ' + familyLabel,
+  Gold: familyLabel + ' Gold',
+  Copper: familyLabel + ' Copper',
+  Red: familyLabel + ' Red',
+  Brown: familyLabel + ' Brown',
+  Neutral: familyLabel + ' Neutral',
+  Cool: 'Cool ' + familyLabel,
+  Other: familyLabel + ' (Special)',
+};
+
+const grouped = new Map<string, any[]>();
+for (const s of levelShades) {
+  const fam = canonFamily(s.secondary_tone, s.primary_tone);
+  if (!grouped.has(fam)) grouped.set(fam, []);
+  grouped.get(fam)!.push(s);
+}
+
+const subToneList = familyOrder
+  .filter(f => grouped.has(f))
+  .map(f => ({
+    key: f,
+    name: familyLabels[f],
+    shades: grouped.get(f)!.sort((a: any, b: any) => a.brand_title.localeCompare(b.brand_title)),
+  }));
+
+const featuredShades = subToneList.slice(0, 6).map(g => ({
+  shade: g.shades[0],
+  subTone: g.name,
+}));
+
+const toneInsights: Record<string, string> = {
+  neutral: 'Neutral shades provide balanced, non-visible tone — the safest choice for grey coverage and natural-looking results. At every level, neutral mimics the warmth and coolness of untreated hair without pushing in either direction.',
+  ash: 'Ash shades use blue-based pigments to cancel orange and warm brassiness. At lower levels (1-4), ash reads almost invisible. At higher levels (6-10), ash neutralizes the orange and gold that lifting exposes.',
+  gold: 'Gold shades add warmth and shine using yellow-based pigments. They work with the natural warmth of hair rather than against it, which is why gold tones fade slower than copper or red.',
+  copper: 'Copper uses pure orange-based pigment and reads vividly at Levels 5-7. It fades 2-3x faster than cool tones because the pigment molecules are larger and release earliest during washing.',
+  violet: 'Violet uses violet-based pigments to cancel yellow. It only shows its true tone at Levels 8-10, where the underlying pigment is pale yellow. At lower levels, violet reads as a cool-neutral.',
+  red: 'Red uses pure red pigment — the most vivid and fastest-fading tone family in hair color. Red molecules are the largest of any tone, which is why reds fade in 3-4 washes.',
+};
+const insight = toneInsights[toneSlug] || 'Every tone family interacts differently with the underlying pigment at each level.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Color families', href: '/colors/' },
+  { name: `Level ${level} ${familyLabel}`, href: canon },
+];
+
+const faqs = [
+  { question: `How many Level ${level} ${familyLabel.toLowerCase()} shades exist?`, answer: `We have ${pluralize(levelShades.length, 'shade')} at Level ${level} ${familyLabel.toLowerCase()} across ${pluralize(brandCount, 'brand')}, split into ${pluralize(subToneList.length, 'sub-family', 'sub-families')}.` },
+  { question: `What sub-tones exist within Level ${level} ${familyLabel.toLowerCase()}?`, answer: `${subToneList.map(g => g.name + ' (' + g.shades.length + ')').join(', ')}. Each sub-family produces a distinct character — for example, Cool ${familyLabel} reads cool and bronze, while ${familyLabel} Gold reads warm and golden.` },
+  { question: `Which sub-tone should I choose?`, answer: `If you want pure warmth, choose Pure ${familyLabel}. If you want gold warmth on top, choose ${familyLabel} Gold. If you want visible depth and richness, choose ${familyLabel} Red or ${familyLabel} Brown. If you want a cool bronze, choose Cool ${familyLabel}.` },
+];
+
+const schema = [
+  collectionPageSchema(`Level ${level} ${familyLabel}`, `Every Level ${level} ${familyLabel.toLowerCase()} shade in our database, grouped by sub-tone.`, canon, levelShades.length),
+  breadcrumbSchema(crumbs.filter((c: any) => c.href).map((c: any) => ({ name: c.name, href: siteBase + c.href })).concat([{ name: `Level ${level} ${familyLabel}`, href: canon }])),
+  faqSchema(faqs),
+];
+---
+<Base title={levelToneTitle(level, familyLabel, levelShades.length)} description={`Every Level ${level} ${familyLabel.toLowerCase()} shade: ${levelShades.length} across ${brandCount} brands, grouped by ${subToneList.length} sub-families.`} canonical={canon} jsonLd={schema}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+      <div class="eyebrow">Level {level} · {familyLabel}</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Level {level} {familyLabel.toLowerCase()} hair color</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">{levelShades.length} Level {level} {familyLabel.toLowerCase()} shades across {brandCount} brands, grouped into {subToneList.length} sub-families by their secondary tone.</p>
+
+      <div class="hero-stats">
+        <span class="stat-pill"><strong>{levelShades.length}</strong> shades</span>
+        <span class="stat-pill"><strong>{brandCount}</strong> brands</span>
+        <span class="stat-pill"><strong>{subToneList.length}</strong> sub-families</span>
+      </div>
+    </section>
+      <AdSlot id="level-tone-top" />
+
+
+    {featuredShades.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>Featured {familyLabel.toLowerCase()} at Level {level}</h2>
+          <span class="tag">One per sub-family</span>
+        </div>
+        <div class="featured-subfamily">
+          {featuredShades.map((f: any) => (
+            <a href={`/shade/${f.shade.product_line_slug}/${f.shade.slug}/`} class="featured-subfamily-card">
+              <div class="swatch" style={`background: linear-gradient(135deg, ${f.shade.swatch_hex_primary} 0%, ${f.shade.swatch_hex_highlight} 100%);`}></div>
+              <div class="body">
+                <div class="sub-tone-tag">{f.subTone}</div>
+                <div class="code">{f.shade.shade_code}</div>
+                <div class="name">{f.shade.shade_name}</div>
+                <div class="line">{f.shade.product_line}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section>
+      <div class="section-head">
+        <h2>All {levelShades.length} shades by sub-tone</h2>
+        <span class="tag">{subToneList.length} sub-families</span>
+      </div>
+
+      <div class="shade-search-bar" style="margin-bottom: 16px;">
+        <input type="text" id="shade-filter" placeholder="Filter by code, name, or brand" aria-label="Filter shades" />
+        <div class="tone-filter-bar" role="group" aria-label="Filter by sub-tone">
+          <button type="button" data-subtone="all" aria-pressed="true">All</button>
+          {subToneList.map((g: any) => (
+            <button type="button" data-subtone={g.key} aria-pressed="false">{g.name.replace(familyLabel + ' ', '').replace('Cool ' + familyLabel, 'Cool').replace('Pure ' + familyLabel, 'Pure')}</button>
+          ))}
+        </div>
+      </div>
+
+      {subToneList.map((group: any, i: number) => (
+        <details class="sub-tone-group" open={i === 0} data-subtone-group={group.key}>
+          <summary>
+            <span>{group.name}</span>
+            <span class="sub-tone-count">{pluralize(group.shades.length, 'shade')}</span>
+          </summary>
+          <div class="sub-tone-grid">
+            {group.shades.map((s: any) => (
+              <a
+                href={`/shade/${s.product_line_slug}/${s.slug}/`}
+                class="shade-mini"
+                data-search={`${s.shade_code} ${s.shade_name} ${s.brand_title}`}
+              >
+                <div class="swatch" style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                <div class="body">
+                  <div class="code">{s.shade_code}</div>
+                  <div class="name">{s.shade_name}</div>
+                  <div class="line">{s.product_line}</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
+  </div>
+
+  <section class="ink-section">
+    <div class="wrap">
+      <div class="eyebrow">Tone chemistry</div>
+      <h2>Why {familyLabel.toLowerCase()} at Level {level}</h2>
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-top: 24px;">
+        <div>
+          <p style="font-size: 18px; color: #D5D8DE; max-width: 60ch; line-height: 1.6; margin: 0;">{insight}</p>
+          <p style="font-size: 15px; color: #A9AFBA; margin-top: 20px;">At Level {level}, hair exposes {level <= 3 ? 'minimal pigment — black with red undertone' : level <= 5 ? 'red to red-orange underlying pigment' : level <= 7 ? 'orange to orange-gold underlying pigment' : 'gold to pale yellow underlying pigment'}.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="border: 1px solid #3B404A; border-radius: 8px; padding: 14px 16px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: #A9AFBA;">[Level]</span>
+            <span style="color: #F3F2EE; margin-left: 8px;">{level} — {levelName(level).replace(/^Level \d+ — /, '')}</span>
+          </div>
+          <div style="border: 1px solid #3B404A; border-radius: 8px; padding: 14px 16px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: #A9AFBA;">[Tone]</span>
+            <span style="color: #F3F2EE; margin-left: 8px;">{familyLabel}</span>
+          </div>
+          <div style="border: 1px solid #3B404A; border-radius: 8px; padding: 14px 16px;">
+            <span style="font-family: var(--font-mono); font-size: 12px; color: #A9AFBA;">[Fade rate]</span>
+            <span style="color: #F3F2EE; margin-left: 8px;">{toneSlug === 'red' || toneSlug === 'copper' ? '3-4 weeks' : '4-6 weeks'}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f: any) => (
+        <details>
+          <summary>{f.question}</summary>
+          <div class="answer">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+          <AdSlot id="level-tone-end" />
+<div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/colors/">Color families</a>
+        <a href={`/colors/level/${level}/`}>All Level {level} shades</a>
+        <a href={`/colors/family/${toneSlug}/`}>All {familyLabel.toLowerCase()} shades</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var searchInput = document.getElementById('shade-filter');
+      var subtoneChips = document.querySelectorAll('[data-subtone]');
+      var subtoneGroups = document.querySelectorAll('[data-subtone-group]');
+      if (!searchInput) return;
+
+      var activeSubtone = 'all';
+
+      function normalize(str) {
+        return String(str).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^0+(?=\d)/, '');
+      }
+
+      function update() {
+        var q = normalize(searchInput.value);
+        var nameQ = searchInput.value.toLowerCase().trim();
+
+        subtoneGroups.forEach(function(groupEl) {
+          var groupKey = groupEl.getAttribute('data-subtone-group');
+          var groupMatchesFilter = activeSubtone === 'all' || activeSubtone === groupKey;
+          var cards = groupEl.querySelectorAll('[data-search]');
+          var anyVisible = false;
+          cards.forEach(function(card) {
+            var hay = (card.getAttribute('data-search') || '').toLowerCase();
+            var normHay = normalize(hay);
+            var textMatch = !q || normHay.indexOf(q) !== -1 || hay.indexOf(nameQ) !== -1;
+            var visible = groupMatchesFilter && textMatch;
+            card.style.display = visible ? '' : 'none';
+            if (visible) anyVisible = true;
+          });
+          groupEl.style.display = anyVisible || (groupMatchesFilter && !q) ? '' : 'none';
+          if (anyVisible || (groupMatchesFilter && !q)) {
+            groupEl.setAttribute('open', '');
+          }
+        });
+      }
+
+      searchInput.addEventListener('input', update);
+
+      subtoneChips.forEach(function(chip) {
+        chip.addEventListener('click', function() {
+          subtoneChips.forEach(function(c) { c.setAttribute('aria-pressed', 'false'); });
+          chip.setAttribute('aria-pressed', 'true');
+          activeSubtone = chip.getAttribute('data-subtone');
+          update();
+        });
+      });
+    })();
+  </script>
+</Base>
