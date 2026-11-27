@@ -1,0 +1,29 @@
+{
+  "family_slug": "gold",
+  "family_label": "Gold Hair Color",
+  "hero_commentary": "Gold is the warmth of natural hair — the yellow-based tone family that adds shine, dimension, and the sunlit quality that most 'natural blonde' clients are actually asking for. Where copper reads orange and red reads red, gold reads as sun. It is the least aggressive warm tone and the safest entry point for clients nervous about visible warmth, because gold fades gracefully into neutral rather than into orange.\n\nGold spans the whole level range — Level 3 dark golden brown through Level 10 pale gold blonde. At low levels, gold reads as richness (honey brown, caramel brown); at mid-levels it reads as sunlit warmth (golden blonde, honey blonde); at high levels it becomes the sunlit blonde that most clients want. The flexibility is why gold appears in nearly every brand's shade grid.\n\nThe single biggest gold misconception: gold is not the same as yellow. Yellow is the failure mode when warmth goes wrong — the flat, brassy yellow that clients complain about by week 3. Gold is the deliberate, dimensional warmth that reads sunlit in any lighting. The difference is usually a slight brown or beige counterweight in the formula that keeps gold from drifting to yellow. If a client says 'I want warm blonde but not yellow', the target is gold with a beige base, not pure gold.",
+
+  "level_notes": [
+    { "level": 4, "notes": "Level 4 gold reads as honey brown or dark caramel — warm, dimensional, and flattering on almost every skin tone. Underlying pigment is red-orange, which supports the gold deposit. Level 4 gold is one of the most underrated warm browns — often overlooked in favor of mahogany or chocolate but more universally flattering." },
+    { "level": 5, "notes": "Level 5 gold is the mass-volume warm brown target — golden brown, warm caramel brown. Fades to a slightly lighter warm brown rather than to orange, which makes it one of the safest warm choices for clients nervous about brass." },
+    { "level": 6, "notes": "Level 6 gold is the sweet spot for golden blonde — sunlit, dimensional, warm without being yellow. Underlying orange-yellow supports the gold deposit cleanly. This is where the 'expensive golden blonde' look lives, and where gold mixes with beige to prevent yellow drift." },
+    { "level": 7, "notes": "Level 7 gold is the classic golden blonde — honey blonde, sunlit blonde, the level most 'natural blonde' inspiration photos sit at. The risk: gold at Level 7 without a beige counterweight drifts toward yellow by week 3. Mix with beige (BG) or a low-percentage neutral to stabilize." },
+    { "level": 8, "notes": "Level 8 gold reads as light golden blonde — warm but starting to show the yellow that lives at high levels. Above Level 8, 'gold' is really 'yellow' and most clients asking for warm blonde at Level 9-10 actually want beige or warm-neutral instead. Gold at Level 8 is for clients who genuinely want visible yellow-warmth." }
+  ],
+
+  "vs_family": [
+    { "family": "warm", "when_this": "Choose gold when the specific goal is yellow-warmth — sunlit blonde, honey brown, golden dimension. Gold is the specific pigment family that reads as yellow rather than orange or red.", "when_other": "Choose warm when the target spans copper, red, mahogany, or brown — the broader warmth category. Warm includes gold but is not limited to it." },
+    { "family": "beige", "when_this": "Choose gold when the client wants visible warmth that reads sunlit. Gold is the deliberate choice for clients who want warmth, not just 'not-warm'.", "when_other": "Choose beige when the client wants warmth that reads natural rather than yellow. Beige is the warm-neutral middle ground — warm without yellow, cool without grey. Beige is the safer choice for clients nervous about yellow brass." },
+    { "family": "copper", "when_this": "Choose gold when the warmth should read yellow, not orange. Gold is sunlit; copper is fire. Both are warm, but different targets.", "when_other": "Choose copper when the client wants orange-warmth specifically — the natural redhead spectrum. Copper is more committed, more visible, and fades into orange; gold fades into neutral." }
+  ],
+
+  "family_faqs": [
+    { "question": "What is the difference between gold and yellow hair color?", "answer": "Yellow is a failure mode; gold is a deliberate target. Gold is yellow-warmth with dimension and balance — usually gold has a slight brown or beige counterweight that keeps it sunlit rather than flat yellow. The 'brassy yellow' clients complain about is what gold looks like when it has faded or when the underlying pigment has drifted too warm. Pure gold with no counterweight becomes yellow by week 3." },
+    { "question": "Will gold hair color look brassy?", "answer": "Not if it is applied at the correct level. Gold at Levels 4-6 reads as honey or caramel — rich, dimensional, sunlit. Gold at Levels 8+ reads as visible yellow because the underlying pigment is already yellow — gold adds more yellow on top of yellow. For high-level warm blondes, choose beige or warm-neutral instead of gold." },
+    { "question": "Is gold a good choice for grey coverage?", "answer": "Yes, gold is excellent for grey coverage at Levels 4-7, because the warmth helps the deposit read as natural. Resistant grey often grabs cool tones more aggressively than warm ones, so gold can actually cover more evenly. Mix with NN for maximum coverage on 50%+ grey." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 family override. Replace with colorist-reviewed version before launch."
+}

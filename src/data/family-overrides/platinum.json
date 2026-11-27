@@ -1,0 +1,26 @@
+{
+  "family_slug": "platinum",
+  "family_label": "Platinum Hair Color",
+  "hero_commentary": "Platinum is the highest-commitment family in hair color. Every shade in this category requires pre-lightening to Level 9 or above before the toner can even be applied, which means the total process is two or three steps (bleach, lift to pale yellow, tone back down). Clients who want platinum should understand up front that the visible color they end up with is a toner sitting on top of bleach-lifted hair — it is not deposited on natural pigment. This changes everything about the maintenance and fade expectations.\n\nPlatinum spans Levels 9-10 across the cool subfamilies: violet, pearl, titanium, silver, cendre, and occasionally neutral. The underlying pigment at Level 10 is nearly pure yellow, which means cool tones at platinum level show as visible coolness rather than as correction — a platinum shade can actually read 'cool' to the eye, unlike a Level 7 ash which reads as corrective. This visible coolness is what makes platinum expensive-looking and why the tones at this level are so tightly calibrated.\n\nFade on platinum is a physical reality, not a formula problem. Level 10 hair is highly porous by definition, which means it grabs pigment aggressively on application (requiring careful timing) and releases it just as aggressively on washing. Weekly purple shampoo is not marketing — it is a genuine maintenance tool that replaces some of the violet that washes out. Without it, platinum goes brassy within 2-3 weeks, and clients need to accept this as a term of the arrangement.",
+
+  "level_notes": [
+    { "level": 9, "notes": "Level 9 platinum is the entry level for this family — very light blonde with visible cool tone. Underlying pigment is pale yellow; violet toners (Shades EQ 09V, Wella T18) work cleanly here. Level 9 platinum still has dimension and is forgiving enough for clients new to platinum maintenance." },
+    { "level": 10, "notes": "Level 10 platinum is the true platinum target — pale yellow base with cool toner. Pearl, titanium, silver, and ice violet are the standard tones at this level. Level 10 requires bleach to achieve and requires ongoing toner maintenance every 4-6 weeks. This is the 'expensive platinum' target, and it earns the name through the maintenance." }
+  ],
+
+  "vs_family": [
+    { "family": "blonde", "when_this": "Choose platinum when the target is specifically Level 9-10 cool — icy, silvery, or pale-cool blonde. Platinum is the committed, high-maintenance end of blonde.", "when_other": "Choose blonde when the target spans Level 6-10 across warm, cool, and neutral tones. Blonde is the browse surface for all blonde shades; platinum is the browse surface for the top tier specifically." },
+    { "family": "violet", "when_this": "Choose platinum when the level matters most — Level 9-10 with any cool tone. Platinum includes violet, pearl, titanium, and silver at those levels.", "when_other": "Choose violet when the specific tone is violet and the level may vary. Violet at Level 8 is not platinum but is a violet shade — the families overlap but emphasize different axes." },
+    { "family": "ash", "when_this": "Choose platinum for Level 9-10 cool blondes. Platinum is the right surface for browsing high-level cool shades.", "when_other": "Choose ash for Levels 4-7 brunettes and dark blondes. Ash at Level 9+ turns green; platinum is the correct family for the same client at a higher level." }
+  ],
+
+  "family_faqs": [
+    { "question": "Can I get platinum blonde without bleach?", "answer": "No. Platinum requires a pale yellow base (Level 10), which no permanent color can lift to on natural hair. Bleach is the only method that lifts natural hair to pale yellow. Permanent color at Level 10 on natural hair will lift to maybe a dark yellow, which then tones to warm blonde — not platinum." },
+    { "question": "How often does platinum need maintenance?", "answer": "Every 4-6 weeks for a toner refresh, plus weekly purple shampoo at home. Clients who swim or wash daily need a 3-week refresh cycle. This is not optional — platinum fades visibly within 2-3 weeks without maintenance, and the fade reads as brassy rather than as 'warm blonde'." },
+    { "question": "Why does my platinum go grey or purple?", "answer": "Two different failures. Grey happens when the toner over-deposits — too much violet on too-porous hair, producing a flat grey cast instead of coolness. Purple happens when the toner is applied too strong or left too long on Level 10 hair, or when the base wasn't lifted cleanly to pale yellow before toning. Both are timing/porosity issues, not formula issues. Strand test every platinum toner before full application." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 family override. Replace with colorist-reviewed version before launch."
+}

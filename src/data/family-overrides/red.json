@@ -1,0 +1,29 @@
+{
+  "family_slug": "red",
+  "family_label": "Red Hair Color",
+  "hero_commentary": "Red is the rarest natural hair color (less than 2% of the global population) and the highest-maintenance family in the salon. Every stylist warns clients about this, and every client ignores the warning until week three when their cherry red has become a warm copper. Red pigment molecules are the largest in hair color chemistry, which means they escape the cuticle earliest in the wash cycle — visible fading can start after 8-10 washes, not 20-30 like blonde or brunette.\n\nRed also has the widest visible variance within the family. A Level 5 red at the copper end reads orange-red; the same level at the mahogany end reads violet-red. Both are correct red hair — but they are not interchangeable, and they fade into different things. Copper reds fade into orange; mahogany reds fade into brown. If a client wants a 'long-lasting red', mahogany fades into something they can live with; copper reds fade into something most clients hate by week 4.\n\nThe reds that actually hold are usually at Levels 4-6 (natural redhead territory) or built on a mahogany base. Level 7-8 reds fade visibly even with color-safe maintenance. If a client wants red at those light levels, consider it an every-3-week refresh commitment.",
+
+  "level_notes": [
+    { "level": 3, "notes": "Level 3 red reads as deep burgundy — closer to wine than to red. Underlying pigment is red-orange. This is where mahogany, black-cherry, and deep red-brown shades live. Fade is dark and even; a Level 3 red that fades stays usable much longer than a Level 5 red, because the fade goes into brown rather than orange." },
+    { "level": 4, "notes": "Level 4 red is the sweet spot for natural-looking redheads — auburn, cherry cola, warm red-brown. The underlying red-orange supports the deposited red, which is why Level 4 reds look the most 'real' and fade the most gracefully. This is the level most stylists recommend for clients new to red." },
+    { "level": 5, "notes": "Level 5 red is where reds get committed — copper red, fire-engine red, intense mahogany. Beautiful and vivid, but this is where the 3-4 week refresh cycle becomes non-negotiable. Copper reds at Level 5 fade through orange; mahogany reds at Level 5 fade through brown. Choose the fade target before choosing the shade." },
+    { "level": 6, "notes": "Level 6 red is where 'visible red' becomes harder to hold. The underlying orange-yellow at Level 6 fights the red deposit, so Level 6 reds fade faster than Level 5 and look more orange as they fade. Expect 2-3 week maintenance on a Level 6 red." },
+    { "level": 7, "notes": "Level 7 red is strawberry blonde territory — beautiful when fresh, but the shortest lifespan of any red. The underlying yellow-orange at Level 7 means the red fades into peach or pink within 10-14 days. Level 7 reds should be framed as 'seasonal' colors rather than 'permanent' commitments." }
+  ],
+
+  "vs_family": [
+    { "family": "warm", "when_this": "Choose red when the client specifically wants visible red — copper, cherry, auburn, mahogany-red. Red is the committed, high-visibility warm family; it is the right choice when 'red' is the target, not just 'warm'.", "when_other": "Choose warm when the client wants warmth without committing to red. Warm includes browns, golds, and coppers that read warm without reading red. If a client says 'I want warm brown, not red-brown', they want warm, not red." },
+    { "family": "mahogany", "when_this": "Choose red when the client wants the broader category — every red shade from copper through fire-engine red through cherry. Use red as the browse surface when the specific red subfamily isn't locked in.", "when_other": "Choose mahogany when the client specifically wants red-violet — deep wine, black cherry, purple-red. Mahogany is the specific tone family that fades into brown rather than orange, which makes it the most maintenance-friendly red." },
+    { "family": "copper", "when_this": "Choose red when the target is a full red rather than orange-red. Red spans the whole spectrum; copper is the specific orange-red end.", "when_other": "Choose copper when the client wants orange-red specifically — the natural redhead spectrum, from strawberry copper through vivid orange. Copper fades to orange; red can fade to orange or brown depending on subfamily." }
+  ],
+
+  "family_faqs": [
+    { "question": "Why does red hair color fade so fast?", "answer": "Red pigment molecules are physically the largest in hair color chemistry. Larger molecules escape the cuticle earlier during washing, which is why reds fade visibly after 8-10 washes while browns take 20-30. There is no formula that overcomes this — the physics is fixed. The practical answer is a 3-4 week refresh cycle and color-safe shampoo." },
+    { "question": "Can I go from black to red without bleach?", "answer": "Not to a true red. Level 1-2 black hair has to be pre-lightened to at least Level 5 to accept red deposit visibly. On natural black, permanent red will read as a dark mahogany at best; on colored black, it usually will not take at all. Expect to bleach, or accept a dark-red-brown result." },
+    { "question": "What is the most maintenance-friendly red?", "answer": "Mahogany at Level 3-4. It fades into brown rather than orange, so week-4 hair still looks intentional rather than washed out. Copper reds are the least forgiving — they fade into orange quickly and cannot be rescued without a full reapplication." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 family override. Replace with colorist-reviewed version before launch."
+}

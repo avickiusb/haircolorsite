@@ -1,0 +1,29 @@
+{
+  "family_slug": "ash",
+  "family_label": "Ash Hair Color",
+  "hero_commentary": "Ash is the corrective family — every shade in this category exists to neutralize warmth, and that corrective function is why ash is both the most-requested and the most-failed cool tone. When a client says 'too brassy', they need ash. When a client says 'I want cool', they need ash. But ash fails harder than any other family because it works by chemical neutralization: blue pigment cancels orange, and if the ratio is wrong, the result reads green or grey.\n\nAsh is often confused with cool as a general concept. The distinction: ash is specifically blue-based neutralization of orange. Cool is the broader family that includes ash, violet, pearl, and titanium. A pearl toner at Level 9 is cool but not ash. An ash blonde at Level 7 is ash because the blue is targeting the orange underlying pigment. Using ash where violet is needed produces the classic green-grey failure.\n\nThe rule that catches most mistakes: ash works at Levels 4-7 where the underlying pigment is orange. Above Level 7, orange gives way to yellow, and ash over yellow produces green. Below Level 4, ash reads as flat and murky because there isn't enough visible orange to neutralize. If the target is Level 8+, use violet or blue-violet instead of ash.",
+
+  "level_notes": [
+    { "level": 4, "notes": "Level 4 ash is rare — most Level 4 ashs are 'cool brown' or 'ash brown' reads. The underlying red-orange at Level 4 fights the blue ash, which can produce a muddy brown rather than a cool brown. Use ash at Level 4 only if the client wants an intentionally muted result; otherwise a cool-neutral is safer." },
+    { "level": 5, "notes": "Level 5 is the first level where ash works cleanly. Underlying orange is strong enough to activate the blue, but not so strong that ash has to fight — a clean cool brown is achievable. Level 5 ash brunettes are the standard 'professional cool brunette' target." },
+    { "level": 6, "notes": "Level 6 ash is arguably the sweet spot for ash across the entire range. Underlying orange dominates, the ash target is clear, and the result reads as a balanced cool brown without visible grey. This is where most 'ash brunette' salon work lives." },
+    { "level": 7, "notes": "Level 7 is the highest clean ash level. Underlying pigment begins to shift yellow-orange here, so ash at Level 7 works but needs a violet or cool counterweight to avoid looking flat. Ash blondes at Level 7 are usually ash-neutral mixes rather than pure ash." },
+    { "level": 8, "notes": "Level 8+ ash is the failure zone. Underlying pigment is yellow-orange on the way to yellow, and ash over yellow produces green. This is the single most common cause of 'my blonde turned green' calls. Above Level 7, use violet (for yellow) or blue-violet (for yellow-orange) instead of pure ash." }
+  ],
+
+  "vs_family": [
+    { "family": "cool", "when_this": "Choose ash when the specific goal is orange cancellation at Levels 4-7. Ash is the tight, corrective family — every shade is blue-based, and the browse surface is clean.", "when_other": "Choose cool when the level spans below 4 or above 7, or when the target is violet/pearl/titanium rather than ash. Cool is the superset that includes ash plus the high-level cool tones that ash cannot safely reach." },
+    { "family": "violet", "when_this": "Choose ash for brunettes at Levels 5-7, or for any orange correction. Ash targets orange specifically; violet targets yellow.", "when_other": "Choose violet for blondes at Levels 8-10. Violet cancels yellow without the green failure mode of ash on yellow. If the client is blonde and wants cool, they usually want violet." },
+    { "family": "neutral", "when_this": "Choose ash when the goal is visible coolness or corrective work. Ash is not the 'safe neutral' — it is the deliberate cool choice.", "when_other": "Choose neutral when the client wants balanced color without visible cool. Neutral is what to pick when the client says 'I don't want it ashy, just natural'." }
+  ],
+
+  "family_faqs": [
+    { "question": "Why does ash hair color turn green?", "answer": "Because ash is blue-based and blue plus yellow makes green. Ash over yellow (Level 8+ blonde) produces green; ash over pale orange (Level 7) produces a murky cool; ash over true orange (Levels 5-6) produces the intended cool result. This is why ash is a Levels 4-7 tool specifically — below 4 it looks flat, above 7 it goes green." },
+    { "question": "What is the difference between ash and cool?", "answer": "Ash is one specific cool tone — blue-based neutralization of orange. Cool is the broader category that includes ash, violet, pearl, titanium, and silver. Every ash shade is cool; not every cool shade is ash. The distinction matters because ash fails at Level 8+ (green), while violet works cleanly there." },
+    { "question": "Can I use ash on warm brown hair?", "answer": "Yes, and this is exactly what ash is for. Warm brown hair naturally contains the orange underlying pigment that ash is designed to neutralize. A Level 5 or 6 ash over a warm Level 5 or 6 brown converts the warmth into a balanced cool brown. Do a strand test first — very porous hair can grab the blue too hard and read grey." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 family override. Replace with colorist-reviewed version before launch."
+}
