@@ -4,7 +4,7 @@ import AdSlot from '../../../components/AdSlot.astro';
 import { familyTitle, familyMetaDescription } from '../../../lib/seo';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { COLOR_FAMILIES } from '../../../lib/families';
-import { getShadesByFamily } from '../../../lib/lookups';
+import { getShadesByFamily, getFamilyOverride } from '../../../lib/lookups';
 import { levelName, pluralize } from '../../../lib/format';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 import familyDescriptions from '../../../data/family-descriptions.json';
@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { family } = Astro.props;
+const override = getFamilyOverride(family.slug);
 const familyShades = getShadesByFamily(family.slug);
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
 const canon = `${siteBase}/colors/family/${family.slug}/`;
@@ -94,11 +95,15 @@ const crumbs = [
   { name: family.label.replace(' Hair Color', '') },
 ];
 
-const faqs = [
+const generatedFaqs = [
   { question: `How many ${family.label.toLowerCase()} shades exist?`, answer: `Our database contains ${pluralize(familyShades.length, 'shade')} in the ${family.label.toLowerCase()} family, across ${pluralize(linesSorted.length, 'product line')} from ${pluralize(brandCount, 'brand')}, spanning Levels ${family.levelMin} through ${family.levelMax}.` },
   { question: `What tones are in the ${family.label.toLowerCase()} family?`, answer: family.tones.length > 0 ? `The ${family.label.toLowerCase()} family includes ${family.tones.join(', ')} tones.` : `The ${family.label.toLowerCase()} family is defined by level rather than tone, spanning Levels ${family.levelMin} to ${family.levelMax}.` },
   { question: `Which level is most common in the ${family.label.toLowerCase()} family?`, answer: `Level ${sortedLevels.reduce((max, lv) => byLevel.get(lv)!.length > byLevel.get(max)!.length ? lv : max, sortedLevels[0])} has the most ${family.label.toLowerCase()} shades — ${pluralize(Math.max(...Array.from(byLevel.values()).map(g => g.length)), 'shade')}. ${dominantNote}` },
 ];
+
+const faqs = (override?.family_faqs && override.family_faqs.length)
+  ? [...override.family_faqs, ...generatedFaqs.slice(0, 2)]
+  : generatedFaqs;
 
 const schema = [
   collectionPageSchema(family.label, family.shortDescription, canon, familyShades.length),
@@ -117,6 +122,15 @@ const schema = [
         <div style="font-family: var(--font-mono); font-size: 13px; color: var(--sig); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.06em;">◆ {dominantNote}</div>
       )}
       <p class="lead" style="max-width: 72ch;">{editorial}</p>
+
+      {override?.hero_commentary ? (
+        <div style="margin-top: 24px; max-width: 72ch; padding: 20px; border-left: 3px solid var(--sig); background: var(--paper); border-radius: 6px;">
+          <div class="eyebrow" style="color: var(--sig);">Colorist notes on {family.label.replace(' Hair Color', '').toLowerCase()} hair</div>
+          {override.hero_commentary.split('\n\n').map((para: string) => (
+            <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink2);">{para}</p>
+          ))}
+        </div>
+      ) : null}
 
       {/* Wide mosaic — 12 shades */}
       <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 80px; margin-top: 32px; border-radius: var(--r-md); overflow: hidden;">
@@ -150,6 +164,26 @@ const schema = [
         })}
       </div>
     </section>
+
+    {override?.level_notes && override.level_notes.length > 0 ? (
+      <section>
+        <div class="section-head">
+          <h2>Level-by-level breakdown</h2>
+          <span class="tag">{override.level_notes.length} levels explained</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+          {override.level_notes.map((ln: any) => (
+            <div class="card" style="padding: 18px;">
+              <div style="display: flex; gap: 12px; align-items: baseline; margin-bottom: 8px;">
+                <span class="tag tag-sig" style="font-size: 11px;">Level {ln.level}</span>
+                <a href={`/colors/level/${ln.level}/`} style="font-size: 13px; color: var(--sig);">See all Level {ln.level} shades &rarr;</a>
+              </div>
+              <p style="margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{ln.notes}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) : null}
 
     {/* Subfamilies — composite only */}
     {subfamilies.length > 0 && (
@@ -191,6 +225,31 @@ const schema = [
         ))}
       </div>
     </section>
+
+    {override?.vs_family && override.vs_family.length > 0 ? (
+      <section>
+        <div class="section-head">
+          <h2>{family.label.replace(' Hair Color', '')} vs related families</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
+          {override.vs_family.map((v: any) => (
+            <div class="card" style="padding: 20px;">
+              <div class="eyebrow" style="margin-bottom: 8px;">{family.label.replace(' Hair Color', '')} vs {v.family}</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <div style="border-left: 3px solid var(--ok); padding-left: 12px;">
+                  <div style="font-size: 12px; color: var(--ok); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Choose {family.label.replace(' Hair Color', '').toLowerCase()}</div>
+                  <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{v.when_this}</p>
+                </div>
+                <div style="border-left: 3px solid var(--sig); padding-left: 12px;">
+                  <div style="font-size: 12px; color: var(--sig); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Choose {v.family.toLowerCase()}</div>
+                  <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{v.when_other}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) : null}
 
     {/* By-level full grid */}
     <section>

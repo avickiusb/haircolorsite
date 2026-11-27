@@ -222,3 +222,37 @@ export const brandOverridesCount = _brandOverridesBySlug.size;
 export function getBrandOverride(brandSlug: string): any | null {
   return _brandOverridesBySlug.get(brandSlug) || null;
 }
+
+// ---------------------------------------------------------------------------
+// Family overrides — hand-authored content per color family.
+// Drop a JSON file into src/data/family-overrides/{slug}.json with "family_slug".
+// ---------------------------------------------------------------------------
+const _familyOverridesBySlug: Map<string, any> = (() => {
+  const candidates = [
+    join(process.cwd(), 'src', 'data', 'family-overrides'),
+    join(process.cwd(), 'site', 'src', 'data', 'family-overrides'),
+  ];
+  const dir = candidates.find(d => existsSync(d));
+  if (!dir) return new Map();
+  const map = new Map<string, any>();
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json') || file.startsWith('_')) continue;
+    try {
+      const raw = readFileSync(join(dir, file), 'utf-8');
+      const data = JSON.parse(raw);
+      if (data && data.family_slug) map.set(data.family_slug, data);
+    } catch (e) {
+      console.warn(`[family-overrides] Skipped invalid file: ${file}`);
+    }
+  }
+  if (map.size > 0) {
+    console.log(`[family-overrides] Loaded ${map.size} family override${map.size === 1 ? '' : 's'}`);
+  }
+  return map;
+})();
+
+export const familyOverridesBySlug = _familyOverridesBySlug;
+export const familyOverridesCount = _familyOverridesBySlug.size;
+export function getFamilyOverride(familySlug: string): any | null {
+  return _familyOverridesBySlug.get(familySlug) || null;
+}
