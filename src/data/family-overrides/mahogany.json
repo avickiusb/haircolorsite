@@ -1,0 +1,28 @@
+{
+  "family_slug": "mahogany",
+  "family_label": "Mahogany Hair Color",
+  "hero_commentary": "Mahogany sits precisely between red and violet — deeper and cooler than copper, warmer than a true violet, and flattering on nearly every skin tone. It is the base of the classic chocolate and cherry-cola shades, and it is the specific tone family that solves the 'I want red that doesn't fade to orange' problem, because mahogany fades through red into brown rather than into visible orange.\n\nThe pigment chemistry is specific: mahogany is a red-violet deposit, usually built on a base that contains both red and violet reflect. Applied at Levels 3-5, mahogany reads as rich burgundy, deep chocolate, and cherry-cola — the flattering, dimensional deep tones. At Levels 6-7, mahogany reads as a more reddish-brown and begins to look intentional rather than natural; above Level 7, mahogany is editorial territory and unusual to see on real clients.\n\nThe single most common mahogany mistake: applying it to hair that has not been pre-lightened enough. Mahogany needs a clean base — natural Level 3-5 hair works, but on hair that has been previously colored dark or on hair lifted unevenly, mahogany reads muddy or flat. If the target is a rich burgundy on previously-dyed hair, pre-lighten to at least Level 5 first, even if the starting level is already 4.",
+
+  "level_notes": [
+    { "level": 3, "notes": "Level 3 mahogany is the darkest, most dimensional version — deep burgundy, black-cherry, wine red. Underlying pigment is red, which supports the mahogany deposit beautifully. This is where mahogany looks most 'expensive' because the depth hides imperfection." },
+    { "level": 4, "notes": "Level 4 mahogany is the sweet spot — chocolate cherry, deep auburn, rich mahogany brown. The underlying red-orange supports the red-violet deposit cleanly. Level 4 mahogany is one of the most-requested salon brunettes for a reason: it flatters every skin tone and fades into brown rather than orange." },
+    { "level": 5, "notes": "Level 5 mahogany is where 'mahogany' becomes more visible red-violet — cherry-cola territory. Beautiful, but Level 5 mahogany needs a controlled formula to avoid reading too red. The fade pattern is still brown-ward, which makes it more maintenance-friendly than a Level 5 true red." },
+    { "level": 6, "notes": "Level 6 mahogany is on the edge of red-brown — the red-violet deposit is fighting the underlying orange-yellow, which means Level 6 mahogany can drift toward copper after fading. Expect 4-5 week maintenance if the target is a stable Level 6 mahogany." }
+  ],
+
+  "vs_family": [
+    { "family": "red", "when_this": "Choose mahogany when the client wants red that is not fire-engine red — burgundy, cherry, chocolate cherry. Mahogany is the committed-red choice for clients who want depth rather than vividness.", "when_other": "Choose red when the client specifically wants visible red — copper red, cherry red, fire-engine red. Red includes the vivid end of the spectrum; mahogany is the darker, more restrained end." },
+    { "family": "brown", "when_this": "Choose mahogany when the client wants brown with red-violet depth — chocolate cherry, deep auburn. Mahogany is the color-families answer to 'brown with character'.", "when_other": "Choose brown when the client wants brown without visible red. Brown includes chocolate and mocha without the red-violet undertone that mahogany has." },
+    { "family": "violet", "when_this": "Choose mahogany when the target is warm-leaning red-violet — cherry, burgundy. Mahogany's violet is present but not dominant.", "when_other": "Choose violet when the target is true violet — purple-red, deep violet, editorial violet. Violet is the cold end of red-violet; mahogany is the warm end." }
+  ],
+
+  "family_faqs": [
+    { "question": "Is mahogany the same as burgundy?", "answer": "Burgundy is one specific mahogany target — deep red-violet at Level 3-4. Mahogany is the broader family: chocolate cherry, black-cherry, deep auburn, and burgundy all live here. If a client says 'burgundy' they mean a specific mahogany shade; if they say 'mahogany' they may mean any of several mahogany tones." },
+    { "question": "Why does mahogany fade to brown instead of orange?", "answer": "Because mahogany's red-violet deposit fades through red into the underlying brown at Levels 3-5. The underlying pigment at those levels is red-orange, but the red-violet deposit sits above it and fades gradually — by week 4 the mahogany has retreated into the natural brown undertone, not into visible orange. This is why mahogany is often called the most maintenance-friendly red." },
+    { "question": "Can I use mahogany on grey hair?", "answer": "Yes, with a caveat. Mahogany covers 100% grey at Levels 3-4 with the standard NN mix, but the visible red-violet may look different on grey than on natural pigmented hair because grey has no underlying warmth to support it. Strand test on grey before full application — some clients love the resulting 'cool burgundy' on grey, others find it reads too strong." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 3 family override. Replace with colorist-reviewed version before launch."
+}

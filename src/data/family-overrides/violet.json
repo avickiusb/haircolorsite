@@ -1,0 +1,27 @@
+{
+  "family_slug": "violet",
+  "family_label": "Violet Hair Color",
+  "hero_commentary": "Violet is the platinum family — every shade built on violet, pearl, or iridescent pigments designed to cancel yellow at Levels 8-10. Where ash is the corrective for orange at mid-levels, violet is the corrective for yellow at high levels, and it produces the classic 'cool blonde' and 'platinum' results that dominate current beauty trends. Violet cancels yellow cleanly without the green failure mode of blue-ash at high levels.\n\nThe nuance within violet is significant. True violet is a single pigment, cool and clean. Pearl is violet-grey — softer, more metallic, and more forgiving on porous hair because it has a grey counterweight. Iridescent (in L'Oréal's system, .2) is a warmer violet that reads as dimensional rather than flat. Each of these is 'violet' in the branding sense but a different pigment target on the strand. Clients who say 'I want violet' often want pearl; clients who say 'I want icy' often want pure violet or titanium.\n\nViolet is a toner-first family — with very few exceptions, violet shades are demis, acids, or glosses that deposit tone without lifting. This makes them gentle on the hair and safe for porous blondes, but it also means they cannot fix a brass problem that comes from incorrect lift. If the hair is not already at Level 8+, violet toner will read muddy or warm-muddy — the correct answer is to lift more, not to apply stronger violet.",
+
+  "level_notes": [
+    { "level": 8, "notes": "Level 8 violet is the entry point — violet at Level 8 reads as visible coolness on blonde that is already in the Level 8 range. Violet here is usually mixed with ash or neutral to avoid looking flat. Level 8 violet works best on pre-lightened hair; on natural Level 8 blonde it can look muted because the underlying yellow is not strong enough to activate the violet." },
+    { "level": 9, "notes": "Level 9 violet is the sweet spot — pale yellow underlayer, violet toner over it, and the result is the classic cool blonde. This is where Shades EQ 09V, Wella T18, and similar toners live. Violet reads clean at Level 9 because there is enough yellow to activate the violet without so much that it fights it." },
+    { "level": 10, "notes": "Level 10 violet is the highest commitment — pale yellow (nearly white) base with violet, pearl, or titanium toner over it. Level 10 violet requires bleach-lifted hair and produces the classic platinum look. This is also where violet over-deposits fastest — Level 10 hair is highly porous and grabs violet immediately." }
+  ],
+
+  "vs_family": [
+    { "family": "platinum", "when_this": "Choose violet when the specific tone is violet and the level may vary. Violet includes pearl, iridescent, and pure violet at Levels 8-10.", "when_other": "Choose platinum when the level matters most — Level 9-10 with any cool tone. Platinum is the browse surface for high-level cool; violet is the browse surface for violet-family tone specifically." },
+    { "family": "ash", "when_this": "Choose violet for Levels 8-10 blondes. Violet cancels yellow without turning green — ash over yellow turns green. If the target is blonde and cool, violet is the correct family.", "when_other": "Choose ash for Levels 4-7 brunettes and dark blondes. Ash is blue-based and targets orange; violet is violet-based and targets yellow. Different levels, different corrective pigments." },
+    { "family": "cool", "when_this": "Choose violet when the specific goal is coolness at Levels 8-10, and when the client wants violet-family tones specifically.", "when_other": "Choose cool when the level spans below 8 or when the client wants the broader cool category including ash and titanium. Cool is the browse surface; violet is the specific pigment family within it." }
+  ],
+
+  "family_faqs": [
+    { "question": "What is the difference between violet and pearl?", "answer": "Violet is a single-pigment cool toner that cancels yellow cleanly. Pearl is violet-grey — softer, more metallic, with a grey counterweight that makes it more forgiving on porous hair. Pearl reads as a 'soft cool' where pure violet reads as 'sharp cool'. Clients asking for 'icy' usually want violet; clients asking for 'soft blonde' or 'champagne' usually want pearl." },
+    { "question": "Can I use violet toner on brunette hair?", "answer": "Not as a visible tone. Violet on Level 5-6 brown will not read as violet — it will read as a subtle cool correction, or possibly as muddy brown if applied too strong. Violet is a Levels 8-10 tool. For brunettes wanting cool, ash is the right family at Levels 4-7." },
+    { "question": "Why does my violet toner turn grey or purple?", "answer": "Grey happens when violet over-deposits on porous hair — the tone grabs and reads flat. Purple happens when the toner is applied too strong or left too long on Level 10 hair. Both are timing and porosity problems, not formula problems. Violet at Level 9 should process 15-20 minutes; at Level 10, no more than 15. Strand test before full application, especially on hair that has been previously toned." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 3 family override. Replace with colorist-reviewed version before launch."
+}

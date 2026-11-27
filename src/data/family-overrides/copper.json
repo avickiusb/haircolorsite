@@ -1,0 +1,29 @@
+{
+  "family_slug": "copper",
+  "family_label": "Copper Hair Color",
+  "hero_commentary": "Copper is pure orange-based warmth — the color of a penny, of autumn leaves, of natural red hair. It sits between gold (yellow-warmth) and red (red-warmth) on the color spectrum, and it is the warmest family that most clients can still describe as 'natural' rather than 'dyed'. Copper is what a stylist reaches for when the client says 'I want warm but not too red, and not gold either'.\n\nCopper's defining characteristic is that it shows most vividly at Levels 5-7 — medium browns and darker blondes. Below Level 5, copper reads as deep auburn and needs more red or mahogany in the formula to stay visible. Above Level 7, copper begins to read as orange because the underlying yellow at that level supports more copper than the eye reads as 'warmth'. Copper at Level 8+ is intentional orange-blonde, not natural warmth.\n\nThe maintenance reality for copper is complicated. Copper fades fast — copper pigment molecules are large and release early — but copper also develops in the first 48 hours, so the fade pattern is 'stronger orange at day 3, then gradual fade toward gold'. Clients often describe their copper hair as 'brighter after a few days', which is the orange developing. If the client wants stable copper, apply slightly cooler than the target and let it develop.",
+
+  "level_notes": [
+    { "level": 4, "notes": "Level 4 copper reads as deep auburn — copper-brown with red undertone. Underlying red-orange at Level 4 supports the copper deposit beautifully. This is the darkest level where copper reads clearly as copper rather than auburn." },
+    { "level": 5, "notes": "Level 5 copper is the natural redhead sweet spot — strawberry copper, warm copper-brown. The underlying orange at Level 5 is the perfect support for copper deposit. This is where copper looks most like natural red hair." },
+    { "level": 6, "notes": "Level 6 copper is where copper starts to read as vivid — copper blonde, burnished copper. The underlying orange-yellow at Level 6 supports the copper vividly without being overwhelming. Fade is a visible drift toward gold by week 3-4." },
+    { "level": 7, "notes": "Level 7 copper is the edge — bright copper that reads as committed-color rather than natural warmth. Still beautiful, but Level 7 copper needs a slight brown or red counterweight to avoid drifting to orange. Fade is visible within 2-3 weeks." },
+    { "level": 8, "notes": "Level 8 copper reads as orange-blonde — vivid, editorial, and usually not what clients mean when they say 'I want copper'. Level 8 copper is for clients who specifically want visible orange. Anything below Level 8 will read as warmer, deeper copper." }
+  ],
+
+  "vs_family": [
+    { "family": "red", "when_this": "Choose copper when the specific target is orange-warmth — penny, autumn, natural redhead. Copper is the warm end of the red spectrum.", "when_other": "Choose red when the target is a fuller red — cherry, fire-engine, true red. Red is the more committed, more visible color; copper is the softer, more natural warm." },
+    { "family": "gold", "when_this": "Choose copper when the warmth should read orange, not yellow. Copper is fire; gold is sun.", "when_other": "Choose gold when the target is yellow-warmth — sunlit blonde, honey brown. Gold is the safer choice for clients nervous about orange." },
+    { "family": "mahogany", "when_this": "Choose copper when the target is warm-leaning copper-brown, auburn, or natural redhead. Copper supports the red-orange underlying pigment at Levels 4-6 beautifully.", "when_other": "Choose mahogany when the target is deeper red-violet — chocolate cherry, burgundy. Mahogany is the cooler, darker end of the red spectrum." }
+  ],
+
+  "family_faqs": [
+    { "question": "Why does copper hair color look brighter after a few days?", "answer": "Because copper develops in the first 48 hours after application. The initial result is slightly cooler than the final, and the orange brightens over the first 2-3 days as the pigment fully deposits. If you want a stable copper result, apply slightly cooler than the target and let the 48-hour development land on the right color." },
+    { "question": "What is the difference between copper and orange?", "answer": "Copper is the deliberate, dimensional warmth — brown-base plus orange-reflect, usually at Levels 4-7. Orange is what copper looks like when it has faded or when the deposit is applied over a warm base that pushes it past copper. Pure orange at high levels is a failure mode; copper at mid-levels is a target." },
+    { "question": "Does copper hair color suit everyone?", "answer": "No. Copper flatters warm and olive undertones especially well, and it works on almost every skin depth. But it clashes on cool and pink undertones — the coolness fights the copper and the result reads 'tired' rather than flattering. If a client has pink or cool undertones and wants copper, warm the copper toward auburn (deeper, more brown) rather than bright copper (lighter, more orange)." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 3 family override. Replace with colorist-reviewed version before launch."
+}

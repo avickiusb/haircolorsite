@@ -1,0 +1,28 @@
+{
+  "family_slug": "brown",
+  "family_label": "Brown Hair Color",
+  "hero_commentary": "Brown is the most-worn hair color in the world — over 60% of women dye their hair brown at some point — and it is also the most forgiving family in the salon. Brown covers grey, matches most natural bases, fades gracefully into its underlying warmth, and looks natural across almost any starting level. Where reds demand maintenance and platinum demands commitment, brown rewards clients with flexibility.\n\nBrown is a tone-based sub-family of brunette, specifically including chocolate, mocha, and warm brown shades. Chocolate is the richest — warm, dimensional, and slightly darker than straight brown. Mocha is cooler — a brown that leans toward the mocha-violet reflection, producing a 'cold coffee' look. Warm brown is the most natural — a straight brown with visible warmth and no competing cool note. All three are 'brown' but they serve different clients and different targets.\n\nBrown's forgiving nature has one exception: brown over very porous or previously-colored hair turns murky. If the hair has been previously colored, the brown pigment sinks into the porous cuticle unevenly and reads darker or muddier than the swatch. If a client is switching to brown from a lighter color, pre-pigment the hair with a warm filler first — brown alone will not fill the porosity evenly.",
+
+  "level_notes": [
+    { "level": 3, "notes": "Level 3 brown is dark chocolate — the deepest brown that still reads as brown rather than black. Warm chocolate here is rich and dimensional. Cool brown at Level 3 reads as flat or inky. This is where 'expensive brunette' lives — deep chocolate brown with gold undertones." },
+    { "level": 4, "notes": "Level 4 brown is medium-dark chocolate — the mass-volume brown target. Chocolate, mocha, warm brown all work beautifully at Level 4. Underlying red-orange at this level supports the brown deposit perfectly. This is the level most 'natural brunette' clients sit at." },
+    { "level": 5, "notes": "Level 5 brown is medium brown — light brown in layperson terms. Warm brown, milk chocolate, cool mocha all live here. Level 5 brown fades to warm brown by week 4-6, which makes it one of the most maintenance-friendly targets in the brown family." },
+    { "level": 6, "notes": "Level 6 brown is light brown — the crossover between brown and dark blonde. Warm brown at Level 6 reads as natural sunlit brown; cool brown at Level 6 reads as ash brown. This is the highest level where 'brown' still convincingly reads as brown rather than dark blonde." }
+  ],
+
+  "vs_family": [
+    { "family": "brunette", "when_this": "Choose brown when the client wants a specific tone — chocolate, mocha, warm brown. Brown is the tone-family browse surface within the brunette levels.", "when_other": "Choose brunette when the level matters more than the tone — brunette spans Levels 3-6 across every tone family including gold, copper, ash, and mahogany." },
+    { "family": "neutral", "when_this": "Choose brown when the client wants visible warmth or dimension — chocolate, mocha, warm brown are all brown-family tones with visible character.", "when_other": "Choose neutral when the client wants 'natural without warmth' — balanced brown without visible tone direction. Neutral is the safer grey-coverage choice; brown is the choice when the client wants character in the color." },
+    { "family": "mahogany", "when_this": "Choose brown when the target is brown without red-violet undertone — chocolate, mocha, warm brown. Brown does not have the red-violet that mahogany has.", "when_other": "Choose mahogany when the target is brown with red-violet depth — chocolate cherry, deep auburn, burgundy-brown. Mahogany adds the red-violet character that distinguishes it from straight brown." }
+  ],
+
+  "family_faqs": [
+    { "question": "Is chocolate brown the same as warm brown?", "answer": "No. Chocolate is warmer and richer — it usually contains a gold or red-warm reflect that reads as 'rich brown'. Warm brown is more neutral-warm — it reads as brown with visible warmth but no strong tone character. Chocolate is the more distinctive choice; warm brown is the more natural one." },
+    { "question": "Does brown hair color cover grey?", "answer": "Yes, brown is one of the best families for grey coverage because the underlying warmth helps the deposit read as natural. At Levels 3-5, brown covers 100% grey with standard NN-series formulas. At Level 6, some clients with resistant white hair may need the NN variant for full coverage." },
+    { "question": "Why does my brown look muddy after coloring?", "answer": "Three common causes: previously-colored hair (porous cuticle grabs pigment unevenly), a very cool brown applied over warm hair (the cool tone fights the underlying warmth), or a brown applied without pre-pigmenting over a lighter base (missing warmth underneath reads as flat). Pre-pigment the hair with a warm filler if the starting level is lighter than the target; add a warm counterweight to cool brown formulas on previously-colored hair." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 3 family override. Replace with colorist-reviewed version before launch."
+}
