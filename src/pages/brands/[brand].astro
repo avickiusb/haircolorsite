@@ -6,6 +6,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { brands, shades, slugify } from '../../lib/lookups';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 import brandDescriptions from '../../data/brand-descriptions.json';
+import { getBrandOverride } from '../../lib/lookups';
 
 export function getStaticPaths() {
   const seen = new Set<string>();
@@ -22,6 +23,7 @@ export function getStaticPaths() {
 const { brandSlug } = Astro.props;
 const brandLines = brands.filter((b: any) => slugify(b.brand_name) === brandSlug);
 const brandName = brandLines[0]?.brand_name || brandSlug;
+const override = getBrandOverride(brandSlug);
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
 const canon = `${siteBase}/brands/${brandSlug}/`;
 
@@ -49,10 +51,14 @@ const crumbs = [
   { name: brandName },
 ];
 
-const faqs = [
+const generatedFaqs = [
   { question: `How many ${brandName} shades are in the database?`, answer: `We have ${totalShades} ${brandName} shades across ${linesData.length} product line${linesData.length !== 1 ? 's' : ''}: ${linesData.map((l: any) => `${l.product_line} (${l.shades.length})`).join(', ')}.` },
   { question: `What is ${brandName} known for?`, answer: description },
 ];
+
+const faqs = (override?.brand_faqs && override.brand_faqs.length)
+  ? [...override.brand_faqs, ...generatedFaqs.slice(0, 2)]
+  : generatedFaqs;
 
 const schema = [
   collectionPageSchema(brandName, `All ${brandName} shades across ${linesData.length} product lines.`, canon, totalShades),
@@ -68,6 +74,24 @@ const schema = [
       <div class="eyebrow">Brand · {linesData.length} product lines · {totalShades} shades</div>
       <h1 style="font-size: clamp(40px, 6vw, 80px);">{brandName}</h1>
       <p class="lead" style="margin-top: 20px; max-width: 72ch;">{description}</p>
+
+      {override?.hero_commentary ? (
+        <div style="margin-top: 24px; max-width: 72ch; padding: 20px; border-left: 3px solid var(--sig); background: var(--paper); border-radius: 6px;">
+          <div class="eyebrow" style="color: var(--sig);">Colorist notes on {brandName}</div>
+          {override.hero_commentary.split('\n\n').map((para: string) => (
+            <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink2);">{para}</p>
+          ))}
+        </div>
+      ) : null}
+
+      {override?.history ? (
+        <div style="margin-top: 20px; max-width: 72ch;">
+          <div class="eyebrow">History</div>
+          {override.history.split('\n\n').map((para: string) => (
+            <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{para}</p>
+          ))}
+        </div>
+      ) : null}
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;">
         <span class="tag tag-sig">{totalShades} shades</span>
         <span class="tag">{linesData.length} lines</span>
@@ -104,6 +128,52 @@ const schema = [
         ))}
       </div>
     </section>
+
+    {override?.signature_shades && override.signature_shades.length > 0 ? (
+      <section>
+        <div class="section-head">
+          <h2>Signature {brandName} shades</h2>
+          <span class="tag">{override.signature_shades.length} picks</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px;">
+          {override.signature_shades.map((sh: any) => (
+            <div class="card" style="padding: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px;">
+                <div style="font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--ink);">{sh.code}</div>
+                <span class="tag" style="font-size: 10px;">{sh.line}</span>
+              </div>
+              {sh.shade_name ? <div style="font-size: 13px; color: var(--mute); margin-bottom: 10px;">{sh.shade_name}</div> : null}
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{sh.why}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) : null}
+
+    {override?.vs_brands && override.vs_brands.length > 0 ? (
+      <section>
+        <div class="section-head">
+          <h2>{brandName} vs other brands</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
+          {override.vs_brands.map((v: any) => (
+            <div class="card" style="padding: 20px;">
+              <div class="eyebrow" style="margin-bottom: 8px;">{brandName} vs {v.brand}</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+                <div style="border-left: 3px solid var(--ok); padding-left: 12px;">
+                  <div style="font-size: 12px; color: var(--ok); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Choose {brandName}</div>
+                  <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{v.when_this}</p>
+                </div>
+                <div style="border-left: 3px solid var(--sig); padding-left: 12px;">
+                  <div style="font-size: 12px; color: var(--sig); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Choose {v.brand}</div>
+                  <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{v.when_other}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) : null}
 
     <section class="faq">
       <h2>Frequently asked questions</h2>

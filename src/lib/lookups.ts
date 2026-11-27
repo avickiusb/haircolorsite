@@ -188,3 +188,37 @@ export const levelOverridesCount = _levelOverridesById.size;
 export function getLevelOverride(level: number): any | null {
   return _levelOverridesById.get(level) || null;
 }
+
+// ---------------------------------------------------------------------------
+// Brand overrides — hand-authored content per brand.
+// Drop a JSON file into src/data/brand-overrides/{slug}.json with "brand_slug".
+// ---------------------------------------------------------------------------
+const _brandOverridesBySlug: Map<string, any> = (() => {
+  const candidates = [
+    join(process.cwd(), 'src', 'data', 'brand-overrides'),
+    join(process.cwd(), 'site', 'src', 'data', 'brand-overrides'),
+  ];
+  const dir = candidates.find(d => existsSync(d));
+  if (!dir) return new Map();
+  const map = new Map<string, any>();
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json') || file.startsWith('_')) continue;
+    try {
+      const raw = readFileSync(join(dir, file), 'utf-8');
+      const data = JSON.parse(raw);
+      if (data && data.brand_slug) map.set(data.brand_slug, data);
+    } catch (e) {
+      console.warn(`[brand-overrides] Skipped invalid file: ${file}`);
+    }
+  }
+  if (map.size > 0) {
+    console.log(`[brand-overrides] Loaded ${map.size} brand override${map.size === 1 ? '' : 's'}`);
+  }
+  return map;
+})();
+
+export const brandOverridesBySlug = _brandOverridesBySlug;
+export const brandOverridesCount = _brandOverridesBySlug.size;
+export function getBrandOverride(brandSlug: string): any | null {
+  return _brandOverridesBySlug.get(brandSlug) || null;
+}
