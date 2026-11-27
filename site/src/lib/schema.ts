@@ -64,3 +64,30 @@ export function websiteSchema(siteUrl: string, siteName: string): object {
     },
   };
 }
+export function articleSchema(opts: {
+  title: string;
+  description: string;
+  url: string;
+  author: string;
+  datePublished: string;
+  dateModified?: string;
+  image?: string;
+  siteName?: string;
+}): object {
+  const data: any = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: opts.title,
+    description: opts.description,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': opts.url },
+    author: { '@type': 'Person', name: opts.author },
+    datePublished: opts.datePublished,
+    publisher: {
+      '@type': 'Organization',
+      name: opts.siteName || 'HairColorConvert',
+    },
+  };
+  if (opts.dateModified) data.dateModified = opts.dateModified;
+  if (opts.image) data.image = opts.image;
+  return data;
+}

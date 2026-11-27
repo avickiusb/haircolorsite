@@ -4,7 +4,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import { guideTitle } from '../../lib/seo';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { getCollection } from 'astro:content';
-import { collectionPageSchema } from '../../lib/schema';
+import { articleSchema, breadcrumbSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -21,7 +21,17 @@ const crumbs = [
   { name: guide.data.title },
 ];
 ---
-<Base title={guideTitle(guide.data.title)} description={guide.data.description} canonical={canon} jsonLd={[collectionPageSchema(guide.data.title, guide.data.description, canon, 1)]} ogType="article">
+<Base title={guideTitle(guide.data.title)} description={guide.data.description} canonical={canon} jsonLd={[
+    articleSchema({
+      title: guide.data.title,
+      description: guide.data.description,
+      url: canon,
+      author: guide.data.author,
+      datePublished: new Date(guide.data.pubDate).toISOString().split('T')[0],
+      image: siteBase + '/og-default.jpg',
+    }),
+    breadcrumbSchema(crumbs.map((c: any) => ({ name: c.name, href: c.href || canon })))
+  ]} ogType="article">
   <div class="wrap-narrow">
     <Breadcrumb items={crumbs} />
     <article style="padding-top: var(--space-4);">
