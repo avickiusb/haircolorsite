@@ -1,10 +1,10 @@
-﻿# ================================================================
+# ================================================================
 # v7 Generator — two surgical fixes
 # 1. Hard exclusion: pure source + far-warm-secondary target = skip
 # 2. Name-based B disambiguation for alphanumeric lines
 # ================================================================
 
-$shadesPath = "C:\Users\Holla\Downloads\haircolorsite\site\src\data\hair_shades.json"
+$shadesPath = "C:\Users\Holla\Downloads\haircolorsite\src\data\hair_shades.json"
 $brandsPath = "C:\Users\Holla\Downloads\haircolorsite\parsed\brand_lines.json"
 $convPath   = "C:\Users\Holla\Downloads\haircolorsite\parsed\shade_conversions.json"
 $confPath   = "C:\Users\Holla\Downloads\haircolorsite\parsed\shade_confidence.json"

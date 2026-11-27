@@ -34,3 +34,20 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# From site/.gitignore
+# Dependencies
+.pnp
+.pnp.js
+# Build outputs
+dist/
+.astro/
+# Environment
+yarn-debug.log*
+pnpm-debug.log*
+# Editor
+# OS
+# Cache
+.cache/
+# Build artifacts
+public/shade-index.json
