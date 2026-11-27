@@ -1,0 +1,25 @@
+{
+  "brand_slug": "redken",
+  "brand_name": "Redken",
+  "hero_commentary": "Redken's dominance in the toner conversation comes down to one product: Shades EQ. The acidic, demi-permanent gloss is the gold standard for zero-lift toning in the US. If a client has pre-lightened hair and wants a tone refresh without commitment, Shades EQ is the safest, most predictable tool on the market. The acidic base closes the cuticle while it deposits, which is why it leaves hair shinier than almost any alkaline toner.\n\nBut Redken's permanent lines—Chromatics and Color Gels Lacquers—are often misunderstood. Chromatics is the workhorse, built with ceramides to protect the lipid layer during the oxidative process. It's incredibly forgiving on compromised hair, though its tone mapping runs slightly cooler than European brands. Color Gels Lacquers is a liquid gel that stays exactly where you put it, making it a favorite for speed and root retouches.\n\nOne critical quirk: Redken's letter system (A, B, C, G, V) is consistent across Shades EQ and Chromatics, but a 09V in Shades EQ is not the same intensity as a 9V in Chromatics. The Shades EQ version is designed for sheer deposit, while the permanent version has full oxidative pigment density.",
+  "history": "Redken was founded in 1960 by Paula Kent and Jheri Redding. Kent, an actress, had sensitive skin and scalp issues that made standard hair products unbearable. She and Redding developed a line based on protein and acidic pH balances, naming it 'Redken' (a portmanteau of their names). They pioneered the concept of 'acid-balanced' hair care, which was revolutionary at a time when most shampoos were highly alkaline.\n\nRedken was acquired by L'Oréal in 1993. Under L'Oréal, the brand expanded globally and introduced Shades EQ in 1998. Shades EQ was originally designed as a conditioning gloss, but stylists quickly realized its acidic formula and translucent tones made it the perfect color refresher. It has since become the best-selling professional toner line in North America.",
+  "signature_shades": [
+    { "line": "Shades EQ Gloss", "code": "09V", "shade_name": "Platinum Ice", "why": "The ultimate platinum toner. A pure violet that instantly kills yellow on Level 9-10 hair. Because it's acidic, it leaves the hair incredibly glossy. Mixes 1:1 with Processing Solution." },
+    { "line": "Shades EQ Gloss", "code": "06T", "shade_name": "Iron", "why": "A titanium (metallic ash) toner that creates a cool, editorial grey-brown at Level 6. The most-requested shade for 'mushroom brown' without going fully grey." },
+    { "line": "Shades EQ Gloss", "code": "07CB", "shade_name": "Spicestone", "why": "A copper-beige hybrid that reads as muted, earthy copper. One of the most complex Shades EQ tones, balancing warm copper against cool blue/grey to prevent orange." },
+    { "line": "Color Gels Lacquers", "code": "6N", "shade_name": "Natural", "why": "Liquid gel permanent that stays exactly where applied. Perfect for resistant grey at the roots, mixed 1:1 with Pro-Oxide 20 vol." },
+    { "line": "Chromatics", "code": "7A", "shade_name": "Medium Ash Blonde", "why": "Classic ash blonde with ceramides protecting hair during lift. Cooler and greener than Shades EQ 07A, making it better for cancelling strong orange." }
+  ],
+  "vs_brands": [
+    { "brand": "Wella", "when_this": "Choose Redken for toning—Shades EQ is zero-lift, acidic, and gentler than Wella Color Charm. If the hair is already lightened and just needs a tone refresh without shifting base level, Shades EQ is the better tool.", "when_other": "Choose Wella when you need to lift and tone simultaneously, or for dense grey coverage. Koleston Perfect handles resistant grey better than Chromatics." },
+    { "brand": "Schwarzkopf", "when_this": "Choose Redken for translucent, glossy toners where shine is the goal. Shades EQ is more forgiving on porous hair than Igora Vibrance.", "when_other": "Choose Schwarzkopf when you want matte, ultra-cool, or highly pigmented editorial tones. Igora Royal's 1-series and 3-series are flatter and colder than Redken's equivalent ash tones." }
+  ],
+  "brand_faqs": [
+    { "question": "Why is Redken Shades EQ so popular?", "answer": "Because it's an acidic demi-permanent. It deposits color while closing the cuticle, leaving hair shinier and softer than when you started. Because it's zero-lift, it doesn't damage the hair, making it the safest option for toning pre-lightened blondes." },
+    { "question": "What developer do I use with Shades EQ?", "answer": "Only Redken Shades EQ Processing Solution. Do not use standard peroxide. Shades EQ is acidic, designed specifically for its matching Processing Solution, usually mixed 1:1." },
+    { "question": "Is Redken Chromatics the same as Shades EQ?", "answer": "No. Chromatics is permanent oxidative color that lifts and covers grey. Shades EQ is a demi-permanent gloss that deposits tone and adds shine. They share letter codes but serve entirely different purposes." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Reference override. Replace with colorist-reviewed version before launch."
+}

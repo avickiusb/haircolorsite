@@ -75,23 +75,7 @@ const schema = [
       <h1 style="font-size: clamp(40px, 6vw, 80px);">{brandName}</h1>
       <p class="lead" style="margin-top: 20px; max-width: 72ch;">{description}</p>
 
-      {override?.hero_commentary ? (
-        <div style="margin-top: 24px; max-width: 72ch; padding: 20px; border-left: 3px solid var(--sig); background: var(--paper); border-radius: 6px;">
-          <div class="eyebrow" style="color: var(--sig);">Colorist notes on {brandName}</div>
-          {override.hero_commentary.split('\n\n').map((para: string) => (
-            <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink2);">{para}</p>
-          ))}
-        </div>
-      ) : null}
 
-      {override?.history ? (
-        <div style="margin-top: 20px; max-width: 72ch;">
-          <div class="eyebrow">History</div>
-          {override.history.split('\n\n').map((para: string) => (
-            <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{para}</p>
-          ))}
-        </div>
-      ) : null}
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;">
         <span class="tag tag-sig">{totalShades} shades</span>
         <span class="tag">{linesData.length} lines</span>
@@ -129,6 +113,24 @@ const schema = [
       </div>
     </section>
 
+
+      {override?.hero_commentary ? (
+        <div style="margin-top: 24px; max-width: 72ch; padding: 20px; border-left: 3px solid var(--sig); background: var(--paper); border-radius: 6px;">
+          <div class="eyebrow" style="color: var(--sig);">Colorist notes on {brandName}</div>
+          {override.hero_commentary.split('\n\n').map((para: string) => (
+            <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink2);">{para}</p>
+          ))}
+        </div>
+      ) : null}
+
+      {override?.history ? (
+        <div style="margin-top: 20px; max-width: 72ch;">
+          <div class="eyebrow">History</div>
+          {override.history.split('\n\n').map((para: string) => (
+            <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{para}</p>
+          ))}
+        </div>
+      ) : null}
     {override?.signature_shades && override.signature_shades.length > 0 ? (
       <section>
         <div class="section-head">

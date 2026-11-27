@@ -1,0 +1,23 @@
+{
+  "brand_slug": "loreal",
+  "brand_name": "L'Oréal Professionnel",
+  "hero_commentary": "L'Oréal Professionnel is the master of the dot notation (.1, .2, .3) and the most globally recognized professional brand. Its flagship permanent line, Majirel, is celebrated for its rich, velvet-like pigment and outstanding grey coverage. If a client wants a deep, luxurious brunette, Majirel is often the first choice — it deposits intense color that doesn't read flat.\n\nINOA is L'Oréal's revolutionary oil-based, ammonia-free line. It uses an oil-delivery system (ODS) that swells the hair differently than traditional alkaline color, allowing it to deposit pigment without opening the cuticle as aggressively. This makes it the absolute best choice for clients with sensitive scalps or highly damaged hair who still need permanent grey coverage.\n\nDia Light and Dia Color are the demi-permanent options. Dia Light is acidic (zero-lift, great for toning), while Dia Color is alkaline (slight lift, great for blending grey). A common mistake is using Dia Light expecting it to cover resistant grey — it won't. You need Dia Color or Majirel for that. Also, watch out for L'Oréal's .1 (Ash) vs .2 (Iridescent/Violet) — they are distinct tones that are often confused by DIYers.",
+  "history": "L'Oréal was founded in 1909 by Eugène Schueller, a French chemist who developed a safe hair dye formula called 'Auréale'. In an era when women used corrosive compounds or dangerous lead-based dyes, Schueller's formula was revolutionary. He named the company 'L'Oréal' after the dye.\n\nThe company expanded globally and created its professional salon division (L'Oréal Professionnel) to cater to stylists. They introduced Majirel in the 1980s, which quickly became a standard in luxury salons. In 2009, they launched INOA, the first oil-based, ammonia-free permanent hair color, which took over a decade of research to perfect.",
+  "signature_shades": [
+    { "line": "Majirel", "code": "4.35", "shade_name": "Golden Mahogany Brown", "why": "Rich warm brown with a golden mahogany reflection. One of the most popular brunette shades in the world, flattering on almost all skin tones. Mixes 1:1.5." },
+    { "line": "INOA", "code": "6.0", "shade_name": "Dark Blonde Natural", "why": "Oil-based natural. Incredibly gentle on the scalp, delivers dense 100% grey coverage. Excellent for clients who complain about traditional color tingling." },
+    { "line": "Dia Light", "code": "9.01", "shade_name": "Very Light Ash Blonde", "why": "Demi-permanent acidic toner with a hint of natural to prevent it looking too grey. Perfect for toning a Level 9 lift back to a neutral cool blonde." },
+    { "line": "Majirel", "code": "8.1", "shade_name": "Light Ash Blonde", "why": "Classic permanent ash blonde. Strong enough to cancel orange, but not as aggressive as double-ash (.11). A staple for salon root melts." }
+  ],
+  "vs_brands": [
+    { "brand": "Wella", "when_this": "Choose L'Oréal when the client has a sensitive scalp (INOA) or when you want a deeply saturated warm brunette (Majirel). Pigment density in Majirel is unmatched for deep browns.", "when_other": "Choose Wella when you need precise, neutral cool blondes at mid-levels (5-7). Koleston Perfect ME+ handles ash and neutral tones more cleanly than Majirel." },
+    { "brand": "Redken", "when_this": "Choose L'Oréal for permanent coverage and lift. Majirel and INOA outperform Redken Chromatics in pigment density and grey coverage.", "when_other": "Choose Redken for demi-permanent toning. Shades EQ is acidic and leaves a glossier finish than Dia Light, better for simple tone refreshes." }
+  ],
+  "brand_faqs": [
+    { "question": "What is the difference between Majirel and INOA?", "answer": "Majirel is traditional alkaline permanent color with ammonia. It lifts well and covers grey. INOA is oil-based, ammonia-free permanent color. It covers grey equally well but is much gentler on scalp and hair fiber, using an oil delivery system instead of high pH." },
+    { "question": "How do I read L'Oréal dot notation?", "answer": "The number before the dot is the level (1-10). The numbers after the dot are the tones. .1 is Ash, .2 is Iridescent (Violet), .3 is Gold, .4 is Copper, .5 is Mahogany, .6 is Red. 7.1 is a Level 7 Ash Blonde." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Reference override. Replace with colorist-reviewed version before launch."
+}

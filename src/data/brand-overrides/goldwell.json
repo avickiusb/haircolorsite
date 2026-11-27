@@ -1,0 +1,23 @@
+{
+  "brand_slug": "goldwell",
+  "brand_name": "Goldwell",
+  "hero_commentary": "Goldwell is the quiet perfectionist of the professional hair color world. Topchic, its permanent line, is famous for its intra-lipid technology — it delivers color deep into the hair while simultaneously delivering conditioning agents. This makes Topchic incredibly gentle for a permanent color, often leaving the hair feeling better than before it was colored.\n\nColorance is its demi-permanent counterpart. It is alkaline (like Igora Vibrance), not acidic (like Shades EQ). This means it deposits more permanently and covers grey better than a gloss, but doesn't have the high-shine, cuticle-sealing finish of an acidic toner.\n\nGoldwell uses a specific letter system: N is Natural, A is Ash, G is Gold, K is Copper, M is Matt (Green), P is Pearl, R is Red, V is Violet. One of the most beloved Goldwell products is Elumen, a direct dye that doesn't use developer at all, known for extreme vibrancy and shine. However, Elumen is notoriously difficult to remove — it bonds to the hair in a way that traditional bleach struggles to break.",
+  "history": "Goldwell was founded in 1948 in Darmstadt, Germany. From the beginning, it focused on the professional salon market. It was one of the first brands to introduce a cream developer, much easier to use than the liquid developers common at the time.\n\nGoldwell was acquired by Kao Corporation (a Japanese chemical and cosmetics company) in 1989. Kao's investment allowed Goldwell to develop its proprietary intra-lipid and micro-protein technologies, which are its main selling points today. Topchic and Colorance remain the flagship lines, heavily used in Europe and Asia.",
+  "signature_shades": [
+    { "line": "Topchic", "code": "7NA", "shade_name": "Mid Natural Ash Blonde", "why": "Perfectly balanced natural-ash. Covers grey beautifully but has enough ash to prevent warmth peeking through. A true salon workhorse." },
+    { "line": "Colorance", "code": "9N", "shade_name": "Very Light Natural Blonde", "why": "Demi-permanent natural. Excellent for refreshing blonde ends without lifting the root, or for blending early grey." },
+    { "line": "Elumen", "code": "RV@all", "shade_name": "Red Violet", "why": "Direct dye that produces surreal, mirror-like shine. '@all' indicates pure high-intensity tone. Requires Elumen Lock to seal. No developer." },
+    { "line": "Topchic", "code": "2A", "shade_name": "Blue Black", "why": "Very cool, intense black. Requires careful application as it can stain the scalp, but the end result is striking, dimensional blue-black." }
+  ],
+  "vs_brands": [
+    { "brand": "Schwarzkopf", "when_this": "Choose Goldwell when hair condition is a priority. Topchic's intra-lipid technology is gentler and leaves hair softer than Igora Royal. Elumen is superior for high-shine, extreme vivids.", "when_other": "Choose Schwarzkopf when you need aggressive cool tones or dense matte finishes. Igora Royal's 1-series and 3-series are cooler and flatter than anything Goldwell makes." },
+    { "brand": "Redken", "when_this": "Choose Goldwell for permanent colors that need deep conditioning (Topchic). Colorance is better for grey blending than Shades EQ.", "when_other": "Choose Redken when you need acidic toning. Shades EQ is far glossier and gentler than Colorance for a simple tone refresh." }
+  ],
+  "brand_faqs": [
+    { "question": "Is Elumen safe for the hair?", "answer": "Yes, Elumen is one of the safest dyes because it uses no ammonia or peroxide. However, it bonds deeply to the hair shaft, which makes it very difficult to remove. Do not use Elumen if the client might want to change colors drastically within 6 months." },
+    { "question": "What developer does Topchic use?", "answer": "Topchic uses Goldwell System Developer (6%, 9%, or 12%). Do not mix with generic peroxide — the System Developer is formulated to work with Topchic's intra-lipid technology." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Reference override. Replace with colorist-reviewed version before launch."
+}

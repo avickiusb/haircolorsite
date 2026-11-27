@@ -1,0 +1,23 @@
+{
+  "brand_slug": "schwarzkopf",
+  "brand_name": "Schwarzkopf",
+  "hero_commentary": "Schwarzkopf Igora Royal is the backbone of European salon color. It is known for its dense pigment load, predictable lift, and a tone matrix that leans aggressively cool. Where Wella and L'Oréal often err on the side of warmth to ensure grey coverage, Igora Royal's ash and matte series (the 1s and 3s) are fiercely cool, making them perfect for corrective work and editorial looks.\n\nIgora Vibrance is the demi-permanent counterpart. It behaves similarly to Shades EQ but is alkaline rather than acidic. This means Vibrance pushes the cuticle open slightly to deposit, making it slightly more permanent than Shades EQ, but less glossy. It is brilliant for blending grey without ammonia or refreshing lengths without full oxidative commitment.\n\nIf you're using Igora, watch the mixing ratios. Igora Royal mixes 1:1 with Oil Developer. Using standard non-oil developer strips the conditioning agents and results in a flatter, drier finish. And never forget the dash notation (e.g., 7-1, 6-0) — it's the easiest way to distinguish Schwarzkopf from the dot notation of L'Oréal or the slash of Wella.",
+  "history": "Schwarzkopf was founded in Berlin in 1898 by chemist Hans Schwarzkopf. He invented the first water-soluble powder shampoo ('Schaumpoon'), which revolutionized hair washing. He later developed the first liquid shampoo and the first hairspray.\n\nThe brand moved into hair color aggressively in the mid-20th century, introducing Igora Royal in 1953. The 'Igora' name became synonymous with professional permanent color. Schwarzkopf was acquired by Henkel in 1995. Today, Igora Royal remains the best-selling professional hair color in Europe and is widely used in salons throughout Asia and South America.",
+  "signature_shades": [
+    { "line": "Igora Royal", "code": "9-1", "shade_name": "Extra Light Blonde Cendre", "why": "Fiercely cool ash blonde. Incredibly effective at killing yellow at Level 9, but can turn grey on highly porous hair. Mix 1:1 with 6% or 9% Oil Developer." },
+    { "line": "Igora Vibrance", "code": "9-1", "shade_name": "Light Blonde Cendre", "why": "Demi-permanent version. Much more forgiving than Royal, but still produces a beautiful cool blonde. Mix 1:1 with Vibrance Activator Lotion." },
+    { "line": "Igora Royal", "code": "8-4", "shade_name": "Light Blonde Beige", "why": "Warm, sandy beige. The perfect bridge for clients who want blonde without brass. Warm without orange, cool without grey." },
+    { "line": "Igora Royal", "code": "3-0", "shade_name": "Dark Brown Natural", "why": "Benchmark for dark browns. Extremely dense pigment for 100% grey coverage at the darkest level. Does not look flat or inky like some competitors." }
+  ],
+  "vs_brands": [
+    { "brand": "Wella", "when_this": "Choose Schwarzkopf when the client wants a cooler, more matte result. Igora Royal's 1-series and 3-series are flatter and colder than Koleston Perfect.", "when_other": "Choose Wella when the client wants a natural, balanced result that holds warmth. Wella Koleston naturals are richer and warmer, and Color Charm makes at-home maintenance easier." },
+    { "brand": "Redken", "when_this": "Choose Schwarzkopf for permanent, high-lift blondes where you need intense coolness and density. Igora Royal lifts cleaner and cooler than Redken Chromatics.", "when_other": "Choose Redken for acidic toning. Shades EQ is gentler and glossier than Igora Vibrance for already-lightened, compromised blondes." }
+  ],
+  "brand_faqs": [
+    { "question": "What is the difference between Igora Royal and Igora Vibrance?", "answer": "Igora Royal is permanent oxidative color that lifts, covers grey, and requires developer. Igora Vibrance is demi-permanent, ammonia-free, deposits tone only, requires its own activator lotion, and fades over 4-6 weeks." },
+    { "question": "Why does Schwarzkopf use dashes instead of slashes?", "answer": "It's the brand's historic notation system. Where Wella uses 7/1 and L'Oréal uses 7.1, Schwarzkopf uses 7-1. The numbers mean the same (Level 7, Ash tone), separated by a dash." }
+  ],
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Reference override. Replace with colorist-reviewed version before launch."
+}
