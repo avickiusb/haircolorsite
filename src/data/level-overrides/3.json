@@ -1,0 +1,33 @@
+{
+  "level": 3,
+  "level_name": "Dark Brown",
+  "hero_commentary": "Level 3 is the first level where 'brown' clearly reads as brown rather than black. It is dark brown — the color of coffee, dark chocolate, and the natural hair color of most people with brown hair who think of themselves as having dark hair. Level 3 is the deepest level that feels natural rather than dyed, and it is one of the most flattering browns across skin tones because the underlying red-orange pigment supports warm and cool deposits equally well.\n\nLevel 3 is also the level where the 'expensive brunette' aesthetic lives. A Level 3 warm chocolate with a slight red reflect reads as rich and dimensional; a Level 3 cool with an ash reflect reads as muted and editorial. Both are Level 3 browns, and both work. What makes Level 3 look 'expensive' is not the tone but the finish — glossy, dimensional, and consistent from root to end.\n\nThe maintenance on Level 3 is minimal compared to Levels 5-7 because the fade pattern is dark and even. Warm Level 3 brunettes fade into slightly warmer brown by week 6-8; cool Level 3 brunettes fade into slightly flatter brown by the same timeline. Neither fade is dramatic — Level 3 is one of the lowest-maintenance permanent color levels.",
+
+  "underlying_pigment_detail": "Level 3 exposes a red-dominant underlying pigment when lifted. Bleaching Level 3 reveals deep red, then red-orange, then orange over the course of 2-3 levels of lift. The orange exposure at Levels 5-6 is significant, which is why lifting Level 3 to blonde requires intermediate toning. On the way down (depositing at Level 3), the red underpigment is the natural support for warm brown deposits.",
+
+  "neutralizer_guide": "Level 3 rarely needs a neutralizer for its own deposit — it is dark enough that warmth is not usually a problem. If the client is applying a cool Level 3 (ash brown, cool brown), the ash reflect sits cleanly over the underlying red-orange and produces a balanced cool brown.\n\nIf lifting from Level 3, expect orange at every stage past Level 5. Blue-based neutralizers at Levels 5-6 handle the orange; violet at Levels 7-8 handles the yellow. Do not attempt to lift past Level 5 without intermediate toning — Level 3 lifted directly to Level 7 without tone management reads as neon copper.",
+
+  "best_toners": [
+    { "brand": "Wella", "line": "Koleston Perfect ME+", "code": "3/0", "shade_name": "Dark Brown Natural", "why": "The safe Level 3 neutral. Reads as natural dark brown with visible dimension. Covers 100% grey with 20 vol. The workhorse for natural brunette retouches." },
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "03R", "shade_name": "Roxy Red", "why": "Demi-permanent Level 3 red-brown. Reads as deep cherry-brown on Level 3 hair. Zero lift, mixed 1:1 with Processing Solution, 20 min process." },
+    { "brand": "L'Oréal Professionnel", "line": "Majirel", "code": "3.0", "shade_name": "Dark Brown Natural", "why": "The classic French Level 3 natural. Velvet pigment, excellent grey coverage, predictable fade. Mix 1:1.5 with Majirel Oxydant." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "3-0", "shade_name": "Dark Brown Natural", "why": "Dense pigment, 100% grey coverage. Slightly warmer than Wella 3/0. Mix 1:1 with Igora Oil Developer." }
+  ],
+
+  "common_mistakes": [
+    "Applying Level 3 on Level 4-5 hair expecting a dramatic darkening — permanent deposits at the same level. Level 3 over Level 4 will read as Level 3-4 dark brown, not pure Level 3. To darken from Level 4+ requires either bleach lift-then-deposit or an aggressive permanent with 20 vol.",
+    "Using Level 3 permanent on virgin Level 6+ hair thinking it will 'just darken' — permanent will darken virgin hair, but the result will be warmer than the swatch because the underlying pigment resists the cool deposit.",
+    "Not accounting for the red underpigment when applying cool Level 3 — the ash reflect fights the underlying red, and the result can look muted or grey-washed if applied too strong. Consider a N/NN mix for cool at Level 3.",
+    "Applying Level 3 with 30+ vol thinking it will 'fix' uneven application — high-volume on Level 3 lifts quickly and can expose unwanted warmth. 20 vol is standard for Level 3 permanent."
+  ],
+
+  "level_faqs": [
+    { "question": "Is Level 3 brown or black?", "answer": "Definitely brown. Level 3 is the first level where 'brown' clearly reads as brown rather than black. It is dark brown — the color of dark chocolate or espresso. Level 3 shows visible brown-ness in sunlight and reads as black only in very dim lighting." },
+    { "question": "What skin tones does Level 3 suit best?", "answer": "Level 3 suits almost every skin tone because the underlying red-orange pigment is universal and the level is not extreme. Warm Level 3 (chocolate, mahogany) flatters warm and olive undertones; cool Level 3 (ash brown, cool brown) flatters cool and neutral undertones. The only clients who struggle with Level 3 are those with very pale cool skin who might prefer the softer contrast of a Level 4." },
+    { "question": "Can I lift Level 3 to blonde?", "answer": "Yes, but plan for it. Level 3 to Level 7-8 blonde typically requires two bleach sessions plus intermediate toning to manage the orange exposure. Level 3 to Level 9-10 blonde requires three or more sessions. Level 3 is not as committed as Level 1 but still represents a substantial color change to reverse." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 1. Replace with colorist-reviewed version before launch."
+}

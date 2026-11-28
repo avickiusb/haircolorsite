@@ -1,0 +1,25 @@
+{
+  "family_slug": "black",
+  "family_label": "Black Hair Color",
+  "hero_commentary": "Black is the smallest family in our database and the most committed one. It covers Levels 1 and 2 — pure black and near-black — and it comes with the single highest removal risk in hair color. Black pigment is dense, sits deep in the cuticle, and resists lift. Clients who go black and change their mind within six months will almost always need multiple bleach sessions, likely with visible damage, and possibly will not get back to their natural level for a year.\n\nBlack is also not 'one color'. Pure black (Level 1) is a dense, cool, almost flat black. Natural black (Level 1N, 2N) has a slight warmth or dimension that makes it read as 'natural'. Blue-black (Level 2 with blue reflect) reads cooler and more editorial. Blue-black is what most stylists reach for when a client wants 'cool black hair' — the blue reflect cancels the warm undertone and produces a deep, glossy result that reads as intentional rather than inky.\n\nThe counterintuitive thing about black: it is excellent for corrective work. If hair has been damaged, unevenly colored, or is showing patchy grey, black hides everything because it is opaque. Stylists frequently go black for a reset. The trap is that clients see the reset as a clean slate — it is not. The black is a commitment, and the reset means starting removal from black when they want to change again.",
+
+  "level_notes": [
+    { "level": 1, "notes": "Level 1 is pure black — the darkest, densest black in the color spectrum. It reads as inky and slightly cool. Level 1 is what 'black hair' means in most minds. Removal requires aggressive lift, typically multiple bleach sessions over weeks. This is the level that generates the most 'I want to go lighter' regret calls." },
+    { "level": 2, "notes": "Level 2 is near-black or very dark brown — the level that reads as black in indoor lighting but shows warmth in direct sun. This is the smarter commitment for clients who want 'black hair' but might change their mind. Level 2 is removable with one or two bleach sessions; Level 1 is not." }
+  ],
+
+  "vs_family": [
+    { "family": "brunette", "when_this": "Choose black when the client specifically wants pure black or near-black at Levels 1-2. Black is a committed choice; the client should understand the removal risk before it is applied.", "when_other": "Choose brunette when the client wants dark brown that still reads as brown — Levels 3-5. Brunette is reversible; black is not. For clients uncertain about going dark, brunette is the safer test." },
+    { "family": "cool", "when_this": "Choose black when the target is specifically black-level color. Black is the level-based family; cool is the tone-based family, and they overlap only at Levels 1-2 with cool undertones.", "when_other": "Choose cool when the target is Levels 3+ with cool tones — ash brown, cool brown, cool blonde. Cool is the broader tone category; black is the specific level-locked family." }
+  ],
+
+  "family_faqs": [
+    { "question": "Can black hair color be removed?", "answer": "Yes, but it requires commitment and time. Black pigment must be lifted through repeated bleach sessions, usually two to four, spaced 4-6 weeks apart to allow the hair to recover. The hair will likely experience some damage. Expect the process to take 3-6 months to return to a lighter color, sometimes longer for Level 1 blacks." },
+    { "question": "What is the difference between Level 1 black and Level 2 black?", "answer": "Level 1 is pure, inky black — the darkest level, and the hardest to remove. Level 2 is near-black that reads as black in most lighting but shows slight warmth in direct sun, and is noticeably easier to lift if the client changes their mind. Clients uncertain about going black should choose Level 2." },
+    { "question": "Does black hair color look flat?", "answer": "Pure Level 1 black can look flat or inky because it is fully opaque. To add dimension, mix in a small amount of blue (for cool dimension) or a small amount of natural warm (for depth). Most salon blacks are not pure Level 1 — they carry a slight blue or warm reflect that produces visible dimension without visible 'warmth'." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Family batch 4. Replace with colorist-reviewed version before launch."
+}

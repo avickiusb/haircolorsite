@@ -1,0 +1,33 @@
+{
+  "level": 1,
+  "level_name": "Black",
+  "hero_commentary": "Level 1 is the darkest level on the scale — pure black, the level of untreated jet-black hair. It is opaque, it hides everything, and it is the hardest level to reverse. Clients who want black hair and have never had it should be told explicitly: this is a commitment, not a test. Going from Level 1 back to a lighter level takes multiple bleach sessions, weeks of recovery between them, and often leaves visible damage.\n\nMost 'black' clients do not actually want Level 1. They want Level 2 — near-black that reads as black in indoor lighting but shows warmth in direct sun. Level 2 is what feels like 'black hair' to the client's eye while still being removable. Level 1 is what looks 'hair-dyed' — the flat, inky black that everyone recognizes as color-treated rather than natural. For clients who want to look natural, Level 2 is the correct target.\n\nThe chemical reality: Level 1 has almost no underlying pigment to lift to. Bleaching Level 1 hair exposes red-orange slowly, over multiple sessions, and the orange tone becomes visible in stages as the black lifts out. This is why removing Level 1 feels like 'fighting the pigment' rather than 'lifting it' — the black has to be dissolved before any usable underlying color appears.",
+
+  "underlying_pigment_detail": "Level 1 has minimal exposed pigment when lifted because the hair is nearly saturated with eumelanin (dark pigment). Bleaching Level 1 first exposes a deep red underlay, then a warm red-orange, then a red-brown as the black dissolves. Each of these stages is a separate bleach session, usually spaced 4-6 weeks apart. The end of the lift process lands at a warm Level 7-8 orange, which must then be toned back to whatever the client's actual target is.",
+
+  "neutralizer_guide": "Level 1 does not need a neutralizer in the traditional sense — it is not lifting to expose brass, it is depositing opacity. If the client wants pure black, use a Level 1 shade with a cool or neutral base (blue-black or neutral black). If the client wants black with dimension, add a small percentage of Level 1 blue (for cool dimension) or Level 1 natural (for depth). Avoid Level 1 gold or Level 1 warm — they read as flat and are hard to predict on Level 1 starting hair.\n\nFor clients lifting out of Level 1 (which is a separate goal, not a color application), the exposed orange needs blue-violet neutralizer at each stage. Pure blue is often the answer, applied as a light demi over the lifted base, to bring the lifted color back toward neutral. Every stage of the lift will look brassy before it looks neutral.",
+
+  "best_toners": [
+    { "brand": "Wella", "line": "Koleston Perfect ME+", "code": "1/1", "shade_name": "Blue Black", "why": "The classic cool Level 1 blue-black. Deposits opaque black with a blue reflect that cancels any residual warmth and looks glossy rather than inky. Mix 1:1 with 6% Welloxon." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "1-0", "shade_name": "Black Natural", "why": "The safe Level 1 natural. Reads as black with subtle dimension, covers 100% grey. Mix 1:1 with 6% Oil Developer. Best for clients who want 'black hair' without looking dyed." },
+    { "brand": "Redken", "line": "Color Gels Lacquers", "code": "01N", "shade_name": "Natural Black", "why": "Liquid gel permanence that stays exactly where applied. Excellent for root retouches on Level 1 hair because it does not bleed onto the lighter lengths. Mix 1:1 with 20 vol Pro-Oxide." },
+    { "brand": "Matrix", "line": "SoColor Pre-Bonded", "code": "1A", "shade_name": "Ash Black", "why": "Level 1 with a slight ash reflect — reads as pure black but stays cool and does not warm over time. Bond-builders protect the hair during processing. Mix 1:1 with 20 vol." }
+  ],
+
+  "common_mistakes": [
+    "Applying Level 1 on Level 3-4 natural hair and expecting a lift — permanent at Level 1 deposits only. It does not lift to black from brown; it deposits black over brown. Hair must be at or near Level 1 to look truly black.",
+    "Not warning the client about removal difficulty — Level 1 is the highest-commitment color decision in hair color. Get an explicit verbal confirmation that the client understands this before applying.",
+    "Using Level 1 with 30 or 40 vol thinking it will 'fix' uneven application — high-volume developer on Level 1 will over-process the cuticle without improving deposit. 10 or 20 vol is correct for Level 1 at the same level.",
+    "Confusing Level 1 with Level 2 — clients who want 'natural black' want Level 2. Level 1 looks intentionally dyed. For most clients, Level 2 is the better target."
+  ],
+
+  "level_faqs": [
+    { "question": "How do I remove Level 1 black hair color?", "answer": "Bleach, in multiple sessions, spaced 4-6 weeks apart. The black pigment dissolves through stages — deep red, then red-orange, then brown-orange — before any usable lift appears. Expect 3-6 sessions for a full removal, plus a tone back down to the target level. Color remover products help but do not fully extract Level 1 pigment." },
+    { "question": "Can I lift Level 1 to blonde in one session?", "answer": "No. Level 1 hair lifted to blonde is a multi-month process. Attempting a one-session lift will burn the hair before the pigment lifts cleanly. The correct path is two or more bleach sessions plus intermediate toning to prevent damage." },
+    { "question": "What is the difference between Level 1 black and Level 2 black?", "answer": "Level 1 is pure black, the darkest possible level, and the hardest to remove. Level 2 is near-black that reads as black in most lighting but shows slight warmth in direct sun. Level 2 is what most clients actually want — it looks like natural jet-black hair without looking dyed, and it is significantly easier to lift if the client changes their mind." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 1. Replace with colorist-reviewed version before launch."
+}

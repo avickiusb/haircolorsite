@@ -1,0 +1,33 @@
+{
+  "level": 4,
+  "level_name": "Medium Brown",
+  "hero_commentary": "Level 4 is the sweet spot for dimensional brunette color — the level where warm tones look most 'expensive' and cool tones read as genuinely cool. It is medium brown in layperson terms, and it is the level most 'natural brunette' clients sit at or want to sit at. Level 4 supports every warm tone beautifully (chocolate, mahogany, auburn, cinnamon) and every cool tone cleanly (ash brown, mocha) without the failures that happen at lighter levels.\n\nThe reason Level 4 supports such a wide range is the underlying red-orange pigment. That pigment is strong enough to activate warm deposits (which is why warm Level 4 reads as sunlit rather than flat) and cool enough to be neutralized by ash deposits (which is why cool Level 4 reads as balanced rather than grey). At no other level is the underlying pigment this cooperative with both warm and cool.\n\nLevel 4 is also the level where 'expensive brunette' is defined. The perception of expensive brunette is not about the shade name — it is about the finish. Level 4 hair that is glossy, dimensional, and holds its tone for 6-8 weeks reads as expensive. Level 4 hair that has gone dull, flat, or warm-drifted by week 4 reads as cheap. The difference is not formula — it is maintenance rhythm and the tone direction the client commits to.",
+
+  "underlying_pigment_detail": "Level 4 exposes a strong red-orange underlying pigment when lifted. Bleaching Level 4 reveals red-orange immediately and stays in the orange zone through Levels 5-6 before yellow appears at Level 7. This is why Level 4 is such a strong support for warm deposits — the underlying pigment amplifies warm tones naturally. On the way down, Level 4 deposits cleanly with standard developer because the pigment is already in the right zone.",
+
+  "neutralizer_guide": "Level 4 cool deposits need only moderate ash to neutralize the underlying orange. Standard ash at 1/4 to 1/2 the total formula is usually enough to produce a clean cool Level 4. Aggressive ash at 50%+ will over-cool and read grey.\n\nIf lifting from Level 4 to lighter levels, expect visible orange at Levels 5-6 and visible yellow-orange at Level 7. Blue-violet neutralizers handle the orange; violet handles the yellow. The orange at Levels 5-6 is strong enough that a light intermediate tone is recommended before the final tone back down — otherwise the final result reads warm even after tone correction.",
+
+  "best_toners": [
+    { "brand": "Wella", "line": "Koleston Perfect ME+", "code": "4/0", "shade_name": "Medium Brown Natural", "why": "The safe Level 4 neutral — excellent grey coverage, dimensional, no warmth drift. Mix 1:1 with 20 vol. The most-requested safe natural brunette." },
+    { "brand": "L'Oréal Professionnel", "line": "Majirel", "code": "4.35", "shade_name": "Golden Mahogany Brown", "why": "The classic warm Level 4. Reads as rich chocolate-cherry with golden mahogany reflection. Mix 1:1.5 with Majirel Oxydant. One of the most popular warm brunettes in the world." },
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "04M", "shade_name": "Mocha", "why": "Demi-permanent cool Level 4. Zero lift, 1:1 with Processing Solution, 20 min process. The 'cold coffee' Level 4 — cool but not grey." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "4-0", "shade_name": "Medium Brown Natural", "why": "Dense Level 4 natural. Slightly warmer than Wella 4/0, excellent grey coverage. Mix 1:1 with 6% Oil Developer." }
+  ],
+
+  "common_mistakes": [
+    "Applying Level 4 warm on Level 5-6 natural hair expecting a 'rich chocolate' result — the underlying orange of Level 5-6 hair fights the cool aspect of chocolate and can read warmer than intended. Strand test first.",
+    "Choosing Level 4 'warm' for clients with cool skin tones — Level 4 warm reads rich on warm undertones, but can look flat or dull on cool or pink undertones. For cool undertones, cool or neutral Level 4 is safer.",
+    "Not using a toner refresh between permanent applications — Level 4 permanent every 6-8 weeks is overkill for most clients. A Shades EQ gloss or Wella Color Touch refresh at 4-6 weeks maintains the tone without full permanent commitment.",
+    "Confusing Level 4 with Level 5 in the salon chair — clients often describe their natural hair as 'Level 4' when they mean 'medium brown', but they may actually be at Level 5. Verify the actual starting level with a swatch comparison before choosing the target formula."
+  ],
+
+  "level_faqs": [
+    { "question": "What skin tones does Level 4 suit best?", "answer": "Level 4 is one of the most flattering brown levels across almost every skin tone. Warm Level 4 (chocolate, mahogany) flatters warm and olive undertones beautifully. Cool Level 4 (ash, mocha) flatters cool and neutral undertones. Only very pale cool-skinned clients might prefer Level 5 for softer contrast." },
+    { "question": "Is Level 4 medium brown or dark brown?", "answer": "Medium brown. Level 3 is dark brown; Level 4 is medium brown; Level 5 is light brown. Level 4 is what most people think of as 'brown hair' when they picture natural brown hair — not quite as dark as espresso, not as light as milk chocolate." },
+    { "question": "How does Level 4 fade?", "answer": "Warm Level 4 shades fade through orange over 6-8 weeks, gradually lightening toward Level 5 warm brown. Cool Level 4 shades fade more slowly but can turn murky if the cuticle is over-porous. Both are considered low-maintenance compared to lighter levels — expect a 6-8 week refresh cycle." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 1. Replace with colorist-reviewed version before launch."
+}

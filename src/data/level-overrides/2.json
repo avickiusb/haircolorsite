@@ -1,0 +1,33 @@
+{
+  "level": 2,
+  "level_name": "Very Dark Brown",
+  "hero_commentary": "Level 2 is the sweet spot for clients who want black hair without the commitment of Level 1. It reads as black in indoor lighting and shows warmth in direct sun, which makes it feel natural rather than obviously dyed. Almost every client who asks for 'jet black' actually wants Level 2 — Level 1 is what they mean when they see the color-coded chart, but Level 2 is what they mean when they look at real hair.\n\nLevel 2 is also where the 'blue-black' aesthetic lives. A Level 2 with a blue reflect is the classic cool black — deep, glossy, and slightly editorial. A Level 2 with a natural or warm reflect is the classic natural black — reads as black but with dimension. Both are Level 2, both are correct, and the choice depends entirely on whether the client wants 'I have black hair' or 'I have glossy dark hair'.\n\nRemoval is the key difference from Level 1. Level 2 can be lifted to a lighter level in one or two bleach sessions, which makes it dramatically more reversible. This is the honest recommendation for any client under 25 who says they want black — start at Level 2. They can always commit to Level 1 later; they cannot go back from Level 1 easily.",
+
+  "underlying_pigment_detail": "Level 2 has very dark but not saturated pigment. Bleaching Level 2 first exposes deep red, then red-orange, then brown-orange, over the course of one or two bleach sessions. The final lifted base lands at Level 7-8 warm orange, which then gets toned to the target. The full lift is faster than Level 1 by a significant margin — one good session can lift Level 2 to Level 6-7.",
+
+  "neutralizer_guide": "Level 2 toning is usually about maintaining the black rather than neutralizing it. Use a Level 2 natural, blue, or warm shade depending on the desired finish. For a cool black finish, blue or blue-violet reflects are appropriate. For a warm natural finish, a small amount of gold or warm is added.\n\nIf the client is lifting from Level 2 to a lighter level, expect heavy orange exposure at every stage past Level 4. Blue-violet toner at each intermediate stage prevents the brass from dominating. Do not skip stages — Level 2 lifted straight to Level 6 without intermediate toning will look neon orange.",
+
+  "best_toners": [
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "2-0", "shade_name": "Black Natural", "why": "The classic Level 2 natural. Reads as black with warmth in direct sun, 100% grey coverage. The most-requested 'safe black' in European salons. Mix 1:1 with 6% Oil Developer." },
+    { "brand": "Wella", "line": "Koleston Perfect ME+", "code": "2/8", "shade_name": "Blue Black Pearl", "why": "Level 2 with a blue-pearl reflect. Reads cooler and glossier than a natural black — the 'expensive black' look. Requires clean application to avoid patchiness." },
+    { "brand": "AGEbeautiful", "line": "Anti-Aging Permanent Liqui-Creme", "code": "2N", "shade_name": "Black", "why": "Accessible Level 2 natural at Sally Beauty pricing. Reliable deposit, excellent grey coverage. Mix 1:1 with 20 vol." },
+    { "brand": "Redken", "line": "Chromatics", "code": "2N", "shade_name": "Natural Black", "why": "Level 2 natural with ceramide bond-protection. Good choice for clients with previously processed hair who want a dark reset. Mix 1:1 with 20 vol Pro-Oxide." }
+  ],
+
+  "common_mistakes": [
+    "Confusing Level 1 and Level 2 in client consultations — most clients asking for 'black' actually want Level 2. Confirm before applying: does the client want 'natural black' (Level 2) or 'pure dyed black' (Level 1)?",
+    "Using Level 2 permanent color on Level 4-5 hair thinking it will lift — permanent at the same level deposits only. Level 2 over a Level 4 base will read as dark brown, not black.",
+    "Applying Level 2 with high-volume developer to try to hide uneven application — 20 vol is standard. High-volume developer on Level 2 over-develops the cuticle and can cause unpredictable warmth.",
+    "Not test-toning blue-black shades — the blue reflect in Level 2 blue-black shades reads different on porous vs. non-porous hair. Strand test to confirm the reflect strength before full application."
+  ],
+
+  "level_faqs": [
+    { "question": "Is Level 2 black or very dark brown?", "answer": "Technically very dark brown, but visually it reads as black in most lighting. In direct sunlight, Level 2 shows warm brown or red-brown undertone. This is what makes Level 2 look more natural than Level 1 — natural black hair also shows warmth in sunlight, while Level 1 does not." },
+    { "question": "Can Level 2 be lifted to blonde?", "answer": "Yes, but it takes work. Level 2 lifted to blonde requires one or two bleach sessions, plus intermediate toning to prevent damage and manage the orange stages. The process is significantly faster than lifting Level 1, but it is still a multi-week commitment for the client." },
+    { "question": "What is the difference between Level 2 blue-black and Level 2 natural black?", "answer": "Blue-black has a blue reflect added to the Level 2 base, which cancels residual warmth and produces a cooler, glossier black. Natural black has no reflect modifier — it reads as warmer black with visible dimension in sunlight. Blue-black looks more 'editorial'; natural black looks more 'real'." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 1. Replace with colorist-reviewed version before launch."
+}
