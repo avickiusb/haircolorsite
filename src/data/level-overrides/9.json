@@ -1,0 +1,33 @@
+{
+  "level": 9,
+  "level_name": "Very Light Blonde",
+  "hero_commentary": "Level 9 is where violet toner becomes the correct tool. The underlying pigment at Level 9 is pale yellow — clean enough that violet cancels it without the green failure mode of ash, but strong enough that the violet has something to activate against. This is the level where DIY toner results look their best because the margin for error is wider than at Level 10, and it is the level where most 'expensive blonde' targets actually sit.\n\nLevel 9 is the sweet spot for cool blondes. The classic Level 9 toner is Shades EQ 09V, Wella T18, or any pure violet over pale yellow. The result reads as visible coolness rather than as corrective warmth-killing, which is what makes Level 9 platinum look 'cool' rather than 'ashy'. A Level 9 cool blonde in good lighting reads as icy; the same shade at Level 7 reads as flat ash.\n\nLevel 9 is also the level where maintenance becomes a real conversation. The visible coolness that makes Level 9 look expensive is the same coolness that fades fastest — the tone washes out in 3-4 weeks and needs to be refreshed. Clients who commit to Level 9 should understand the refresh cycle as part of the cost. Clients who don't want that maintenance should stay at Level 7-8 warm blondes where fade reads as sunlit rather than as brass.",
+
+  "underlying_pigment_detail": "Level 9 exposes pale yellow as the dominant underlying pigment. Bleaching Level 9 reveals pale yellow almost immediately — there is no orange stage visible at this level if the lift was clean. This is why Level 9 is the first level where toner application is precise rather than corrective: the underlying yellow is uniform enough that a single tone application lands predictably.",
+
+  "neutralizer_guide": "Violet is the primary neutralizer at Level 9. Pure violet cancels pale yellow cleanly and produces the classic cool blonde result. Blue-violet is appropriate when the lift is not perfectly clean and there is residual pale orange at the ends. Pure blue is overkill — it grabs too hard on Level 9 pale yellow and can look ashy-grey within a week.\n\nAsh (blue-based) is genuinely wrong at Level 9. Blue plus yellow equals green, and the pale yellow at Level 9 is yellow enough that ash will produce visible green cast on most hair. If a client wants 'ashy' at Level 9, use a violet-ash mix rather than pure ash — the violet does the work and the small ash component prevents over-cooling without going green.",
+
+  "best_toners": [
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "09V", "shade_name": "Platinum Ice", "why": "The benchmark Level 9 toner. Pure violet that cancels pale yellow cleanly and leaves the hair glossy. Mix 1:1 with Processing Solution, 20 min. The most-searched Shades EQ shade for a reason." },
+    { "brand": "Wella", "line": "Color Charm Permanent Liquid", "code": "T18", "shade_name": "Lightest Ash Blonde", "why": "The other benchmark Level 9 toner. Pale violet, 1:2 with 20 vol. More aggressive than Shades EQ 09V — use when the lift is warmer and needs stronger correction." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "9-1", "shade_name": "Extra Light Blonde Cendre", "why": "Permanent Level 9 cool blonde. Reads as a balanced cool blonde with visible dimension. Mix 1:1 with 6% Oil Developer. Best for clients who want permanent cool at Level 9." },
+    { "brand": "L'Oréal Professionnel", "line": "Dia Light", "code": "9.01", "shade_name": "Very Light Ash Blonde", "why": "Demi-permanent acidic toner with a hint of natural to prevent grey cast. Zero lift, 1:1.5 with Dia Activateur. Softer than violet, better for clients nervous about strong cool tones." }
+  ],
+
+  "common_mistakes": [
+    "Applying pure ash (blue-based) at Level 9 and getting green — Level 9 is pale yellow, needs violet, not blue. The green cast appears within 24 hours and cannot be fixed by adding more toner.",
+    "Using 10 vol developer for a Level 9 permanent toner — permanent at the same level deposits only. If the target is Level 9 and the hair is Level 9, use 10 vol to deposit without lift. 20 vol pushes one level up and can shift the underlying pigment more yellow.",
+    "Leaving violet toner on for 30+ minutes at Level 9 — 15-20 minutes is enough for clean pale yellow. Past 25 minutes, violet over-deposits and reads grey or purple within a week.",
+    "Applying Level 9 toner on hair that was not lifted to Level 9 cleanly — if there is any orange remaining from an incomplete lift, the violet will cancel some of it but the result will read warm-muddy. Lift cleanly to Level 9 pale yellow before toning."
+  ],
+
+  "level_faqs": [
+    { "question": "What is Level 9 hair color called?", "answer": "Very light blonde in the salon's terminology. Laypeople usually call it 'platinum blonde' or 'icy blonde', though technically platinum is Level 10. Level 9 is the level where blonde first reads as genuinely cool rather than as warm-blonde-with-a-hint-of-ash." },
+    { "question": "Can I tone Level 9 hair with ash instead of violet?", "answer": "No. Ash is blue-based and blue plus yellow equals green. Level 9 pale yellow needs violet, not ash. Ash at Level 9 will produce a visible green cast within 24 hours. If a client wants 'ashy Level 9', use a violet-ash mix — the violet does the work and the ash provides a small cool-toning component without turning green." },
+    { "question": "How often does Level 9 blonde need maintenance?", "answer": "Every 4-6 weeks for a toner refresh, plus weekly purple shampoo at home. The cool tone that makes Level 9 look expensive is what fades fastest — expect visible warm drift by week 3 without maintenance. Clients who swim or wash daily need a 3-4 week refresh cycle." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 2. Replace with colorist-reviewed version before launch."
+}

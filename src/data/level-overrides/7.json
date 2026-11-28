@@ -1,0 +1,33 @@
+{
+  "level": 7,
+  "level_name": "Medium Blonde",
+  "hero_commentary": "Level 7 is the classic 'golden blonde' level — the level of natural sunlit blonde hair and the most-requested target in the blonde family. It is medium blonde, and it is where the warm-blonde sweet spot lives. Level 7 warm (golden blonde, honey blonde, strawberry blonde) is the most flattering warm blonde across skin tones; Level 7 cool (ash blonde, cool blonde) is where the 'cool blonde' complaint cycle most often starts, because Level 7 is high enough that ash struggles to neutralize cleanly.\n\nLevel 7 is the level where 'natural blonde' and 'brassy blonde' start to overlap. The underlying yellow-orange at Level 7 is exactly the color that reads as 'sunlit warmth' when intentional and 'brass' when accidental. The difference is not the level — it is the tone direction and the maintenance rhythm. A warm Level 7 refreshed every 4-5 weeks reads as sunlit; a warm Level 7 faded past 6 weeks reads as brassy. Same color, different perception.\n\nLevel 7 is also the level where warm/cool splits become genuinely distinct rather than cosmetic. A Level 7 gold and a Level 7 ash look completely different on the same starting hair because the underlying yellow-orange is strong enough to amplify the deposit direction. This makes Level 7 the most specific level for client consultations — the tone choice matters more at Level 7 than at any other blonde level.",
+
+  "underlying_pigment_detail": "Level 7 exposes yellow-orange as the dominant underlying pigment. Bleaching Level 7 reveals yellow-orange first, then yellow as the level rises. This is why Level 7 warm looks sunlit and Level 7 cool looks corrective — the underlying yellow-orange amplifies both directions, which makes tone selection critical rather than cosmetic.",
+
+  "neutralizer_guide": "Level 7 cool is where ash alone starts to fail. Pure ash at Level 7 can read grey or flat because the underlying yellow is too pale to fully activate the ash. The correct Level 7 cool formula is typically blue-ash plus a small amount of violet or pearl — the blue handles the orange, the violet handles the yellow.\n\nIf lifting from Level 7, expect yellow at Levels 8-10. Violet at Level 8-9 handles the yellow; pearl or titanium at Level 10 handles the pale yellow. The transition from Level 7 to Level 9 is where 'the toner didn't take' complaints happen — the underlying yellow at Level 9 is too pale to activate many toners, so the correct choice is a violet with a slight grey cast rather than a pure ash.",
+
+  "best_toners": [
+    { "brand": "Wella", "line": "Color Charm Permanent Liquid", "code": "T14", "shade_name": "Pale Ash Blonde", "why": "The classic cool Level 7 toner. Less aggressive than T18, more balanced than pure ash. Mix 1:2 with 20 vol on pre-lightened hair." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "7-1", "shade_name": "Medium Blonde Ash", "why": "The cool Level 7 workhorse. Reads as a balanced cool blonde on Level 7 starting hair with 20 vol. Mix 1:1 with Oil Developer." },
+    { "brand": "L'Oréal Professionnel", "line": "Majirel", "code": "7.3", "shade_name": "Medium Golden Blonde", "why": "The warm Level 7 classic. Sunlit golden blonde, never brassy, covers 100% grey. Mix 1:1.5 with Majirel Oxydant. One of the most-requested warm blondes globally." },
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "09V", "shade_name": "Platinum Ice", "why": "Demi-permanent violet used off-label for Level 7 cooling — a smaller quantity mixed with Clear creates a subtle cool Level 7. Zero lift, mixed 1:1 with Processing Solution, 20 min." }
+  ],
+
+  "common_mistakes": [
+    "Applying Level 7 ash on natural Level 7 blonde expecting clean cool result — the underlying yellow at Level 7 is warm enough that pure ash reads grey. Mix ash with a violet or pearl counterweight for cleaner cool.",
+    "Leaving Level 7 permanent toner on for 30+ minutes to 'make sure it covers' — 20 minutes is enough at Level 7. Past 25 minutes, the ash over-deposits and the result reads flat.",
+    "Choosing Level 7 for a high-lift target — Level 7 is not a lifting level for most natural hair. Clients at Level 5-6 who want Level 7 need 20-30 vol or two-step; a single Level 7 application on Level 5-6 hair reads warm and grows out fast.",
+    "Not accounting for the warm bias in Level 7 'neutral' shades — most Level 7 naturals read slightly warm because the underlying yellow-orange amplifies the deposit. Cool or ash-natural mixes are safer for clients wanting 'true neutral' blonde."
+  ],
+
+  "level_faqs": [
+    { "question": "What is Level 7 hair color called?", "answer": "Medium blonde in the salon's terminology. Laypeople often call it 'golden blonde', 'honey blonde', or just 'blonde'. Level 7 is the level where blonde first reads as genuinely blonde rather than dark blonde — it is the natural level of most sunlit Scandinavian and Australian blondes." },
+    { "question": "Can I get blonde hair at Level 7 from dark brown?", "answer": "Yes, but it takes work. Level 3-4 dark brown to Level 7 blonde typically requires one bleach session with 20-30 vol plus toner. Two sessions may be needed for resistant or previously colored hair. The lift must be managed carefully — Level 7 is high enough that the intermediate orange at Levels 5-6 is intense and needs intermediate toning." },
+    { "question": "What skin tones does Level 7 suit best?", "answer": "Level 7 warm flatters warm and olive undertones especially well — golden blonde and honey blonde are the most universally flattering warm blondes. Level 7 cool flatters cool and neutral undertones but needs care — cool Level 7 can read grey on cool skin if over-cooled. Warm Level 7 is the safer universal choice." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 2. Replace with colorist-reviewed version before launch."
+}

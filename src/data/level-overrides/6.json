@@ -1,0 +1,33 @@
+{
+  "level": 6,
+  "level_name": "Dark Blonde",
+  "hero_commentary": "Level 6 is the crossover level — dark blonde in the salon, but most laypeople call it 'light brown'. This is the level that sits exactly between brunette and blonde, and it is the level where the language gap between clients and stylists causes the most confusion. A client asking for 'light brown' might mean Level 5 or Level 6. A client asking for 'dark blonde' might mean Level 6 or Level 7. The swatch comparison is essential.\n\nLevel 6 is where cool tones start to need careful management. The underlying orange that fuels cool deposits at Level 5 starts shifting toward orange-yellow at Level 6, which means ash deposits at Level 6 can read a bit grey if applied too strong. Cool Level 6 works best as a mix of ash and natural — pure ash at Level 6 is aggressive and can look flat. The balance is what makes Level 6 'professional cool' rather than 'DIY cool'.\n\nWarm Level 6 is the sweet spot for warm brunettes who want visible gold without visible orange. Golden Level 6 reads as honey-brown in good lighting, sunlit brown in dim lighting, and warm brown in direct sun — always natural, never brassy. Warm Level 6 is one of the safest 'warm natural' targets in the entire spectrum.",
+
+  "underlying_pigment_detail": "Level 6 exposes orange-yellow as the dominant underlying pigment. Bleaching Level 6 reveals bright orange first, then yellow-orange as the level rises. The transition from Level 6 to Level 8 is where the orange-to-yellow shift happens — this is the zone where brass complaints concentrate because the correct neutralizer changes from blue-ash (for orange) to violet (for yellow) mid-lift.",
+
+  "neutralizer_guide": "Level 6 cool needs ash plus a hint of natural — pure ash at Level 6 can read grey or flat because the underlying orange is not strong enough to fully activate the ash without over-cooling. A typical Level 6 cool formula is 2/3 ash + 1/3 natural, or a dedicated 'ash-natural' shade.\n\nIf lifting from Level 6, expect orange at Levels 7-8, then yellow at Level 9. Blue-violet at 7-8 handles the orange-yellow; violet at 9 handles the yellow. The Level 6 to Level 8 lift is where 'the blonde went brassy' complaints concentrate — prepare the client for the fact that lifting through Level 7 will look visibly warm before toning lands it neutral.",
+
+  "best_toners": [
+    { "brand": "Wella", "line": "Koleston Perfect ME+", "code": "6/0", "shade_name": "Dark Blonde Natural", "why": "The safe Level 6 natural. Reads as dark blonde with visible dimension, covers 100% grey. Mix 1:1 with 20 vol. The most common safe-neutral in the crossover level." },
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "06T", "shade_name": "Iron", "why": "The titanium Level 6. Cool, metallic, editorial — the 'mushroom brown' shade. Zero lift, 1:1 with Processing Solution, 20 min. Most-requested cool Level 6 in the US." },
+    { "brand": "L'Oréal Professionnel", "line": "Majirel", "code": "6.3", "shade_name": "Dark Golden Blonde", "why": "The warm Level 6 classic. Sunlit golden blonde that reads natural in any lighting. Mix 1:1.5 with Majirel Oxydant." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "6-1", "shade_name": "Dark Blonde Ash", "why": "Aggressive cool Level 6. Works cleanly for clients who want a distinctly cool dark blonde. Mix 1:1 with Igora Oil Developer." }
+  ],
+
+  "common_mistakes": [
+    "Applying Level 6 ash on Level 7 natural hair expecting cool result — the underlying orange-yellow at Level 7 fights the ash and can read grey or green. Use a Level 7 cool shade, not Level 6.",
+    "Confusing Level 6 'light brown' with Level 5 — clients often describe Level 6 as 'light brown' when they mean Level 5. Verify with a swatch comparison before choosing the formula.",
+    "Using Level 6 permanent on Level 8-9 hair lifted down — permanent at Level 6 on lighter starting hair will read as dark blonde but can expose warmth as it fades. Consider a demi-permanent Level 6 for tone refresh instead.",
+    "Not warning clients about the cooler neutralizer shift at Level 6+ — what worked as ash at Level 5 does not work the same way at Level 6. Level 6+ cool tones often need violet or blue-violet, not pure blue-based ash."
+  ],
+
+  "level_faqs": [
+    { "question": "Is Level 6 dark blonde or light brown?", "answer": "Both, depending on who you ask. The salon's terminology is 'dark blonde'. Laypeople usually call it 'light brown' or just 'brown'. The color itself is genuinely on the boundary — in good lighting it reads blonde; in dim lighting it reads brown. Either term is accurate." },
+    { "question": "What skin tones does Level 6 suit best?", "answer": "Level 6 is one of the most universally flattering levels. Warm Level 6 (golden blonde, honey brown) flatters warm and olive undertones beautifully. Cool Level 6 (ash, titanium) flatters cool and neutral undertones. Cool undertones actually have more options at Level 6 than at Level 5 because the darker underlying orange is less dominant." },
+    { "question": "How does Level 6 fade?", "answer": "Warm Level 6 shades fade through orange over 4-6 weeks, gradually lightening toward Level 7 warm. Cool Level 6 shades fade more slowly but can turn murky if the cuticle is over-porous. Cool Level 6 tends to need a 6-8 week refresh cycle to stay clean — after 8 weeks, warm drift is visible on most clients." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 2. Replace with colorist-reviewed version before launch."
+}

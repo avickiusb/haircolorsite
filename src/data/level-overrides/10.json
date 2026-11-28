@@ -1,0 +1,33 @@
+{
+  "level": 10,
+  "level_name": "Lightest Blonde",
+  "hero_commentary": "Level 10 is the highest visible level — lightest blonde, the level of true platinum. It is the level most clients describe when they say 'platinum blonde', 'icy blonde', or 'white blonde'. Level 10 requires bleach-lifted hair (no permanent color can lift natural hair to Level 10), and it requires ongoing toner maintenance because the visible coolness that makes Level 10 look expensive is the same coolness that washes out in 2-3 weeks.\n\nLevel 10 is where over-deposit becomes the dominant failure mode. Level 10 hair is highly porous by definition — it has been through bleach, which opens the cuticle, which means it grabs pigment aggressively. Violet toner that would look perfect on Level 9 for 20 minutes will read grey or purple on Level 10 in the same time. The correct processing time at Level 10 is 10-15 minutes, not 20+, and strand testing is genuinely important here because the difference between 'icy' and 'purple' is often 3-4 minutes of over-processing.\n\nThe cost conversation for Level 10 is unavoidable. The maintenance cycle is 4-6 weeks for a full toner refresh, plus weekly purple shampoo, plus a 3-6 month re-bleach cycle as roots grow in. This is not optional — Level 10 fades visibly faster than any other level because the underlying pigment is nearly gone and there is nothing supporting the toner deposit. Clients should understand this as a term of the arrangement, not as a formula problem to be solved.",
+
+  "underlying_pigment_detail": "Level 10 exposes nearly pure pale yellow as the underlying pigment. Bleaching Level 10 reveals pale yellow almost immediately — there is no visible orange stage at this level if the lift was clean. The pale yellow at Level 10 is the cleanest base for cool toners, which is why Level 10 platinum reads as visible cool rather than as corrective. The trade-off is that Level 10 hair is the most porous and the most reactive to toner over-deposit.",
+
+  "neutralizer_guide": "Violet and pearl are the primary neutralizers at Level 10. Pure violet reads as icy; pearl reads as soft cool with a grey counterweight; titanium reads as metallic cool; silver reads as cool metallic silver. All of these work at Level 10 because the underlying pale yellow is clean enough that the toner tone dominates rather than being absorbed as correction.\n\nBlue and ash are genuinely wrong at Level 10 for the same reason they are wrong at Level 9 — blue plus yellow equals green. The very pale yellow at Level 10 makes the green failure even more visible than at Level 9. If the client wants 'cool' at Level 10, use violet, pearl, or titanium — do not use ash.",
+
+  "best_toners": [
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "09V", "shade_name": "Platinum Ice", "why": "Still works at Level 10 because it is pure violet with no ash component. Mix 1:1 with Processing Solution, 15 min max on Level 10. The safest platinum toner for Level 10 starting hair." },
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "09P", "shade_name": "Platinum Pearl", "why": "Pearl toner at Level 9 intensity. Reads as soft platinum with metallic sheen on Level 10 starting hair. Mix 1:1 with Processing Solution, 15 min. The 'expensive blonde' toner." },
+    { "brand": "Wella", "line": "Color Charm Permanent Liquid", "code": "T18", "shade_name": "Lightest Ash Blonde", "why": "Pale violet, 1:2 with 20 vol. More aggressive than Shades EQ — use on Level 10 hair only when the base is not perfectly clean and needs stronger correction. Monitor closely for over-deposit." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "10-1", "shade_name": "Lightest Blonde Cendre", "why": "Permanent Level 10 cool blonde. Strongest cool deposit at Level 10 — use only when the target is a definitively cool Level 10. Mix 1:1 with 6% Oil Developer." }
+  ],
+
+  "common_mistakes": [
+    "Processing Level 10 toner for 20+ minutes — Level 10 is highly porous and grabs pigment fast. 10-15 minutes is the max. Past 15 minutes, violet over-deposits and reads grey or purple.",
+    "Applying Level 10 toner without a clean lift — if there is any residual yellow-orange from an incomplete lift, the violet will cancel some of it but the result reads warm-muddy or purple. Lift cleanly to pale yellow before toning.",
+    "Using pure ash at Level 10 and getting green — Level 10 is pale yellow, needs violet or pearl, not blue-based ash. The green cast is visible within hours and cannot be corrected without a full re-tone.",
+    "Not accounting for the porosity of Level 10 hair — Level 10 hair is over-porous and grabs pigment faster than any other level. Strand test every new toner formula on Level 10 starting hair before full application."
+  ],
+
+  "level_faqs": [
+    { "question": "Is Level 10 the same as platinum blonde?", "answer": "Yes and no. Level 10 is the level — pale yellow base. Platinum is the aesthetic target that sits on Level 10, usually with violet, pearl, or titanium toner. A Level 10 base with no toner reads as pale yellow; with the right toner it reads as platinum. The level is the foundation; the platinum look is the toned result." },
+    { "question": "Can natural hair be Level 10?", "answer": "Extremely rarely. Natural Level 10 blonde exists only in very young children, some Scandinavian populations, and albinism. For most adults, Level 10 is achieved via bleach, not natural pigmentation. Clients who have 'always been blonde' at Level 10 in their childhood have likely darkened to Level 8-9 through puberty and adulthood." },
+    { "question": "How often does Level 10 need maintenance?", "answer": "Every 3-4 weeks for a toner refresh (shorter than Level 9 because Level 10 fades faster), plus weekly purple shampoo at home, plus a 3-6 month re-bleach cycle for root maintenance. Level 10 is the highest-maintenance blonde — the cost of the platinum look is the ongoing maintenance, not the initial application." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 2. Replace with colorist-reviewed version before launch."
+}

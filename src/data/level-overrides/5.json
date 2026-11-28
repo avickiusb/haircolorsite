@@ -1,0 +1,33 @@
+{
+  "level": 5,
+  "level_name": "Light Brown",
+  "hero_commentary": "Level 5 is the most-lifted-to level in the salon. It is light brown — the level that still reads as brunette but is light enough to show dimensional color beautifully. Clients lift to Level 5 from Level 3-4 to get 'more visible brown', and they lift to Level 5 from their natural Level 6-7 if they want to go darker without the commitment of Level 4. Almost every dimensional brunette target in the salon lands within a half-level of Level 5.\n\nLevel 5 is the best-supported level for warm tones in the entire color spectrum. Underlying orange is strong enough to fuel warm deposits (chocolate, copper, mahogany all read beautifully), and cool deposits at Level 5 read as balanced rather than grey because the underlying orange is exactly what ash is designed to neutralize. If a client wants 'warm brown that looks expensive', Level 5 warm is the answer. If they want 'cool brown that looks expensive', Level 5 cool is the answer. Same level, different tone, both work.\n\nThe trap at Level 5 is the crossover to Level 6. Clients asking for 'light brown' are describing Level 5 brown hair, but if their natural starting level is 6-7, applying Level 5 permanent will lift them one to two levels of darker — a more committed change than they expected. Verify starting level before assuming the client's 'light brown' matches the salon's Level 5 definition.",
+
+  "underlying_pigment_detail": "Level 5 exposes orange as the dominant underlying pigment. Bleaching Level 5 first reveals red-orange, then bright orange, then yellow-orange as the level rises. The orange zone spans Levels 5-6 visibly, which is why the transition from Level 5 to Level 7 is where the biggest 'brass' complaints live — the orange is strong enough to read as visible orange if not neutralized at each stage.",
+
+  "neutralizer_guide": "Level 5 cool deposits are the cleanest cool brunette target in the entire range. Blue-based ash at 1/4 to 1/3 of the formula produces a balanced cool brown without the grey cast that Level 6+ cool can produce. This is why ash brunettes look most natural at Level 5 — the underlying orange is enough to activate the ash cleanly without over-cooling.\n\nIf lifting from Level 5, expect orange at Levels 6-7 and yellow-orange at Level 8. Blue-violet neutralizer handles the orange at 6-7; violet handles the yellow at 8. Do not attempt to lift Level 5 to Level 9+ without intermediate toning and possibly a filler step.",
+
+  "best_toners": [
+    { "brand": "Wella", "line": "Koleston Perfect ME+", "code": "5/0", "shade_name": "Light Brown Natural", "why": "The classic Level 5 natural. Rich, dimensional, covers 100% grey. Mix 1:1 with 20 vol. The most-requested single brown shade in European salons." },
+    { "brand": "Schwarzkopf", "line": "Igora Royal", "code": "5-1", "shade_name": "Light Brown Ash", "why": "The cool Level 5 benchmark. Blue-ash that neutralizes orange cleanly at Level 5 without going grey. The most-requested cool brunette in European salons." },
+    { "brand": "L'Oréal Professionnel", "line": "Majirel", "code": "5.3", "shade_name": "Light Golden Brown", "why": "The warm Level 5 classic. Reads sunlit golden brown without orange. Excellent for clients who want visible warmth but not copper. Mix 1:1.5 with Majirel Oxydant." },
+    { "brand": "Redken", "line": "Shades EQ Gloss", "code": "05N", "shade_name": "Natural", "why": "Demi-permanent Level 5 natural. Zero-lift toner for refresh between permanents. Mix 1:1 with Processing Solution, 20 min." }
+  ],
+
+  "common_mistakes": [
+    "Applying Level 5 permanent on Level 3 hair thinking it will 'just lighten' — permanent does not lift more than 1-2 levels per application. Level 3 to Level 5 requires bleach or 30 vol, not standard 20 vol application.",
+    "Using Level 5 ash on Level 6-7 hair lifted down — the ash targets the underlying orange, but on higher starting levels, the ash can over-cool and read grey. Strand test on starting hair at Level 6+ before applying ash.",
+    "Choosing Level 5 'cool' for clients with warm skin tones — ash at Level 5 can look muted on warm undertones. Warm Level 5 or neutral Level 5 is safer for warm-skinned clients who want dimension.",
+    "Not accounting for the 0.5-level drift in Level 5 warm shades — many Level 5 warm formulas read slightly darker or warmer than the swatch. Mix toward the neutral side and let development carry the warmth."
+  ],
+
+  "level_faqs": [
+    { "question": "What is Level 5 hair color called?", "answer": "Light brown in the salon's terminology, though laypeople often call it 'medium brown' or just 'brown'. Level 5 sits between medium brown (Level 4) and dark blonde (Level 6) — it is the lightest brown before the color starts reading as blonde." },
+    { "question": "Does Level 5 cover grey?", "answer": "Yes, Level 5 covers 100% grey with the standard NN-series formulas. Grey coverage at Level 5 is excellent because the underlying orange supports the warm deposit and the neutral NN base carries the opacity. Mix NN variant for clients with 50%+ grey." },
+    { "question": "What skin tones does Level 5 suit best?", "answer": "Level 5 is one of the most universally flattering levels. Warm Level 5 (golden brown, chocolate) flatters warm and olive undertones. Cool Level 5 (ash brown, mocha) flatters cool and neutral undertones. Only very pale clients with cool undertones might prefer Level 6 for softer contrast." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Level batch 2. Replace with colorist-reviewed version before launch."
+}
