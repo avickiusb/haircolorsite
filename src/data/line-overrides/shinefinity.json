@@ -1,0 +1,28 @@
+{
+  "line_slug": "shinefinity",
+  "line_name": "Shinefinity",
+  "hero_commentary": "Shinefinity is Wella's zero-lift acidic gloss, launched to compete directly with Redken Shades EQ. The positioning is the same. Demi-permanent, acidic pH, deposit only, produces a glossy finish that closes the cuticle. The difference is in the tone range and the fade pattern.\n\nShinefinity fades more slowly than Shades EQ on most hair, especially on warm tones. Where Shades EQ at 6 to 8 weeks is already gone, Shinefinity often still has visible deposit. This is one reason salons that offer Shinefinity often market it as a longer-lasting gloss. The trade-off is that Shinefinity does not produce quite as much shine as Shades EQ on the same application. The acid pH closes the cuticle but the pigment delivery is slightly less transparent.\n\nThe most-searched Shinefinity shades are the cool blondes and the brown naturals. 09/13 is a cool beige blonde that reads dimensional on Level 9 pre-lightened hair. 06/0 is a straight natural brown that refreshes faded Level 6 without committing to permanent chemistry. Both are workhorse shades for salons running gloss refresh cycles.\n\nThe line's biggest limitation is the shade range. Around 45 shades in our database, which is smaller than Shades EQ's 100+ range. For clients with unusual tone targets, Shades EQ may be the only option. For clients with standard tone targets, Shinefinity is the better tool for longevity.",
+
+  "formula_culture": "Shinefinity is 1:2 with Shinefinity Activator, either the bottle at 2 percent (6 vol) or the sachet at 4 percent. The bottle is the standard zero-lift deposit. The sachet lifts slightly and is used for clients who need a small amount of lift or for resistant grey blending.\n\nProcessing time is 20 minutes without heat or 15 minutes with heat. Do not exceed 20 minutes on pre-lightened or porous hair. The acidic formula grabs pigment aggressively and over-deposit reads flat or slightly darker than intended.\n\nShinefinity can be mixed with Clear to soften the deposit for pastel results. Standard ratio is 1:1 or 1:2 shade to Clear depending on the target intensity.\n\nApplication is on clean, damp hair. Wash first, towel dry, apply, and process. Do not skip the wash. Product buildup prevents the acidic formula from penetrating the cuticle evenly, which produces patchy results.",
+
+  "shade_family_notes": [
+    { "tone": "Cool blondes (09/13, 09/16)", "notes": "The signature range. Reads as translucent cool blonde on Level 9 pre-lightened hair. 09/13 is the softer cool, 09/16 is the sharper violet-ash. Both work only on clean pre-lightened bases." },
+    { "tone": "Naturals (06/0, 07/0, 08/0)", "notes": "The reliable deposit family. Reads as dimensional natural at any level. Used as a refresh between permanents to keep the mid-lengths looking fresh without full chemistry." },
+    { "tone": "Warm tones (07/34, 06/43)", "notes": "The warm workhorses. 07/34 reads as sunlit copper-blonde, 06/43 reads as rich copper-brown. Fade is warm but gradual, producing a natural autumn warmth rather than orange." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Shades EQ Gloss", "when_this": "Choose Shinefinity when the client wants a longer fade cycle or a deposit that lasts 8 to 10 weeks rather than 4 to 6. Shinefinity holds tone better on warm tones.", "when_other": "Choose Shades EQ when the primary goal is maximum shine on the same day, or when the specific tone is not in Shinefinity's range. Shades EQ has more tonal precision at the top level." },
+    { "line": "Color Touch", "when_this": "Choose Shinefinity when zero-lift is required and the client has no grey to cover. Shinefinity is the correct tool for a pure tone refresh.", "when_other": "Choose Color Touch when the client needs small grey coverage (up to 50 percent) or when the target requires a slightly more durable deposit. Color Touch's alkaline chemistry covers better than Shinefinity." }
+  ],
+
+  "line_faqs": [
+    { "question": "What is the difference between Shinefinity and Shades EQ?", "answer": "Both are acidic demi-permanent glosses with zero lift. Shinefinity fades more slowly (8-10 weeks vs 4-6) but produces slightly less immediate shine. Shades EQ has a wider shade range and greater tonal precision. The choice depends on whether longevity or tonal precision is the priority." },
+    { "question": "Can Shinefinity lift hair?", "answer": "No at the bottle activator (2 percent). Slightly at the sachet activator (4 percent), but only marginally. Shinefinity is designed for zero-lift deposit. For any meaningful lift, use permanent color or pre-lighten with bleach first." },
+    { "question": "Does Shinefinity cover grey hair?", "answer": "Not fully. Shinefinity is a gloss, not a permanent. It tones existing pigment and blends some grey visually, but it does not cover resistant white hair. For grey coverage, use Color Touch or Koleston Perfect." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 line override. Replace with colorist-reviewed version before launch."
+}

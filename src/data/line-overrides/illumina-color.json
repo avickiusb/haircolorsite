@@ -1,0 +1,28 @@
+{
+  "line_slug": "illumina-color",
+  "line_name": "Illumina Color",
+  "hero_commentary": "Illumina Color is Wella's premium line, positioned above Koleston Perfect ME+ in both price and finish. The difference is the pigment chemistry. Illumina uses mica-based pigment rather than the standard oxidative pigments in Koleston, which produces a more translucent, dimensional result. On Level 9-10 blondes the difference is visible. Illumina reads as light reflecting through the hair. Koleston reads as color deposited on the hair.\n\nThe trade-off is coverage. Illumina covers less grey than Koleston at the same shade, especially on resistant white hair. It is formulated for clients who are mostly pigmented with minimal grey, or who are already toning rather than covering. For clients with 50 percent or more grey, Koleston is the honest recommendation.\n\nThe line's sweet spot is cool blondes at Levels 9-10, where the translucent finish produces what clients describe as expensive-looking blonde. Illumina 9/60 and 10/69 are the shades that clients show up with screenshots of. Both work only if the base is pre-lightened cleanly to Level 9 or 10. Applied to Level 7 or 8 hair, Illumina cannot push the finish past what the base supports.\n\nThe line also has one of the most useful mid-level warm blondes in the professional market. Illumina 8/03 is a beige-natural that reads sunlit without visible gold. Clients who want warm but not brassy tend to land here after trying three or four other shades that read too yellow.",
+
+  "formula_culture": "Illumina mixes 1:1 with Welloxon Perfect Developer. For deposit-only on pre-lightened hair, 6% (20 vol) is standard. For lift-and-deposit on natural hair at the same level, 9% (30 vol) is used, though Illumina is not the best line for aggressive lift. Forty volume is rare with Illumina because the line is not formulated for high-lift performance.\n\nProcessing time is 35 minutes on natural hair, 20-30 minutes on pre-lightened hair when used as a deposit. Over-processing on pre-lightened hair pushes the translucent finish toward flat.\n\nThe most common Illumina mistake is treating it as a lift line. Illumina is premium chemistry, not high-lift chemistry. Clients who want to go from Level 6 to Level 9 need bleach or a dedicated high-lift line. Illumina applied to Level 6 with 40 vol will lift unevenly and lose the translucent finish that clients are paying for.\n\nFor best results, use Illumina on hair that is already at the target level. The line shines as a deposit color on pre-lightened bases, and it works well as a mid-level natural on clients with 0 to 30 percent grey.",
+
+  "shade_family_notes": [
+    { "tone": "Cool blondes (9/60, 10/69, 8/1)", "notes": "The signature Illumina range. Reads as translucent cool blonde with visible dimension. Requires a clean pre-lightened base at the target level. Applied to warmer starting hair, the cool reads flat or muddy." },
+    { "tone": "Beige naturals (7/31, 8/03)", "notes": "The underrated workhorse range. Reads as sunlit natural blonde without visible gold or visible ash. Clients who want warm but not brassy tend to land here after trying warmer shades first." },
+    { "tone": "Warm blondes (8/3, 9/3)", "notes": "The gold family. Reads sunlit rather than yellow because the mica pigment adds reflection. Applied at the same level as the starting hair, warm Illumina reads expensive." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Koleston Perfect ME+", "when_this": "Choose Illumina for premium cool blondes at Levels 8-10 where translucency and finish matter. Also choose Illumina when the client is paying for the premium look and the base is already correct.", "when_other": "Choose Koleston for grey coverage, for lift, and for anything above 30 percent grey. Koleston handles all three better than Illumina. The two lines are not interchangeable." },
+    { "line": "Shinefinity", "when_this": "Choose Illumina when the target requires permanent chemistry or when the base needs to be pushed slightly at the same level. Illumina has more density than Shinefinity.", "when_other": "Choose Shinefinity for zero-lift gloss work on pre-lightened hair. Shinefinity is gentler, zero-lift, and the correct tool for a pure tone refresh without any pigment density change." }
+  ],
+
+  "line_faqs": [
+    { "question": "What is the difference between Illumina and Koleston?", "answer": "Illumina uses mica-based pigment and produces a translucent, dimensional finish. Koleston uses standard oxidative pigments and produces a denser, more opaque result. Illumina is premium and covers less grey. Koleston is the workhorse and covers better. Both are permanent." },
+    { "question": "Can Illumina cover grey hair?", "answer": "Up to about 30 percent grey with reasonable results. Above 30 percent, coverage becomes uneven and the translucent finish works against you. For clients with significant grey, Koleston Perfect ME+ is the honest recommendation." },
+    { "question": "Is Illumina worth the price premium?", "answer": "For cool blondes at Levels 9-10 on a clean pre-lightened base, yes. The translucent finish is visibly different from Koleston and it is the finish clients show up asking for. For mid-level naturals or for grey coverage, no. Koleston produces equivalent results at lower cost." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 line override. Replace with colorist-reviewed version before launch."
+}

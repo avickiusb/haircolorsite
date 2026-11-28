@@ -1,0 +1,28 @@
+{
+  "line_slug": "color-fresh",
+  "line_name": "Color Fresh",
+  "hero_commentary": "Color Fresh is Wella's direct dye line, which means no developer, no lift, no chemical change. It is used for one specific purpose. Refreshing, brightening, or adding tone on pre-lightened or previously colored hair without committing to permanent chemistry. The formula is a deposit-only liquid that fades over 6 to 8 washes. This is shorter than a demi-permanent and much shorter than a permanent, which is the point. Color Fresh is intentionally transient.\n\nThe line is often confused with semi-permanent lines like Arctic Fox or Pravana VIVIDS because the application method is similar. The difference is in the tone range and the target audience. Color Fresh is formulated for salon-natural clients who want a refresh, not for vivids or fashion color. The shade range is naturals, warm tones, and cool tones, not teals or magentas.\n\nThe most-searched Color Fresh shades are the warm blondes and the browns. 08/43 is a light golden copper that refreshes faded warm blonde without committing. 06/0 is a straight natural that extends the life of a permanent Level 6 by 4-6 weeks without full chemistry. Both are useful for clients who like their color but want it fresher.\n\nColor Fresh is not a corrective tool. It cannot neutralize brass or correct orange on a mismatched base. For corrective work, the correct tool is a demi-permanent with pigment density (Shades EQ, Shinefinity, Color Touch) or a permanent. Color Fresh is a maintenance product.",
+
+  "formula_culture": "Color Fresh is ready to use. No developer, no mixing. Squeeze from the tube or bottle directly to the hair and process.\n\nProcessing time is 5 to 20 minutes depending on the intensity of the deposit. Five minutes produces a subtle refresh. Twenty minutes produces the maximum deposit the shade can achieve. Longer than 20 minutes does not deepen the result because the direct dye has fully bonded within that window.\n\nApply on clean, damp hair. Wash first to remove buildup. Towel dry. Apply evenly and process. Rinse without shampoo. The color will fade over 6 to 8 washes depending on the client's wash frequency and hair porosity.\n\nOne application note. Color Fresh grabs faster on porous hair than on non-porous hair. For clients who color frequently, do a strand test on the first application to establish the correct process time. On porous hair, 5 to 10 minutes is often enough to produce what looks like a 20-minute deposit on non-porous hair.",
+
+  "shade_family_notes": [
+    { "tone": "Warm blondes (08/43, 09/34)", "notes": "The refresh workhorses. Read as sunlit warmth on pre-lightened blonde, fading over 6 to 8 washes. Correct for keeping warm blondes from going flat between salon visits." },
+    { "tone": "Naturals (05/0, 06/0, 07/0)", "notes": "Extend the life of existing permanent color by 4 to 6 weeks. Reads dimensional and natural. Does not cover grey." },
+    { "tone": "Cool tones (09/16, 07/1)", "notes": "Useful for a subtle cool refresh on already-cool blondes. Not strong enough for corrective work on brass or orange. For correction, use Shinefinity or Shade EQ." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Shinefinity", "when_this": "Choose Color Fresh when the client wants a very short-term refresh with zero commitment. Color Fresh fades over 6 to 8 washes and cannot damage the hair.", "when_other": "Choose Shinefinity when the deposit needs to last 4-6 weeks or when tone correction is needed. Shinefinity has the pigment density to actually shift tone; Color Fresh only refreshes existing tone." },
+    { "line": "Color Touch", "when_this": "Choose Color Fresh for zero-developer application or for clients nervous about any chemical process. Color Fresh is essentially a colored conditioner in use.", "when_other": "Choose Color Touch when grey coverage or a more durable deposit is required. Color Touch lasts 4-6 weeks and covers up to 50 percent grey." }
+  ],
+
+  "line_faqs": [
+    { "question": "Does Color Fresh require developer?", "answer": "No. Color Fresh is a direct dye ready to use. No developer, no mixing. Apply directly from the tube or bottle." },
+    { "question": "How long does Color Fresh last?", "answer": "Six to eight washes for typical clients. The fade is faster on porous hair and slower on non-porous hair. Color Fresh is meant for maintenance and refresh, not for permanent coverage." },
+    { "question": "Can Color Fresh cover grey hair?", "answer": "No. Color Fresh is a direct dye that deposits color onto existing pigment. It does not cover grey or white hair at all. For grey coverage, use Color Touch or Koleston Perfect." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 line override. Replace with colorist-reviewed version before launch."
+}

@@ -1,0 +1,28 @@
+{
+  "line_slug": "pure-perfection",
+  "line_name": "Pure Perfection",
+  "hero_commentary": "Pure Perfection is Wella's ammonia-free, PPD-free, PTD-free permanent line. The positioning is straightforward. Same permanent lift and deposit performance as Koleston, without the ingredients that trigger the most common salon sensitivities. Ammonia, PPD (paraphenylenediamine), and PTD (paratoluenediamine) are the three most cited sources of allergic reaction and scalp irritation in oxidative hair color, and Pure Perfection removes all three.\n\nThe trade-off is pigment density and warmth control. Pure Perfection covers grey at 100 percent, but the naturals read slightly warmer than Koleston at the same code. The cool tones are less aggressive, which matters for clients who want editorial cool or sharp ash. Stylists describe Pure Perfection as Koleston's gentle cousin. Same family, softer edges.\n\nPure Perfection is the correct choice for clients who have reported sensitivity to standard permanents, or who have reacted to a patch test on Koleston, Majirel, or similar lines. It is also the correct choice for clients who are simply nervous about ammonia smell. The formula has no odor and no scalp tingling, which is a genuine experience difference.\n\nThe line is underused by stylists who treat it as a niche. In reality, it works as a full replacement for standard permanent color on most clients, especially in the natural and warm-tone range. The only category where it cannot replace Koleston cleanly is editorial cool work.",
+
+  "formula_culture": "Mix 1:1 with Welloxon Perfect Developer, same ratio as Koleston. Ten volume for deposit on pre-lightened hair, 20 vol for standard lift and grey coverage, 30 vol for two to three levels of lift. Forty volume is not typically used with Pure Perfection because the line is formulated for gentle application.\n\nProcessing time is 35 minutes standard, 45 minutes for maximum grey coverage. The ammonia-free chemistry needs the full time to fully develop. Shortening the process time produces uneven coverage, especially on resistant grey.\n\nOne application difference from Koleston. Pure Perfection is more sensitive to porous hair. On clients with over-processed or highly porous hair, Pure Perfection grabs pigment faster than Koleston and can read darker than the swatch. Strand test every formula on previously colored hair before full application.\n\nFor clients transitioning from Koleston to Pure Perfection, adjust the target shade one half level lighter. The gentle chemistry reads slightly darker on the same starting base.",
+
+  "shade_family_notes": [
+    { "tone": "Naturals (N series)", "notes": "The primary use case. Reads dimensional natural color with 100 percent grey coverage at standard application. Slightly warmer than Koleston equivalents at the same code." },
+    { "tone": "Warm tones (G, C series)", "notes": "Reads sunlit and dimensional at mid-levels. 6G and 7C are the workhorse warm naturals for clients transitioning to ammonia-free color without giving up warmth." },
+    { "tone": "Cool tones (A, S series)", "notes": "Less aggressive than Koleston ash or cendre. Reads as soft cool rather than sharp cool. Correct for clients who want cool without the sharper correction of Koleston." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Koleston Perfect ME+", "when_this": "Choose Pure Perfection when the client has ammonia or PPD sensitivity, or when the client wants permanent color without the ammonia smell. Also choose Pure Perfection for clients nervous about standard oxidative chemistry.", "when_other": "Choose Koleston when aggressive cool tones are needed or when precise editorial work is the goal. Koleston's cool range is sharper and more predictable than Pure Perfection's." },
+    { "line": "Color Fresh", "when_this": "Choose Pure Perfection when permanent lift or full grey coverage is required. Color Fresh is a direct dye with no lift and no grey coverage.", "when_other": "Choose Color Fresh for zero-commitment direct deposit or for vivid brightening on pre-lightened hair. Color Fresh requires no developer and fades in washes." }
+  ],
+
+  "line_faqs": [
+    { "question": "Is Pure Perfection completely free of ammonia and PPD?", "answer": "Yes. Pure Perfection is formulated without ammonia, PPD, and PTD. It is one of the few permanent professional lines that removes all three of the most cited sensitizers. It does still contain other oxidative dye intermediates, so a patch test is still recommended before first use." },
+    { "question": "Does Pure Perfection lift hair as well as Koleston?", "answer": "Comparable lift at 20 to 30 vol. Pure Perfection is slightly gentler on the scalp and hair fiber, which means some stylists prefer Koleston for aggressive lift. For standard 1-2 level lift and grey coverage, Pure Perfection matches Koleston performance." },
+    { "question": "Can clients with PPD allergy use Pure Perfection?", "answer": "Usually yes, because the PPD and PTD are removed. But some clients with a documented PPD allergy have cross-reactivity to other dye intermediates, so a patch test 48 hours before application is still required. Do not skip the patch test even with a PPD-free line." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 line override. Replace with colorist-reviewed version before launch."
+}

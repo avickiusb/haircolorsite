@@ -1,0 +1,28 @@
+{
+  "line_slug": "color-charm-demi-permanent",
+  "line_name": "Color Charm Demi-Permanent",
+  "hero_commentary": "Color Charm Demi-Permanent is the DIY demi alternative to the more famous Color Charm Permanent Liquid. Same brand, different chemistry. Demi is zero-lift deposit only, mixed 1:2 with Color Charm Activating Lotion, and processes in 20 minutes. The result is a tone deposit without the aggressive lift of the permanent line.\n\nThe most important thing to understand about Color Charm Demi is the difference from the permanent line. Color Charm Permanent Liquid at 20 vol lifts as it deposits. Color Charm Demi at 20 vol (via the activating lotion) does not lift. The two lines look similar on the shelf and share some shade names, but they are not interchangeable. Clients who buy Color Charm T18 expecting the demi version are getting the permanent version. This is a frequent source of confusion in the DIY community.\n\nThe line's real strength is for refreshing faded permanent color or for pre-toning hair before a permanent application. A Color Charm Demi in 09N or 10N on top of a faded Level 9 blonde extends the client's color cycle by 4 to 6 weeks without full permanent chemistry. For DIY clients who color at home every 6 to 8 weeks, Color Charm Demi is the tool for the in-between refresh.\n\nGrey coverage from Color Charm Demi is limited. The line blends up to 30 percent grey visually, but does not cover resistant white hair. For clients with significant grey, Color Charm Permanent or AGEbeautiful is the correct tool. For clients with minimal grey who want a tone refresh, Color Charm Demi is the accessible option.",
+
+  "formula_culture": "Color Charm Demi is 1:2 with Color Charm Activating Lotion. This is not the same as developer. The Activating Lotion is a low-volume peroxide formulated specifically for the demi line. Using Color Charm Cream Developer instead of the Activating Lotion will produce incorrect results.\n\nProcessing time is 20 minutes. Do not extend past 25 minutes. The demi chemistry over-deposits if left too long, which reads flat or slightly darker than intended.\n\nApply on clean, damp hair. Wash first if there is buildup. Towel dry. Apply, process 20 minutes, rinse cool. Skip shampoo for the first 24 hours after application.\n\nFor tone refresh between permanent applications, use Color Charm Demi at 6 percent activating lotion (not the 20 volume). Lower volume means less deposit and a more subtle refresh. Higher volume pushes more deposit and behaves closer to a permanent, which defeats the point of using the demi line.",
+
+  "shade_family_notes": [
+    { "tone": "Naturals (N series at every level)", "notes": "The workhorse range. Refreshes existing natural color without lift. 04N, 06N, 08N are the standard refresh shades for clients between permanent applications." },
+    { "tone": "Blondes (8N, 9N, 10N)", "notes": "The DIY blonde refresh range. Applied on faded Level 9-10 blonde, extends color by 4-6 weeks. Does not lift, so only useful on hair already at or above the target level." },
+    { "tone": "Warm tones (W series, G series)", "notes": "Refreshes warmth on warm brunettes and warm blondes. Fades faster than permanent equivalents, which is the point if the client is still deciding whether they want warmth." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Color Charm Permanent Liquid", "when_this": "Choose Color Charm Demi when zero lift is required, when the hair is already at the target level, and when the client wants a shorter-term refresh or a first-time commitment test.", "when_other": "Choose Color Charm Permanent when the target requires lift or when the client needs permanent durability. Permanent covers grey better and lasts longer." },
+    { "line": "Shades EQ Gloss", "when_this": "Choose Color Charm Demi for DIY accessibility and retail pricing. The activating lotion system is easier for non-professional clients than the acidic Shades EQ Processing Solution.", "when_other": "Choose Shades EQ for salon results where the acidic finish and tonal precision matter. Shades EQ is more forgiving on porous hair and produces a shinier finish." }
+  ],
+
+  "line_faqs": [
+    { "question": "What is the difference between Color Charm Permanent and Color Charm Demi?", "answer": "Color Charm Permanent mixes 1:2 with Cream Developer and lifts as it deposits. Color Charm Demi mixes 1:2 with Activating Lotion and does not lift. The two lines share some shade names but are not interchangeable. Read the box carefully before applying." },
+    { "question": "How long does Color Charm Demi-Permanent last?", "answer": "Four to six weeks for typical clients. Fades faster than permanent because the demi chemistry does not fully penetrate the cuticle. Refresh every 4-6 weeks to maintain color." },
+    { "question": "Does Color Charm Demi cover grey hair?", "answer": "Partially. It blends up to about 30 percent grey visually but does not fully cover resistant white hair. For clients with significant grey, use Color Charm Permanent or AGEbeautiful." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 2 line override. Replace with colorist-reviewed version before launch."
+}
