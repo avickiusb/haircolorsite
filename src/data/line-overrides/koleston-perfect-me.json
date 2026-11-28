@@ -1,0 +1,29 @@
+{
+  "line_slug": "koleston-perfect-me",
+  "line_name": "Koleston Perfect ME+",
+  "hero_commentary": "Koleston Perfect ME+ is the salon workhorse that Wella built its professional reputation on. Every major European salon has used it at some point, and it dominates the US professional market alongside Redken and Schwarzkopf. The ME+ designation refers to the reduced free-radical chemistry, which lowers scalp irritation compared to older alkaline formulas without giving up pigment density.\n\nWhat makes Koleston different from most permanents is the balance of warmth and coolness across the tone grid. The /0 series (naturals) are dimensional and reliable for grey coverage. The /1 series (ash) is genuinely cool without being flat. This balance is what stylists reach for when they need a predictable result, not a dramatic one. If a client says I want a natural medium brown that actually covers my grey, Koleston 5/0 or 6/0 is the honest answer, and it usually outperforms premium lines in this specific use case.\n\nThe failure mode most stylists learn the hard way. Koleston is not a vivid line. If the client wants visible teal, magenta, or fire-engine red, Koleston will not produce it because the pigment density is calibrated for natural tones. Redken Chromatics and Pulp Riot FACTION8 exist for that need. Koleston's strength is natural and near-natural color at any level, plus grey coverage that does not look painted on.\n\nThe other thing worth knowing. Koleston's number system runs /0 Natural, /1 Ash, /2 Violet or Iridescent, /3 Gold, /4 Copper, /5 Mahogany, /6 Violet intensive, /7 Brown, /8 Pearl, /9 Cendre. This means the /8 and /9 families are cool, not warm, which trips up stylists trained on other systems where B equals Blue. In Koleston, 8 means Pearl (violet-grey), and 9 means Cendre (violet-silver). This is the single biggest source of conversion errors.",
+
+  "formula_culture": "Mixing is 1:1 with Welloxon Perfect Developer, but the developer volume is what determines the result. Ten volume deposits without lift. Twenty volume deposits with one level of lift. Thirty volume lifts two to three levels. Forty volume lifts three to four levels and is aggressive. For grey coverage at the natural level, use 20 vol. For lift-and-deposit, use 20 or 30 vol. Forty volume on scalp is rare and risky.\n\nProcessing time is 35 minutes for standard application, 45 minutes for maximum grey coverage. Do not shorten the time for convenience. Koleston's pigment needs the full window to fully deposit into resistant grey.\n\nApplication technique matters more with Koleston than with most lines. Because the formula is dense, it needs thin sections and careful saturation. Roots first for retouch, then pull through to ends for the last 10 minutes. Skipping the pull-through leaves roots darker than ends, which is the most common Koleston complaint from clients who switch between salons.",
+
+  "shade_family_notes": [
+    { "tone": "Naturals (/0 series)", "notes": "The most-used family in the line. Reads as dimensional natural color at every level, covers grey completely, and fades predictably. 5/0, 6/0, 7/0 are the workhorses for salon retouches." },
+    { "tone": "Ash (/1 series)", "notes": "Blue-based cool that neutralizes orange cleanly at Levels 4-7. Above Level 7, /1 turns grey-green on yellow, so use /8 (Pearl) or /9 (Cendre) for cool at high levels." },
+    { "tone": "Pearl (/8 series)", "notes": "Violet-grey cool at Levels 8-10. Reads as soft cool platinum, more forgiving than /9 on porous hair. Correct choice for cool blondes where /1 would go green." },
+    { "tone": "Cendre (/9 series)", "notes": "Violet-silver cool. The most aggressive cool in the line. Correct for icy platinum targets at Level 9-10. Can over-cool on highly porous hair, so strand test first." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Illumina Color", "when_this": "Choose Koleston for grey coverage and for mid-level naturals (4-7) where density and depth matter. Koleston handles resistant white hair better than Illumina.", "when_other": "Choose Illumina for premium cool blondes at Levels 8-10 where translucency and sheen matter more than coverage. Illumina's mica-based pigment produces a different finish that clients paying the premium expect." },
+    { "line": "Color Touch", "when_this": "Choose Koleston for lift or permanent deposit. Koleston is the correct tool when the target requires 1-2 levels of lift or when the client needs durable grey coverage.", "when_other": "Choose Color Touch for tone refresh on pre-lightened hair or for deposit-only demi work. Color Touch is gentler and fades faster, which is what most clients want for maintenance cycles." }
+  ],
+
+  "line_faqs": [
+    { "question": "What developer volume is standard for Koleston Perfect ME+?", "answer": "Twenty volume (6%) is standard for grey coverage and deposit-plus-one-level lift. Thirty volume for two to three levels of lift. Ten volume for deposit-only on pre-lightened hair. Forty volume is used only for high-lift blondes and is rarely the right answer on scalp." },
+    { "question": "What does ME+ mean in Koleston Perfect?", "answer": "ME+ is Wella's reduced free-radical chemistry, which lowers scalp irritation compared to standard alkaline permanent color. It does not change the lift or deposit behavior. The primary benefit is client comfort, especially on sensitive scalps." },
+    { "question": "Can Koleston Perfect be used as a toner?", "answer": "Yes, at 10 volume on pre-lightened hair. Koleston at 10 vol deposits without lifting, which makes it a valid permanent toner for Level 9-10 blondes. It is less commonly used this way than Shades EQ or Color Touch because the finish is denser, but it is technically correct." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 1 line override. Replace with colorist-reviewed version before launch."
+}

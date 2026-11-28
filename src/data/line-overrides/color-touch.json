@@ -1,0 +1,29 @@
+{
+  "line_slug": "color-touch",
+  "line_name": "Color Touch",
+  "hero_commentary": "Color Touch is Wella's demi-permanent line, and it sits in a specific niche between Color Charm Demi (the DIY demi) and Shades EQ (the acidic demi). Color Touch is alkaline rather than acidic, which means it opens the cuticle slightly to deposit. That produces a more durable deposit than Shades EQ but with a less glossy finish. For brunette redeposit, Color Touch is often the better choice because alkaline deposit reads richer on warm tones.\n\nThe line is mixed 1:2 with Color Touch Emulsion (1.9% or 4%). The 1.9% (6 vol) is the standard deposit. The 4% (13 vol) lifts slightly and is used for blending small percentages of grey. For most Color Touch applications, 6 vol is correct.\n\nThe biggest Color Touch advantage over Shades EQ. It covers small percentages of grey (up to 50%) without a separate permanent application. A client with 20% grey who wants a tone refresh can get 50%+ grey coverage from Color Touch at 4%. Shades EQ cannot do this. This makes Color Touch the correct tool for clients in the mostly-colored-hair-with-early-grey category.\n\nThe trade-off is that Color Touch is not as shiny as Shades EQ. If the client's primary goal is gloss and shine, Shades EQ wins. If the client's primary goal is dimensional deposit with grey coverage, Color Touch wins.",
+
+  "formula_culture": "Color Touch is 1:2 with Color Touch Emulsion. The 6 vol (1.9%) is the standard deposit for color refresh and zero lift. The 13 vol (4%) lifts slightly and covers up to 50% grey. Do not use standard peroxide. Only Color Touch Emulsion.\n\nProcessing time is 20 minutes without heat, or 15 minutes with heat. The 20-minute rule is the standard.\n\nPre-pigmenting is recommended when lifting down through more than two levels or when moving from light blonde to brunette. Color Touch alone cannot deposit enough warm pigment on highly porous hair to prevent the hollow or green result. A Color Touch shade with the correct underlying warmth usually works, but for extreme changes, pre-pigmenting is the honest recommendation.\n\nSectioning matters with Color Touch because the deposit is durable. Uneven application will show, especially at the root line. Match the section size to the hair density.",
+
+  "shade_family_notes": [
+    { "tone": "Naturals (N series)", "notes": "Reliable natural deposit with up to 50% grey coverage at 4% (13 vol). Reads as dimensional natural color at every level." },
+    { "tone": "Ash (A series)", "notes": "Cool deposit for warm brunettes. Less aggressive than Koleston's /1 series, which makes it better for clients who want subtle cool without going grey." },
+    { "tone": "Gold (G series)", "notes": "Warm deposit for sunlit blonde and honey brown targets. Reads natural at Levels 5-7 without drifting to brass." },
+    { "tone": "Mocha (M series)", "notes": "Cool brown for modern brunette targets. Fades slower than warm browns, reads dimensional rather than flat." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Shades EQ Gloss", "when_this": "Choose Color Touch when grey coverage is required (up to 50%) or when the deposit needs to be more durable. Color Touch is more forgiving on porous hair than Shades EQ.", "when_other": "Choose Shades EQ when the primary goal is shine and tonal precision on already-lightened hair. Shades EQ is glossier and does not cover grey." },
+    { "line": "Koleston Perfect ME+", "when_this": "Choose Color Touch for tone refresh and small grey percentages where you do not want permanent chemistry. Color Touch is gentler and fades faster.", "when_other": "Choose Koleston Perfect for 100% grey coverage, for permanent color, or when the target requires lift. Koleston handles resistant grey better than Color Touch." }
+  ],
+
+  "line_faqs": [
+    { "question": "What developer does Wella Color Touch use?", "answer": "Color Touch Emulsion only. The 1.9% (6 vol) is the standard deposit for zero lift. The 4% (13 vol) lifts slightly and covers up to 50% grey. Do not use standard peroxide." },
+    { "question": "Can Color Touch cover grey hair?", "answer": "Yes, up to 50% grey with the 4% (13 vol) emulsion. For 100% grey coverage or resistant white hair, use Koleston Perfect ME+ instead. Color Touch is not designed for full grey coverage." },
+    { "question": "How long does Color Touch last?", "answer": "Four to six weeks for typical clients, six to eight weeks for cool tones with proper maintenance. Color Touch fades more slowly than Shades EQ because the alkaline pH produces a more durable deposit." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 1 line override. Replace with colorist-reviewed version before launch."
+}

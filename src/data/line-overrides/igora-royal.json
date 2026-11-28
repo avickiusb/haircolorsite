@@ -1,0 +1,29 @@
+{
+  "line_slug": "igora-royal",
+  "line_name": "Igora Royal",
+  "hero_commentary": "Igora Royal is the European salon workhorse, and its specific character is dense pigment with an aggressively cool tone matrix. Where Koleston and Majirel calibrate toward natural warmth to ensure grey coverage, Igora Royal calibrates toward cool. The 1-series (ash), 3-series (matte green), and 8-series (red) are all distinctly cool or flat compared to equivalent shades in other brands.\n\nThe result. Igora Royal is the brand stylists reach for when a client wants cool or editorial, and the brand stylists avoid when the client wants natural warmth. This is not a subtle difference. A 7-1 in Igora Royal is meaningfully cooler than a 7/1 in Koleston. If a client is used to one and switches to the other, they will notice.\n\nThe other distinctive feature is the mixing ratio. 1:1 with Igora Royal Oil Developer. The oil developer is not interchangeable with standard peroxide. Using regular developer strips the conditioning agents and produces a drier result. Igora's Oil Developer is a defining part of the line's behavior.\n\nThe dash notation is what confuses stylists trained on other brands. 7-1 is Level 7 with tone 1 (ash). This is not the same as L'Oreal's dot notation (7.1) or Wella's slash (7/1), but the numbers mean the same thing. The confusion is that Schwarzkopf's tone numbers do not match other brands. Schwarzkopf 1 is ash, 2 is ash-gold, 3 is matte, 4 is beige, 5 is gold, 6 is chocolate, 7 is copper, 8 is red, 9 is violet, 0 is natural. Worth memorizing before any conversion.",
+
+  "formula_culture": "Mix 1:1 with Igora Royal Oil Developer. Standard lift uses 6% (20 vol), higher lift uses 9% (30 vol), aggressive lift uses 12% (40 vol). The Oil Developer is mandatory. Do not substitute.\n\nProcessing time is 35 minutes for standard application, 45 minutes for maximum grey coverage. Igora's pigment is dense and needs the full window.\n\nThe most common Igora Royal mistake. Applying cool shades on already-warm hair without pre-pigmenting. If the client's starting hair reads warm at the target level, the cool Igora shade will over-cool and read grey or flat. Pre-tone with a warm filler or use a less aggressive cool shade (2-0 or 4-0 instead of 1-0).\n\nDo not skip the strand test on cool shades. Igora's cool pigments grab aggressively, especially the 1-series and 3-series. A strand test will tell you whether you need to dilute the cool with a natural shade before applying.",
+
+  "shade_family_notes": [
+    { "tone": "Naturals (0 series)", "notes": "Dimensional natural deposit with strong grey coverage. 5-0, 6-0, 7-0 are the workhorses. Reads warmer than Koleston's natural equivalents." },
+    { "tone": "Ash (1 series)", "notes": "Blue-based cool. Fiercely cool compared to Koleston and L'Oreal. Works cleanly at Levels 5-7 but turns grey-green on yellow at Level 8+. Reserve for warm-hair cool correction." },
+    { "tone": "Matte (3 series)", "notes": "Green-based matte. The most aggressive cool in the line, used for extreme brass correction and for editorial matte targets. Rarely the right choice on natural client hair." },
+    { "tone": "Beige (4 series)", "notes": "Warm but balanced. 8-4 and 9-4 are the sunlit-blonde sweet spot. Reads natural, flatters warm undertones." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Igora Vibrance", "when_this": "Choose Igora Royal for permanent lift, grey coverage, or when the target requires 1-3 levels of lift. Royal handles all three. Vibrance handles none.", "when_other": "Choose Igora Vibrance for demi-permanent tone refresh on pre-lightened hair. Vibrance is gentler, fades faster, and covers less grey. Correct for maintenance cycles." },
+    { "line": "Koleston Perfect ME+", "when_this": "Choose Igora Royal when the client wants cool or editorial and when you need the most aggressive cool tones in the professional market. Igora's 1-series is cooler than Koleston's.", "when_other": "Choose Koleston for warm naturals and for precise mid-level neutrals. Koleston's /0 series is warmer and covers resistant grey better than Igora's 0-series." }
+  ],
+
+  "line_faqs": [
+    { "question": "What developer volume does Igora Royal use?", "answer": "6% (20 vol) for standard lift and grey coverage, 9% (30 vol) for two to three levels of lift, 12% (40 vol) for high lift. Always with Igora Royal Oil Developer, not standard peroxide." },
+    { "question": "Why does Igora Royal use dashes instead of dots or slashes?", "answer": "The dash notation is Schwarzkopf's historical convention. 7-1 means Level 7, tone 1 (ash). The numbers are the same as dot or slash notation from other brands. Only the separator differs." },
+    { "question": "Is Igora Royal better for cool tones than Koleston?", "answer": "Yes, definitively. Igora Royal's 1-series and 3-series are noticeably cooler and flatter than Koleston's equivalent ash tones. If the client wants an editorial cool or a strongly cool brunette, Igora is the correct tool. If the client wants balanced or warm naturals, Koleston is better." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 1 line override. Replace with colorist-reviewed version before launch."
+}

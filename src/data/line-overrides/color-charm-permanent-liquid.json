@@ -1,0 +1,29 @@
+{
+  "line_slug": "color-charm-permanent-liquid",
+  "line_name": "Color Charm Permanent Liquid",
+  "hero_commentary": "Color Charm Permanent Liquid is the DIY toner line that drove most of the brass-fix conversation online in the last five years. T18 Lightest Ash Blonde alone accounts for the majority of Color Charm searches, and the phrasing people use online shows how the DIY market treats this one shade as the answer to any brass problem.\n\nThe reality is more complicated. Color Charm is a permanent liquid, mixed 1:2 with 20 volume cream developer. It is not a demi-permanent toner. That means it lifts as well as deposits. On hair that has already been pre-lightened to Level 9 or 10, Color Charm deposits a strong cool tone without lifting further. On hair that is still at Level 7 or 8, Color Charm will lift one level and deposit tone in the same application, which is why some DIY results look slightly lighter than the starting hair.\n\nThe other trap. Color Charm is not formulated to lift orange. T18 is violet-based, which cancels yellow. If the underlying pigment is orange at Level 6 or 7, T18 will not neutralize it. The result reads warm-dull or muddy. This is why the T18 did not fix my orange hair complaints exist. The shade is correct for its target, but the target is Level 9-10, not Level 7-8. Blue-based toners handle orange. T18 handles yellow.\n\nFor salon-quality results at DIY pricing, Color Charm is genuinely excellent on the right base. On the wrong base, no toner in the line will save it. The clients who get consistent results with Color Charm are the ones who have already lifted the hair to the correct level before toning.",
+
+  "formula_culture": "Two rules matter more than any mixing ratio. The first: use the correct developer volume for the target. Twenty volume is standard for deposit and one level of lift. Thirty volume lifts two to three levels but also pushes the tone warmer. Forty volume is aggressive and rarely needed for toner work. For most Color Charm toner applications, 20 vol is correct.\n\nThe second: Color Charm is a liquid, not a cream. It will drip. Apply to clean, damp hair and section thinly. A drop cloth or towel under the application area is not optional. The most common application errors come from applying to dry hair, which makes pigment grab unevenly, or from over-mixing, which wastes product because liquid left sitting for more than an hour loses activation.\n\nOne under-appreciated technique. Color Charm T-series toners can be mixed with each other. A 1:1 T18 and T14 mix produces a moderate cool blonde that holds longer than pure T18 and reads less aggressive. Most Wella-trained stylists mix toners this way for their own clients.",
+
+  "shade_family_notes": [
+    { "tone": "Ash (T10 to T28)", "notes": "The most-searched subfamily. T18 for yellow, T14 for lighter cool correction, T10 and T28 for pale neutral to platinum targets. All T-series shades are intended for pre-lightened hair at Level 9-10. On Level 7-8 starting hair, T-series toners grab the underlying orange and read muddy." },
+    { "tone": "Blonde (N and G families at Levels 8-10)", "notes": "Color Charm warm blondes at Levels 8-10 read sunlit and natural on pre-lightened hair. These are the workhorse shades for clients who want a natural blonde without paying salon pricing." },
+    { "tone": "Brunette (N and W families at Levels 4-6)", "notes": "Less well-known than the toner range but genuinely usable. Color Charm brunettes cover grey at 1:2 with 20 vol and read natural rather than warm. Good for DIY clients comfortable with their formula and mixing." },
+    { "tone": "Lift shades (8A, 9A with 30-40 vol)", "notes": "Lift-capable Color Charm shades exist but are less forgiving than salon permanents. For two to three levels of lift, expect warmth exposure that needs tone correction." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Color Charm Demi-Permanent", "when_this": "Choose Color Charm Permanent when the target needs one level of lift or when the base has not been pre-lightened to the target level. Permanent can lift and deposit in one application.", "when_other": "Choose Color Charm Demi when the hair is already pre-lightened to the target level and only needs tone deposit. Demi is gentler, fades faster, and is the correct tool for refresh cycles." },
+    { "line": "Color Touch", "when_this": "Choose Color Charm Permanent for DIY pricing, retail accessibility, and clients comfortable with self-application.", "when_other": "Choose Color Touch for salon application where the demi-permanent finish and slower fade pattern are the goal. Color Touch is one of the most forgiving demis for brunette redeposit." }
+  ],
+
+  "line_faqs": [
+    { "question": "What developer volume does Color Charm use?", "answer": "Twenty volume for standard deposit, thirty volume for one to two levels of lift, forty volume rarely. For T-series toners on already-lightened hair, 20 vol is correct. For lift-capable shades on natural hair, 20 or 30 vol depending on starting level." },
+    { "question": "Is Wella T18 the same as Wella Color Charm T18?", "answer": "Yes. T18 is one shade within the Color Charm Permanent Liquid line. There is no separate Wella T18 product. The full product name is Wella Color Charm Permanent Liquid Hair Toner in shade T18 Lightest Ash Blonde." },
+    { "question": "Can I mix Wella Color Charm toners together?", "answer": "Yes. Mixing 1:1 or 1:2 ratios between T-series shades is common practice. T18 and T14 together produce a moderate cool blonde that holds longer than pure T18. This is the technique most Wella-trained stylists use." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 1 line override. Replace with colorist-reviewed version before launch."
+}

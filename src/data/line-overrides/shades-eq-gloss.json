@@ -1,0 +1,29 @@
+{
+  "line_slug": "shades-eq-gloss",
+  "line_name": "Shades EQ Gloss",
+  "hero_commentary": "Shades EQ Gloss is the most-searched professional toner line in North America, and it earned that position through a single quality that no other toner matches. It leaves the hair shinier than before it was toned. The mechanism is the acid pH. Shades EQ is acidic, which closes the cuticle while depositing color. Standard alkaline toners open the cuticle to deposit and leave it slightly rougher. Shades EQ does the opposite.\n\nThe trade-off is that Shades EQ cannot lift. It is a demi-permanent, zero lift, deposit only. On hair that is already at the target level, this is perfect. On hair that needs to lift, Shades EQ is the wrong tool. Most Shades EQ complaints come from clients who expected lift from a line that is specifically not designed to deliver it.\n\nThe line's biggest application mistake is over-deposit on porous hair. Because the acidic formula grabs pigment aggressively, Level 9-10 hair that has been bleached can absorb the toner within 10 minutes and read two or three shades darker than intended. The correct processing time on Level 10 hair is often 10-15 minutes, not 20. Strand test before full application, especially on hair that has been previously toned or treated.\n\nThe line's strength is the sheer range of tonal precision. Over 100 shades across every tone family at Levels 1-10, plus processing solutions that control deposit strength. The most-searched shades (09V, 06T, 07CB, 09P) are the ones that solve specific problems, not the ones that match the client's current level exactly. 06T Iron, for example, is a titanium that reads as mushroom brown on Level 6 hair. It is not the level 6 natural. It is the cool editorial target that happens to sit at level 6.",
+
+  "formula_culture": "Shades EQ is always mixed 1:1 with Shades EQ Processing Solution. Do not use standard peroxide. The processing solution is the acidic component that makes the whole system work. Using regular developer will over-deposit and can damage the cuticle.\n\nProcessing time is 20 minutes for standard applications, 10-15 minutes for Level 10 hair or for clients with over-porous hair. The toner grabs faster on porous hair, and the visible deposit continues developing as long as the toner is on. Strand test every new formula.\n\nMixing Shades EQ shades with Clear (000) softens the deposit and produces pastel results. A 1:1 ratio of shade to Clear produces a 50 percent intensity version. This is the standard technique for clients who want very soft tones or for refreshing a faded toner without over-depositing.\n\nApply on clean, damp hair. Wash first if the hair has product buildup. Skip conditioner before application. Towel dry to damp, apply, and process 20 minutes. Rinse cool. No shampoo after.",
+
+  "shade_family_notes": [
+    { "tone": "Neutrals (N series)", "notes": "The base deposit shades. 09N, 06N, 04N are the workhorses for grey coverage or for refreshing natural color. Read clean and dimensional without lifting." },
+    { "tone": "Violets (V series)", "notes": "The yellow-cancelling family. 09V Platinum Ice is the benchmark. Apply at 10-15 minutes on Level 10 hair to avoid grey or purple over-deposit." },
+    { "tone": "Titaniums (T series)", "notes": "The metallic cool family. 06T Iron produces the most-requested mushroom brown at Level 6. Reads as visible cool metallic, not as corrective ash." },
+    { "tone": "Coppers and Reds (C, CB, R series)", "notes": "The warm deposit family. 07CB Spicestone is the muted copper that balances warm and cool. 07C is the brighter, purer copper. Both fade predictably into warm brown." }
+  ],
+
+  "vs_sibling_line": [
+    { "line": "Chromatics", "when_this": "Choose Shades EQ for toning, glossing, or any zero-lift deposit on already-lightened hair. The acidic finish and the tonal precision are unmatched.", "when_other": "Choose Chromatics for permanent lift and grey coverage. Chromatics lifts and deposits. Shades EQ deposits only. For clients going lighter, Chromatics is the correct tool." },
+    { "line": "Color Gels Lacquers", "when_this": "Choose Shades EQ for the acidic finish and the wide tonal range. Shades EQ is gentler and leaves a shinier result than Color Gels Lacquers.", "when_other": "Choose Color Gels Lacquers for permanent root retouch where the liquid gel stays exactly in place. Color Gels is faster to apply and stays on vertical sections better than Shades EQ." }
+  ],
+
+  "line_faqs": [
+    { "question": "What developer do I use with Shades EQ?", "answer": "Only Redken Shades EQ Processing Solution. Do not substitute standard peroxide. The Processing Solution is the acidic component that makes Shades EQ acidic. It is mixed 1:1 with the color." },
+    { "question": "Can Shades EQ lift hair?", "answer": "No. Shades EQ is a demi-permanent, zero lift. It deposits tone and adds shine but does not lighten. For lift, use Chromatics or a permanent line. If hair needs to go lighter, lift first with bleach or permanent, then tone with Shades EQ." },
+    { "question": "What is the difference between 09V and 09P in Shades EQ?", "answer": "09V is Platinum Ice, a pure violet that cancels yellow cleanly. 09P is Platinum Pearl, a violet-grey that reads softer and more metallic. 09V is the sharper cool target. 09P is the more dimensional, softer cool." }
+  ],
+
+  "last_verified": null,
+  "verified_by": null,
+  "notes_for_author": "Batch 1 line override. Replace with colorist-reviewed version before launch."
+}
