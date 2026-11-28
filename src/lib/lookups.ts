@@ -256,3 +256,37 @@ export const familyOverridesCount = _familyOverridesBySlug.size;
 export function getFamilyOverride(familySlug: string): any | null {
   return _familyOverridesBySlug.get(familySlug) || null;
 }
+
+// ---------------------------------------------------------------------------
+// Line overrides — hand-authored content per product line.
+// Drop a JSON file into src/data/line-overrides/{slug}.json with "line_slug".
+// ---------------------------------------------------------------------------
+const _lineOverridesBySlug: Map<string, any> = (() => {
+  const candidates = [
+    join(process.cwd(), 'src', 'data', 'line-overrides'),
+    join(process.cwd(), 'site', 'src', 'data', 'line-overrides'),
+  ];
+  const dir = candidates.find(d => existsSync(d));
+  if (!dir) return new Map();
+  const map = new Map<string, any>();
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json') || file.startsWith('_')) continue;
+    try {
+      const raw = readFileSync(join(dir, file), 'utf-8');
+      const data = JSON.parse(raw);
+      if (data && data.line_slug) map.set(data.line_slug, data);
+    } catch (e) {
+      console.warn(`[line-overrides] Skipped invalid file: ${file}`);
+    }
+  }
+  if (map.size > 0) {
+    console.log(`[line-overrides] Loaded ${map.size} line override${map.size === 1 ? '' : 's'}`);
+  }
+  return map;
+})();
+
+export const lineOverridesBySlug = _lineOverridesBySlug;
+export const lineOverridesCount = _lineOverridesBySlug.size;
+export function getLineOverride(lineSlug: string): any | null {
+  return _lineOverridesBySlug.get(lineSlug) || null;
+}

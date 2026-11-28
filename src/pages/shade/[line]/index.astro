@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import { lineTitle } from '../../../lib/seo';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
-import { shades, brands, slugify, getShadesByLine } from '../../../lib/lookups';
+import { shades, brands, slugify, getShadesByLine, getLineOverride } from '../../../lib/lookups';
 import { conversions, shadeMap } from '../../../lib/lookups';
 import { levelName, formulaShort } from '../../../lib/format';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
@@ -21,6 +21,7 @@ export function getStaticPaths() {
 }
 
 const { lineSlug } = Astro.props;
+const override = getLineOverride(lineSlug);
 const lineShades = getShadesByLine(lineSlug);
 const first = lineShades[0];
 const line = brands.find((b: any) => b.product_line === first.product_line) || {};
@@ -67,12 +68,16 @@ const crumbs = [
   { name: first.product_line },
 ];
 
-const faqs = [
+const generatedFaqs = [
   { question: `What is ${first.product_line}?`, answer: `${first.product_line} is a ${line.formula_type || 'hair color'} line from ${brandName}. It contains ${lineShades.length} shades spanning Levels ${levelMin} through ${levelMax}. ${line.default_mixing_ratio ? 'Mix ' + line.default_mixing_ratio + ' with ' + (line.recommended_developer || 'developer') + '.' : 'It is ready to use.'}` },
   { question: `Does ${first.product_line} lighten hair?`, answer: line.formula_family === 'demi' ? `No. ${first.product_line} is a demi-permanent formula — zero lift, deposit only. It tones and adds gloss.` : line.formula_family === 'semi' ? `No. ${first.product_line} is a semi-permanent direct dye — deposit only. Apply over pre-lightened hair.` : `Yes. ${first.product_line} is permanent and can lift 1-4 levels depending on developer volume.` },
   { question: `What is the developer for ${first.product_line}?`, answer: line.recommended_developer ? `${first.product_line} requires ${line.recommended_developer} at a ${line.default_mixing_ratio || '1:1'} mixing ratio. Using a different developer alters lift and deposit behaviour.` : `${first.product_line} is a direct dye and requires no developer.` },
   { question: `How many ${first.product_line} shades are there?`, answer: `${first.product_line} includes ${lineShades.length} shades in our database, spanning Levels ${levelMin} (${levelName(levelMin).replace(/^Level \d+ — /, '')}) through Level ${levelMax} (${levelName(levelMax).replace(/^Level \d+ — /, '')}).` },
 ];
+
+const faqs = (override?.line_faqs && override.line_faqs.length)
+  ? [...override.line_faqs, ...generatedFaqs.slice(0, 2)]
+  : generatedFaqs;
 
 const schema = [
   collectionPageSchema(first.product_line, `${lineShades.length} shades from ${brandName} ${first.product_line}`, canon, lineShades.length),
@@ -122,6 +127,17 @@ const schema = [
         <p>{first.product_line} is a {line.formula_type || 'hair color'} line from {brandName}, containing {lineShades.length} shades across Levels {levelMin}-{levelMax}. {line.default_mixing_ratio ? 'Mix ' + line.default_mixing_ratio + ' with ' + (line.recommended_developer || 'the matching developer') + '.' : 'It is ready to use with no developer.'} {line.formula_family === 'demi' ? 'It deposits colour and tone but does not lift, so it is a toner for already-lightened hair — not a bleach replacement.' : line.formula_family === 'semi' ? 'It is a direct dye that deposits only, best applied over pre-lightened hair for vivid results.' : 'It lifts and deposits, so it can lighten natural hair by 1-4 levels depending on developer strength.'}</p>
       </div>
     </section>
+
+    {override?.hero_commentary ? (
+      <section>
+        <div style="max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--line);">
+          <h2 style="font-size: 20px; margin-bottom: 12px;">About {first.product_line}</h2>
+          {override.hero_commentary.split('\n\n').map((para: string) => (
+            <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); margin: 14px 0 0;">{para}</p>
+          ))}
+        </div>
+      </section>
+    ) : null}
 
     <section>
       <div class="section-head">
@@ -206,8 +222,20 @@ const schema = [
     
       </section>
 
-      <div class="wrap">
+      {override?.formula_culture ? (
+        <section>
+          <div class="wrap">
+            <div style="max-width: 72ch; padding: 28px 0;">
+              <h2 style="font-size: 20px; margin-bottom: 12px;">Formula culture for {first.product_line}</h2>
+              {override.formula_culture.split('\n\n').map((para: string) => (
+                <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); margin: 14px 0 0;">{para}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
+      <div class="wrap">
 
     <section>
       <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center;">
@@ -238,6 +266,23 @@ const schema = [
       </div>
     </section>
 
+    {override?.shade_family_notes && override.shade_family_notes.length > 0 ? (
+      <section>
+        <div style="max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--line);">
+          <h2 style="font-size: 20px; margin-bottom: 12px;">Shades within {first.product_line}</h2>
+          <p style="font-size: 15px; color: var(--ink2); margin: 0 0 24px;">How each tone family behaves specifically in this line.</p>
+          <div style="display: flex; flex-direction: column; gap: 28px;">
+            {override.shade_family_notes.map((n: any) => (
+              <div>
+                <h3 style="font-family: var(--font-display); font-size: 17px; font-weight: 700; margin: 0 0 8px; color: var(--ink);">{n.tone}</h3>
+                <p style="margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{n.notes}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ) : null}
+
     <section>
       <div class="section-head">
         <h2>Convert this line to another</h2>
@@ -260,6 +305,31 @@ const schema = [
         }).filter(Boolean)}
       </div>
     </section>
+
+    {override?.vs_sibling_line && override.vs_sibling_line.length > 0 ? (
+      <section>
+        <div style="max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--line);">
+          <h2 style="font-size: 20px; margin-bottom: 20px;">{first.product_line} vs sibling lines</h2>
+          <div style="display: flex; flex-direction: column; gap: 32px;">
+            {override.vs_sibling_line.map((v: any) => (
+              <div>
+                <h3 style="font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 0 0 12px; color: var(--ink);">{first.product_line} vs {v.line}</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                  <div>
+                    <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 6px;">Choose {first.product_line}</div>
+                    <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink2);">{v.when_this}</p>
+                  </div>
+                  <div style="padding-left: 32px; border-left: 1px solid var(--line);">
+                    <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sig); margin-bottom: 6px;">Choose {v.line}</div>
+                    <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink2);">{v.when_other}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ) : null}
 
     <section class="faq">
       <h2>{first.product_line} questions</h2>
