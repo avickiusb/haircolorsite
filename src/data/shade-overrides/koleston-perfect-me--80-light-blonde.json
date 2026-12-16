@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_58bf2c1884",
+    "hero_commentary":  "8/0 is the natural blonde reference of the Koleston Perfect palette — a Level 8 light blonde with no dominant reflect, formulated in Wella\u0027s Pure Naturals family for \u0027truly authentic, pure balanced colour results with natural depth and shine.\u0027 Where 8/1 adds ash and 8/3 adds gold, 8/0 replicates the client\u0027s natural Level 8 blonde with better coverage and shine than their hair has ever had. It\u0027s the recommended baseline for first-time blonde clients at Level 8, and it\u0027s the standard mixing base for dimensional blonde work — 8/0 plus a small percentage of 8/1 for cool or 8/3 for warm.\n\nThe most common conversion trap is using 8/0 interchangeably with 8/1 in formulas — they are not the same. 8/1\u0027s ash reflect actively neutralizes warmth and reads visibly cooler; 8/0 reads neutral because it has no reflect to fight or add. On a client whose natural warmth shows through, 8/0 reads neutral warm (their natural tone), while 8/1 reads neutralized cool (the ash is actively working). For clients who want their own tone back with better coverage, 8/0 is the choice. For clients who want visible cool, 8/1 is the choice. Wella\u0027s own documentation lists 8/0 with up to 100% grey coverage and up to 3 levels of lift — but professional consensus for this shade favors 20 vol (1 level of lift) to keep the neutral base predictable.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts Koleston Perfect ME+ 8/0 + Welloxon Perfect 6% (20 vol) at 1:1 ratio. Apply to dry hair, process 30-40 minutes without heat (15-20 minutes with heat). Standard grey coverage time for Level 8.",
+                           "full_grey":  "Same 1:1 with 20 vol, process the full 40 minutes and check at 25-30 minutes for full coverage on resistant white. Koleston 8/0 with 20 vol provides up to 100% grey coverage.",
+                           "lower_lift":  "On already-colored hair at Level 8 (deposit only), use Welloxon Perfect 3% (10 vol) — 1:1 ratio stays the same, process 20-30 minutes for gloss-level deposit without lift.",
+                           "notes":  "Wella officially permits 9% (30 vol) for up to 2 levels of lift on Koleston Perfect, but professional consensus favors 20 vol for 8/0 to keep the neutral base predictable. For lift beyond Level 8, use 9/0 or 10/0 with higher developer."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "8/1",
+                          "when_this":  "Use 8/0 when the target is pure neutral Level 8 — the safest choice for natural Level 8 blonde clients who want to match their tone, blend grey without visible shift, or establish a baseline before future color work.",
+                          "when_other":  "Use 8/1 when the target is cool Level 8 — the ash reflect actively neutralizes warmth and reads visibly cooler than natural hair."
+                      },
+    "application_notes":  [
+                              "Grey coverage: up to 100% with 20 vol at 30-40 minutes. Full 40 minutes for clients with 50%+ grey.",
+                              "Lift: 1 level with 20 vol on virgin, 0 levels on already-colored hair. For lift beyond Level 8, use 9/0 or 10/0.",
+                              "Fade: typically 5-6 weeks (industry estimate — Wella does not publish a specific fade window). Neutral tones fade evenly.",
+                              "8/0 is the standard mixing base at Level 8 — pair with 8/1 (ash) at 75/25 for subtle cool, 8/3 (gold) at 75/25 for warm, or 8/34 (gold copper) at 90/10 for dimensional warmth.",
+                              "Not recommended for clients seeking visible cool — 8/0 is neutral, not ash. Use 8/1 for active cool correction."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is 8/0 Koleston Perfect?",
+                           "a":  "8/0 is a Level 8 neutral — light blonde. Level 8 sits between very light blonde (Level 9) and medium blonde (Level 7). The /0 suffix indicates pure neutral — no dominant warm or cool reflect. It\u0027s designed to mimic the natural blonde tone at that level."
+                       },
+                       {
+                           "q":  "Does 8/0 cover grey hair?",
+                           "a":  "Yes — up to 100% grey coverage with 20 vol at 30-40 minutes. 8/0\u0027s neutral base blends white hair most naturally without a visible cool or warm cast."
+                       },
+                       {
+                           "q":  "Is 8/0 the same as 8/1?",
+                           "a":  "No. 8/0 is pure neutral — mimics natural blonde with no visible reflect. 8/1 is ash — active cool reflect that neutralizes warmth. Use 8/0 for natural match, 8/1 for visible cool."
+                       },
+                       {
+                           "q":  "What is the difference between 8/0 and 8/00?",
+                           "a":  "8/0 is pure neutral at Level 8. 8/00 is \u0027intense natural\u0027 — the same Level 8 neutral but with extra grey coverage pigment. 8/00 is the choice for clients with 70%+ grey who need maximum opacity; 8/0 handles 50% or less more gracefully."
+                       },
+                       {
+                           "q":  "How does 8/0 compare to Redken Shades EQ 08N?",
+                           "a":  "Same level, different chemistry. Koleston 8/0 is permanent — it lifts and deposits with 100% grey coverage. Shades EQ 08N is demi-permanent — deposit only, zero lift, partial grey coverage. For grey coverage or lift, Koleston 8/0 is right. For tonal refresh, Shades EQ 08N is right."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Wella Koleston Perfect official usage guide",
+    "difficulty":  "beginner"
+}

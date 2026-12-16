@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { shades, brands } from '../../lib/lookups';
-import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 import validPairsData from '../../data/valid-pairs.json';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
@@ -56,19 +56,32 @@ const totalPairs = (validPairsData as any[]).length;
 const totalMatches = (validPairsData as any[]).reduce((s: number, p: any) => s + p.total, 0);
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Converter' }];
+
+const faqs = [
+  { question: 'How do you convert a hair color formula between brands?', answer: 'To convert between brands, match three things: the Level (1-10 depth), the Tone (the letter or secondary number), and the Formula Type (permanent vs. demi-permanent). For example, a Level 7 Ash in Wella (7/1) matches a Level 7 Ash in Redken (07A), but the mixing ratios and processing times will differ.' },
+  { question: 'Can I use the same developer volume across all brands?', answer: 'No. Developer volume controls lift. Some brands like Redken Shades EQ are acidic and zero-lift, requiring a specific processing solution. Permanent lines like Wella Koleston use standard 10, 20, 30, or 40 Vol developers. Always check the destination brand\'s instructions.' },
+  { question: 'Why does a perfect match look different on the hair?', answer: 'A "match" means the swatches align in level and tone. However, the final result depends on the underlying pigment exposed by your hair, the developer used, and the porosity of your hair. A perfect 1-to-1 shade match might still require formula adjustments.' },
+  { question: 'What is the difference between a demi-permanent and permanent conversion?', answer: 'A demi-permanent color (like Shades EQ) deposits tone without lifting. A permanent color lifts and deposits. You cannot directly convert a permanent formula to a demi-permanent formula without pre-lightening the hair first to the correct level.' }
+];
+
 const schema = [
   collectionPageSchema('Brand-to-Brand Hair Color Converter', `${totalPairs} verified conversion charts across ${allLines.length} product lines.`, canon, totalPairs),
   breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Converter', href: canon }]),
+  faqSchema(faqs)
 ];
 ---
+
 <Base title={`Brand-to-Brand Converter — ${totalPairs} Verified Charts`} description={`Cross-reference every shade between ${allLines.length} product lines. ${totalPairs} conversion charts covering ${totalMatches} matched pairs. Search by line or brand.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
+    <!-- HERO -->
     <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
       <div class="eyebrow">Converter · {allLines.length} source lines · {totalPairs} charts</div>
-      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Brand-to-brand converter</h1>
-      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every cross-reference in our database — {totalPairs} verified charts across {totalMatches} matched shade pairs. Click any line below to see all its destinations.</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 20px 0;">Brand-to-brand converter</h1>
+      <p class="lead" style="max-width: 72ch; margin-bottom: 24px; font-size: 18px; line-height: 1.7; color: var(--ink2);">
+        Every cross-reference in our database — {totalPairs} verified charts across {totalMatches} matched shade pairs. Click any line below to see all its destinations.
+      </p>
 
       <div class="category-strip">
         <a href="/shades/" class="category-pill">
@@ -88,32 +101,33 @@ const schema = [
         </a>
       </div>
     </section>
-      <AdSlot id="convert-index-top" />
+    
+    <AdSlot id="convert-index-top" />
 
-
+    <!-- FEATURED CONVERSIONS -->
     {featured.length > 0 && (
-      <section style="padding-top: 32px !important;">
+      <section style="padding-top: 48px !important;">
         <div class="section-head">
-          <h2>Featured conversions</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Featured conversions</h2>
           <span class="tag">Highest match count</span>
         </div>
-        <div class="convert-featured">
+        <div class="convert-featured-grid">
           {featured.map((p: any) => (
             <a href={p.url} class="convert-featured-card">
-              <div class="pair">
-                <div>
-                  <div class="swatch-block" style={`background: linear-gradient(135deg, ${p.fromShade.swatch_hex_primary} 0%, ${p.fromShade.swatch_hex_highlight} 100%);`}></div>
-                  <div class="meta-block">
-                    <div class="code">{p.fromShade.shade_code}</div>
-                    <div class="brand">{p.fromShade.product_line}</div>
+              <div class="convert-pair">
+                <div class="convert-side">
+                  <div class="hair-texture" style={`--a: ${p.fromShade.swatch_hex_primary}; --b: ${p.fromShade.swatch_hex_highlight || p.fromShade.swatch_hex_primary}; aspect-ratio: 4/5; border-radius: 8px;`}></div>
+                  <div class="convert-meta">
+                    <div class="convert-code">{p.fromShade.shade_code}</div>
+                    <div class="convert-brand">{p.fromShade.product_line}</div>
                   </div>
                 </div>
-                <div class="arrow">&rarr;</div>
-                <div>
-                  <div class="swatch-block" style={`background: linear-gradient(135deg, ${p.toShade.swatch_hex_primary} 0%, ${p.toShade.swatch_hex_highlight} 100%);`}></div>
-                  <div class="meta-block">
-                    <div class="code">{p.toShade.shade_code}</div>
-                    <div class="brand">{p.toShade.product_line}</div>
+                <div class="convert-arrow">&rarr;</div>
+                <div class="convert-side">
+                  <div class="hair-texture" style={`--a: ${p.toShade.swatch_hex_primary}; --b: ${p.toShade.swatch_hex_highlight || p.toShade.swatch_hex_primary}; aspect-ratio: 4/5; border-radius: 8px;`}></div>
+                  <div class="convert-meta">
+                    <div class="convert-code">{p.toShade.shade_code}</div>
+                    <div class="convert-brand">{p.toShade.product_line}</div>
                   </div>
                 </div>
               </div>
@@ -126,14 +140,15 @@ const schema = [
       </section>
     )}
 
-    <section>
+    <!-- DIRECTORY -->
+    <section style="margin-top: 48px;">
       <div class="section-head">
-        <h2>All {allLines.length} source lines</h2>
+        <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">All {allLines.length} source lines</h2>
         <span class="tag">{totalPairs} charts · {totalMatches} matches</span>
       </div>
-      <div class="line-search-bar">
-        <input type="text" id="conv-filter" placeholder="Filter by brand or line (e.g. Wella, Shades EQ)" aria-label="Filter source lines" />
-        <span class="count" id="conv-count" style="font-family: var(--font-mono); font-size: 12px; color: var(--mute);">Showing {allLines.length} of {allLines.length}</span>
+      <div class="shade-search-bar" style="margin-bottom: 32px;">
+        <input type="text" id="conv-filter" placeholder="Filter by brand or line (e.g. Wella, Shades EQ)" aria-label="Filter source lines" style="max-width: 400px;" />
+        <span class="count" id="conv-count" style="font-family: var(--font-mono); font-size: 13px; color: var(--mute); margin-left: 16px;">Showing {allLines.length} of {allLines.length}</span>
       </div>
       <div id="conv-groups">
         {brandGroups.map((group: any) => (
@@ -165,11 +180,65 @@ const schema = [
       </div>
     </section>
 
-    <section style="padding-top: 0 !important;">
-      <div class="answer-block">
-        <h2>What is a brand-to-brand conversion chart?</h2>
-        <p>A conversion chart lists every shade in one product line next to its closest match in another line. We score each pair for level (within ±0.5), tone alignment, and formula type. Wella 7/1 matches L'Oréal 7.1, Schwarzkopf 7-1, and Matrix 7A — but their mixing ratios and developer requirements differ. Only charts with at least 3 verified matches are shown here; thin or zero-match pairs are excluded.</p>
+    <!-- EXTENSIVE SEO/AEO CONTENT -->
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px;">
+      <div style="max-width: 800px; margin-bottom: 48px;">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Master Guide</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 24px 0; line-height: 1.2;">
+          How to Convert Hair Color Between Brands
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin-bottom: 24px;">
+          Every professional colorist eventually faces the same challenge: a client brings in a formula from one brand, but the salon only stocks another. Converting a formula isn't as simple as matching the numbers on the box. It requires understanding the three pillars of color matching.
+        </p>
       </div>
+
+      <div class="expert-grid">
+        <div class="expert-block">
+          <h3 class="expert-title">Pillar 1: The Level (Depth)</h3>
+          <p>The number in a shade code indicates the level of depth, from 1 (black) to 10 (lightest blonde). This is the most important part of the conversion. A Level 6 in one brand is roughly the same lightness as a Level 6 in another.</p>
+          <p><strong>The exception:</strong> "Booster" or "High-lift" lines (like High-Lift Blondes) can sometimes appear lighter or lift more aggressively than standard permanent lines. Always check the brand's specific lift capabilities.</p>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">Pillar 2: The Tone (Reflect)</h3>
+          <p>This is where conversions get tricky. The letter or second number indicates the tone. While "N" (Neutral) and "A" (Ash) are widely standardized, some brands use "B" for Beige (warm) and others use "B" for Blue (cool).</p>
+          <p>When converting, look at the underlying pigment. If a brand uses a proprietary "Pearl" tone, you may need to mix a Violet and a Blue in the destination brand to achieve the same cool reflect.</p>
+        </div>
+      </div>
+
+      <div class="expert-grid" style="margin-top: 32px;">
+        <div class="expert-block">
+          <h3 class="expert-title">Pillar 3: Formula Type & Mixing</h3>
+          <p>You cannot blindly convert a permanent shade to a demi-permanent shade. They behave differently on the hair.</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>Permanent (e.g., Wella Koleston, Majirel):</strong> Lifts and deposits. Standard mix is usually 1:1 or 1:1.5 with 10-40 Vol developer.</li>
+            <li><strong>Demi-Permanent (e.g., Shades EQ, Color Touch):</strong> Zero lift, deposit only. Requires specific low-volume developers or processing solutions.</li>
+            <li><strong>Semi-Permanent:</strong> Direct dye. No developer required. (e.g., Arctic Fox).</li>
+          </ul>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">The Golden Rule of Conversion</h3>
+          <p><strong>Never convert a formula exactly 1:1 without a strand test.</strong></p>
+          <p>Even if the shade matches perfectly (e.g., Wella 7/1 to Redken 07A), the chemistry of the dye molecules might be different. Redken Shades EQ, for example, is highly acidic and processes differently than Wella Color Touch.</p>
+          <p>Always drop the developer volume by 10 (e.g., 20 Vol to 10 Vol) when converting to a brand you aren't familiar with, just to ensure you don't over-lift or cause damage while you test the result.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+        <AdSlot id="convert-index-end" type="leaderboard" />
+
+    <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 64px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink2);">{f.answer}</div>
+        </details>
+      ))}
     </section>
 
     <div class="related-links">
@@ -209,4 +278,161 @@ const schema = [
       input.addEventListener('input', update);
     })();
   </script>
+
+  <style is:global>
+    /* Featured Grid */
+    .convert-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .convert-featured-card {
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s;
+    }
+    .convert-featured-card:hover { border-color: var(--ink2); }
+    
+    .convert-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+    .convert-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .convert-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .convert-code {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .convert-brand {
+      font-size: 12px;
+      color: var(--mute);
+      line-height: 1.3;
+    }
+    .convert-arrow {
+      color: var(--sig);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      padding-bottom: 24px;
+    }
+
+    /* Directory Grid */
+    .convert-brand-group {
+      margin-bottom: 32px;
+    }
+    .convert-brand-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .brand-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mute);
+      font-weight: 400;
+    }
+    .convert-line-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .convert-line-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+    }
+    .convert-line-card:hover { border-color: var(--ink2); }
+    
+    .convert-line-card .name {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .convert-line-card .brand {
+      font-size: 13px;
+      color: var(--ink2);
+      margin-top: 2px;
+    }
+    .convert-line-card .stats {
+      text-align: right;
+    }
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--sig);
+    }
+    .stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mute);
+    }
+
+    /* Editorial */
+    .expert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .expert-block p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink2);
+      margin-bottom: 16px;
+    }
+    .expert-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 16px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .expert-block li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+    .expert-block li strong { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .expert-grid { grid-template-columns: 1fr; gap: 32px; }
+      .convert-line-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </Base>

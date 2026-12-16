@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/formula-book/`;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Formula Book' }];
+---
+
+<Base title="My Formula Book — Saved Hair Color Mixes" description="Your personal collection of saved hair color shades and custom mixing formulas." canonical={canon}>
+  <div class="wrap formula-book-container">
+    <Breadcrumb items={crumbs} />
+
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 24px !important; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end;">
+      <div style="flex: 1 1 500px;">
+        <div class="eyebrow">Stylist Workspace</div>
+        <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 16px;">My Formula Book</h1>
+        <p class="lead" style="max-width: 62ch; margin-bottom: 0;">
+          Your personal collection of saved shades. Use the notes section to write down your exact mixing ratios, developer volumes, and client names.
+        </p>
+      </div>
+      
+      <div id="actions-container" style="display: none; padding-bottom: 8px;">
+        <button id="clear-all-btn" class="btn btn-ghost" style="color: var(--sig); border-color: var(--sig);">Clear Entire Book</button>
+      </div>
+    </section>
+
+    <!-- EMPTY STATE -->
+    <div id="empty-state" style="display: none; text-align: center; padding: 80px 20px; background: var(--card); border: 1px dashed var(--line); border-radius: var(--r-md);">
+      <h2 style="font-size: 24px; margin-bottom: 12px;">Your formula book is empty</h2>
+      <p style="color: var(--mute); margin-bottom: 24px; max-width: 400px; margin-inline: auto;">You haven't saved any shades yet. Browse the color chart and click "Save to Formula Book" on any shade page to start building your reference guide.</p>
+      <a href="/chart/" class="btn btn-sig">Browse the Color Chart</a>
+    </div>
+
+    <!-- SAVED SHADES GRID -->
+        <AdSlot id="formula-book-top" type="leaderboard" />
+
+    <div id="saved-shades-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; padding-bottom: 60px;">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+    <AdSlot id="formula-book-end" type="leaderboard" />
+
+</Base>
+
+<!-- CRITICAL FIX: is:global allows the CSS to style HTML injected by JavaScript -->
+<style is:global>
+  .formula-book-container .formula-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: box-shadow 0.2s ease;
+  }
+  .formula-book-container .formula-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .formula-book-container .card-top {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding-right: 24px; /* space for the X button */
+  }
+
+  .formula-book-container .swatch-link {
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .formula-book-container .info-block {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .formula-book-container .info-block h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .formula-book-container .info-block h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .formula-book-container .info-block h3 a:hover {
+    text-decoration: underline;
+  }
+  .formula-book-container .info-block p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--mute);
+  }
+
+  .formula-book-container .remove-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--mute);
+    padding: 8px;
+    line-height: 1;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+  }
+  .formula-book-container .remove-btn:hover { 
+    color: var(--sig); 
+    background: var(--line);
+  }
+
+  .formula-book-container .notes-wrapper {
+    background: var(--paper);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .formula-book-container .notes-label {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink2);
+    font-weight: 600;
+  }
+
+  .formula-book-container .notes-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+  }
+  .formula-book-container .notes-input::placeholder { color: var(--mute); opacity: 0.5; }
+  .formula-book-container .notes-input:focus { background: #fff; }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('saved-shades-container');
+    const emptyState = document.getElementById('empty-state');
+    const clearBtn = document.getElementById('clear-all-btn');
+    const actionsContainer = document.getElementById('actions-container');
+
+    function saveNote(key, noteText) {
+      try {
+        const existingData = JSON.parse(localStorage.getItem(key));
+        if(existingData) {
+          existingData.notes = noteText;
+          localStorage.setItem(key, JSON.stringify(existingData));
+        }
+      } catch(e) {}
+    }
+
+    function loadBook() {
+      container.innerHTML = '';
+      let count = 0;
+      const keys = [];
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('formula-book-')) {
+          keys.push(key);
+        }
+      }
+      
+      keys.sort((a, b) => {
+         try {
+           const dataA = JSON.parse(localStorage.getItem(a));
+           const dataB = JSON.parse(localStorage.getItem(b));
+           return (dataA.code || '').localeCompare(dataB.code || '');
+         } catch(e) { return 0; }
+      });
+
+      keys.forEach(key => {
+        try {
+          const data = JSON.parse(localStorage.getItem(key));
+          if (data && data.id) {
+            count++;
+            const el = document.createElement('div');
+            el.className = 'formula-card';
+            el.innerHTML = `
+              <button class="remove-btn" data-key="${key}" title="Remove from book">✕</button>
+              
+              <div class="card-top">
+                <a href="${data.url}" class="swatch-link">
+                  <div class="hair-texture" style="--a: ${data.hexA}; --b: ${data.hexB}; width: 90px; height: 120px; border-radius: 6px;"></div>
+                </a>
+                <div class="info-block">
+                  <div class="eyebrow" style="margin-bottom: 4px;">${data.brand}</div>
+                  <h3><a href="${data.url}">${data.code}</a></h3>
+                  <p>${data.name}</p>
+                </div>
+              </div>
+
+              <div class="notes-wrapper">
+                <div class="notes-label">My Formula / Client Notes</div>
+                <textarea class="notes-input" data-key="${key}" placeholder="e.g. 1oz color + 1oz 20vol. Client: Sarah.">${data.notes || ''}</textarea>
+              </div>
+            `;
+            container.appendChild(el);
+          }
+        } catch (e) {}
+      });
+
+      if (count === 0) {
+        emptyState.style.display = 'block';
+        actionsContainer.style.display = 'none';
+        container.style.display = 'none';
+      } else {
+        emptyState.style.display = 'none';
+        actionsContainer.style.display = 'block';
+        container.style.display = 'grid';
+      }
+      
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const key = e.currentTarget.getAttribute('data-key');
+          localStorage.removeItem(key);
+          loadBook();
+        });
+      });
+
+      document.querySelectorAll('.notes-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+           const key = e.target.getAttribute('data-key');
+           saveNote(key, e.target.value);
+        });
+      });
+    }
+
+    loadBook();
+
+    clearBtn.addEventListener('click', () => {
+      if(confirm('Are you sure you want to clear your entire Formula Book? This will delete all your saved notes.')) {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith('formula-book-')) {
+            localStorage.removeItem(key);
+          }
+        }
+        loadBook();
+      }
+    });
+  });
+</script>

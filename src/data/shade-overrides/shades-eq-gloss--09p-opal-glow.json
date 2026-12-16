@@ -1,0 +1,46 @@
+{
+    "shade_id":  "sh_d7f4a8d96c",
+    "hero_commentary":  "09P Opal Glow is the pearl workhorse of the Shades EQ palette — a violet-blue blend that neutralizes strong gold at Levels 7-10 without the icy edge of 09V or the silver-grey of 09T. Redken Pro describes it as the shade that \u0027controls unwanted warmth giving a pearlescent finish.\u0027 It\u0027s the difference between \u0027cool blonde\u0027 and \u0027opalescent blonde\u0027: 09P doesn\u0027t fight gold, it transforms it — the result is a soft, sophisticated pearl rather than a stark cool.\n\nThe most common use is not standalone. Redken Pro\u0027s signature formulas list 09P in combination with 09V (for maximum cool), 09T (for ash pearl), or 09N (for a warmer pearl) at ratios of 50/50 to 60/40. Used alone at full strength, 09P reads as a soft pearl on clean Level 9-10 — on imperfect canvas, the violet-blue can go slightly grey-mauve if the yellow isn\u0027t clean. The rule: 09P is the \u0027add a pearl note\u0027 shade, not the \u0027fix a broken blonde\u0027 shade. Pre-lighten to the right level, then let 09P finish the job with a pearl reflect that reads as expensive.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 09P + Shades EQ Processing Solution (1:1), apply to pre-lightened Level 9-10 hair with pale yellow or gold undertone, process 20 minutes at room temperature. This is the standalone pearl gloss — expect a soft, cool-leaning pearl result.",
+                           "lower_lift":  "For a more subtle pearl finish, use the Redken Pro Pearl .9P refresh formula: ½ oz 09P + 1½ oz Crystal Clear + 2 oz Processing Solution (a 4:1 dilution). This works on Levels 7-10 for gold neutralization without pushing toward grey.",
+                           "notes":  "Never substitute a different developer — Shades EQ requires the matching Processing Solution (2% H₂O₂, acidic pH). For an ash pearl result on Levels 5-7, Redken Pro lists a combination formula: ¾ oz 09T Chrome + ½ oz 09P Opal Glow + 1 oz Crystal Clear + 2 oz Processing Solution (Ash Pearl .19AP)."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "09V",
+                          "when_this":  "Use 09P when the target is a soft, pearl finish — the client wants opalescent, expensive-looking cool blonde without the icy edge of straight violet.",
+                          "when_other":  "Use 09V Platinum Ice when the target is true cool platinum — 09V is a stronger violet that actively neutralizes yellow rather than softening it with pearl."
+                      },
+    "application_notes":  [
+                              "Zero lift — 09P cannot lighten. Pre-lighten to Level 9 minimum, ideally Level 10 for the cleanest pearl.",
+                              "20 minute standard process time at room temperature.",
+                              "Standalone 09P gives a soft pearl; combined with 09V (50/50) it pushes toward cool platinum; combined with 09T (50/50) it goes toward ash silver.",
+                              "Fade: typically 4-6 weeks (industry estimate, not an official Redken spec).",
+                              "On Level 7-8 canvas that still has orange, 09P can go slightly mauve because the violet reacts with the orange. Verify the canvas is gold (not orange) before applying."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What does 09P Opal Glow actually do?",
+                           "a":  "09P is a pearl toner — a violet-blue blend that neutralizes gold undertones at Levels 7-10 and leaves a soft, opalescent finish. Redken Pro describes it as the shade that \u0027controls unwanted warmth giving a pearlescent finish.\u0027 It is not a silver toner (use 09T) or a pure violet (use 09V)."
+                       },
+                       {
+                           "q":  "What is the difference between 09P and 09V?",
+                           "a":  "09V Platinum Ice is a stronger violet — it actively neutralizes yellow for a true cool platinum result. 09P Opal Glow is a softer pearl — a violet-blue blend that neutralizes gold with a pearl finish. 09V is \u0027cool,\u0027 09P is \u0027opalescent.\u0027"
+                       },
+                       {
+                           "q":  "Can I use 09P to tone orange hair?",
+                           "a":  "Not at full strength. 09P is formulated for gold undertones at Levels 7-10. On orange (Level 6-7), the violet in 09P reacts with the orange to produce a mauve-grey cast. Pre-lighten to gold first, or use 09B Sterling (blue-based) for orange correction."
+                       },
+                       {
+                           "q":  "How do I mix 09P for an ash pearl result?",
+                           "a":  "Redken Pro lists the Ash Pearl .19AP formula: ¾ oz 09T Chrome + ½ oz 09P Opal Glow + 1 oz Crystal Clear + 2 oz Processing Solution. Mix Crystal Clear and both colors first, then add Processing Solution at 1:1. This is designed for Levels 5-7 with medium base tones."
+                       },
+                       {
+                           "q":  "Can I mix 09P with other Shades EQ shades?",
+                           "a":  "Yes — 09P is designed for blending. Common combinations: 50/50 with 09V for cool platinum, 50/50 with 09T for ash silver, 50/50 with 09N for a warmer pearl, or with 09G for a champagne pearl. Redken Pro\u0027s \u0027Dimensional Almond Bronde\u0027 recipe uses 09P with 09N, 09V, and 010GI."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken Pro 2024 product guide (Pearl .9P and Ash Pearl .19AP formulas)",
+    "difficulty":  "intermediate"
+}

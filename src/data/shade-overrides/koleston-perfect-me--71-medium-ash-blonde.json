@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_f9dc1aa035",
+    "hero_commentary":  "7/1 is the most-converted shade in our database — the canonical Level 7 ash blonde that clients ask for when they want cool, not warm, without going silver. The ash reflect here is calibrated as a base tone (not a strong cool), which means it neutralizes warmth without visibly muting the hair. On a clean Level 7 it lands exactly as the swatch. On Level 6, it deposits as cool ash brown. On Level 8, it deepens to a shadowed ash blonde.\n\nThe most common mistake with 7/1 is trying to lift with it. This is a Level 7 ash — it can deposit and hold at Level 7 with 20 vol and full grey coverage. To reach Level 8, lift separately with a lighter shade like 8/1 or pre-lighten. Wella officially permits 9% (30 vol) on Koleston Perfect for up to 2 levels of lift, but professional consensus favors 20 vol maximum on 7/1 because the ash base cannot fully protect against the warmth exposed by higher-volume lift — you get a cool grey-green cast on mid-lengths. For cool-toned clients asking for a safe, professional cool blonde, 7/1 is the safest call in the Wella Koleston palette.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts Koleston Perfect ME+ 7/1 + Welloxon Perfect 20 vol (1:1), apply to dry hair, process 30-40 minutes without heat",
+                           "full_grey":  "Same 1:1 with 20 vol, but process the full 40 minutes (not 30) and check at 25-30 minutes to ensure full coverage on resistant white. 7/1 with 20 vol is the standard salon formula for 30-50% grey clients.",
+                           "lower_lift":  "On hair already at Level 8-9 (deposit only), use 10 vol instead of 20 — 1:1 ratio stays the same, process 20-30 minutes for gloss-level deposit without lift",
+                           "notes":  "Professional consensus favors 20 vol maximum on 7/1 to avoid the grey-green cast that occurs when higher-volume lift exposes warmth the ash base can\u0027t fully neutralize. Wella officially approves 9% (30 vol) for up to 2 levels of lift on Koleston Perfect, but this shade is harder to control at that volume. Development time: 30-40 min without heat, 15-20 min with heat."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "7/0",
+                          "when_this":  "Use 7/1 when the target is a cool Level 7 blonde that visibly reads as ash — the choice for brunettes going cool, blondes toning down warmth, or clients with natural ash or neutral underlying tone.",
+                          "when_other":  "Use 7/0 when the target is a pure neutral Level 7 — 7/0 is the safest virgin-hair choice because it has no dominant reflect and mimics natural tone exactly."
+                      },
+    "application_notes":  [
+                              "Grey coverage: up to 100% with 20 vol at 30-40 minutes. Full 40 minutes for clients with 30% or more grey.",
+                              "Lift: 1 level with 20 vol on virgin, 0 levels on already-colored hair. For lift beyond Level 7, use a lighter shade like 8/1 or 9/1 separately.",
+                              "Fade: typically 5-6 weeks (industry estimate — Wella does not publish a specific fade window). Cooler ash tones fade more slowly than gold or copper, but 7/1 will warm up noticeably by week 6 on porous hair.",
+                              "Application order: roots first, then mids, then ends last — minimizes over-deposit on porous ends and prevents the grey-green cast that happens when ash hits damaged ends too early.",
+                              "Mixing cap: professional consensus favors 20 vol maximum for this shade. Wella\u0027s official Koleston Perfect guidance permits 9% (30 vol) for up to 2 levels of lift, but the ash base becomes harder to control at that volume."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "Can 7/1 lighten my hair?",
+                           "a":  "Yes, but typically only by 1 level with 20 vol on virgin hair. Wella officially permits 9% (30 vol) for up to 2 levels of lift, but on 7/1 the ash base becomes harder to control at that volume. To reach Level 8-9 from a Level 7 base more predictably, use a lighter shade like 8/1 or 9/1."
+                       },
+                       {
+                           "q":  "What is the difference between 7/1 and 7/17?",
+                           "a":  "7/1 is pure ash — it neutralizes warmth without adding brown. 7/17 is ash-brown — it has a visible brown base under the ash reflect, which reads as a cooler brown rather than a cool blonde. If the client wants cool brown-blonde, use 7/17; if ash blonde, use 7/1."
+                       },
+                       {
+                           "q":  "Does 7/1 cover grey?",
+                           "a":  "Yes — up to 100% grey coverage at 30-40 minutes with 20 vol. Note that 7/1\u0027s ash reflect can read cool on pure white hair, so some stylists mix it 50/50 with 7/0 for clients who want a more natural grey blend."
+                       },
+                       {
+                           "q":  "Why did my 7/1 turn grey or green?",
+                           "a":  "Two common causes. First: you used a developer volume above 20 vol, which exposed warmth that the ash base could not hide — the result reads grey-green on mid-lengths. Second: you applied to damaged or porous hair that pulled the ash too strongly. The fix is 20 vol maximum and careful application order: roots first, ends last."
+                       },
+                       {
+                           "q":  "How does 7/1 compare to Redken Shades EQ 07N?",
+                           "a":  "7/1 (Koleston) is permanent — it lifts and deposits with up to 100% grey coverage. 07N (Shades EQ) is demi-permanent — deposit only, zero lift, no full grey coverage. For a client needing grey coverage or lift, use 7/1. For a client wanting tonal deposit on already-colored hair, 07N is safer and fades more gracefully."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Wella official Koleston Perfect usage guide",
+    "difficulty":  "beginner"
+}

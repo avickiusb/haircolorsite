@@ -1,4 +1,6 @@
 ---
+import SearchBar from './SearchBar.astro';
+
 const currentPath = Astro.url.pathname;
 function isActive(href: string) {
   if (href === '/' && currentPath === '/') return true;
@@ -17,6 +19,35 @@ function isActive(href: string) {
       <a href="/brands/" class:list={[{ active: isActive('/brands/') }]}>Brands</a>
       <a href="/convert/" class:list={[{ active: isActive('/convert/') }]}>Converter</a>
       <a href="/guides/" class:list={[{ active: isActive('/guides/') }]}>Guides</a>
+      <a href="/formula-book/" class:list={[{ active: isActive('/formula-book/') }]}>Formula Book</a>
     </nav>
+      <SearchBar variant="header" />
+      <a href="/search/" class="header-search-mobile" aria-label="Search shades">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </a>
   </div>
+
+<style>
+  .header-search-mobile {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-sm);
+    color: var(--ink2);
+    margin-left: auto;
+  }
+  .header-search-mobile:hover {
+    background: var(--chip-hover);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  @media (max-width: 900px) {
+    .header-search-mobile { display: flex; }
+  }
+</style>
 </header>

@@ -1,0 +1,46 @@
+{
+    "shade_id":  "sh_3dbc1c98e7",
+    "hero_commentary":  "09T Chrome is the professional equivalent of Wella T18 — titanium base with a silver and blue reflect, and the shade most requested by clients who want silver-blonde hair rather than platinum. Where 09V is \u0027cool blonde,\u0027 09T is \u0027icy grey-blonde.\u0027 The titanium pigment sits further toward blue than violet, so it cools on a different axis.\n\nThe trade-off: 09T is unforgiving. On a clean Level 9-10 with pale yellow only, it turns beautiful silver blonde. On anything orange (Level 7-8 or imperfect lightening), the blue in the titanium can produce a visible olive or greyish-green cast. Redken does list 09T for cancelling stubborn orange tones during highlight transitions, but this requires careful control — if you\u0027re not certain of the canvas, use 09V. If you need silver and you know the level is right, 09T delivers the iciest result Shades EQ makes.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 09T + Shades EQ Processing Solution (1:1), apply to pre-lightened Level 9-10 hair with minimal residual warmth, process 20 minutes at room temperature",
+                           "lower_lift":  "To reduce titanium intensity and increase margin for error on borderline canvas, dilute 09T with Crystal Clear (e.g., 1 part 09T + 1 part Crystal Clear, then 1:1 with Processing Solution). The Processing Solution ratio does NOT change.",
+                           "notes":  "Never mix with oxidative developers — Shades EQ is acidic. For resistant or very porous hair, the official Redken technique is 15 minutes under a pre-heated warm dryer with a plastic cap, then cool 5 minutes, then process an additional 20 minutes at room temperature."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "09V",
+                          "when_this":  "Use 09T when the target is silver, ice, or visibly cool — the titanium base gives a grey-blonde result that 09V cannot achieve.",
+                          "when_other":  "Use 09V when the target is platinum blonde that reads as natural — violet is more forgiving and less prone to olive or greenish failure."
+                      },
+    "application_notes":  [
+                              "Zero lift — pre-lighten to Level 9 minimum. Level 10 gives the truest silver.",
+                              "20 minute standard process time at room temperature. Do not extend — the titanium is aggressive and 25+ minutes shifts it visibly deeper silver and increases risk of grey-green on porous ends.",
+                              "Mix 75/25 with 09V for a cooler platinum that isn\u0027t visibly grey.",
+                              "On grey or white hair, 09T alone reads silver — mix with 09N if a softer cast is wanted.",
+                              "Fade: typically 4-5 weeks (industry estimate, not an official Redken spec). Refresh with the same formula, not a stronger one."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "Is 09T Chrome the same as Wella T18?",
+                           "a":  "Functionally, yes — both are silver-based toners for pale yellow hair that give a cool, icy result. 09T is the professional Shades EQ version; T18 is the Wella Color Charm version. Mix ratios differ: 09T is 1:1 with Processing Solution, T18 is 1:2 with 10 vol developer."
+                       },
+                       {
+                           "q":  "Why did 09T turn my blonde green?",
+                           "a":  "The titanium base has a silver and blue reflect. On hair that still holds yellow plus orange (Level 8 or borderline Level 9), the blue reacts with residual warmth and can produce an olive or grey-green tone. Redken lists 09T for orange cancellation during highlight transitions, but it requires careful control — for most salon applications, verify the canvas is a clean Level 9-10 before using 09T alone."
+                       },
+                       {
+                           "q":  "Can I mix 09T with 09V?",
+                           "a":  "Yes, and it\u0027s a common pro move. 75% 09T plus 25% 09V gives an icy silver with a touch of warmth — avoids the visible grey that pure 09T can produce, while still reading cooler than straight 09V."
+                       },
+                       {
+                           "q":  "How is 09T different from 09B Sterling?",
+                           "a":  "Both are cool, but they cancel different warmth. 09B is blue-based — it cancels orange at Levels 7-8. 09T is titanium — a silver-blue blend that cools at Levels 9-10 and is Redken\u0027s go-to for silver and grey looks. Use 09B for darker cool results, 09T for the iciest silver blonde."
+                       },
+                       {
+                           "q":  "How long does 09T last?",
+                           "a":  "Typically 4-5 weeks (industry estimate — Redken does not publish a specific fade window). Silver-based toners fade visibly toward warmth by week 5; refresh before that for a maintained silver look."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken official Titanium family guide",
+    "difficulty":  "advanced"
+}

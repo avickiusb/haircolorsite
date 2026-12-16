@@ -6,6 +6,7 @@ import { shades, conversions, confidenceMap, brands, shadeMap, chemistryRules, s
 import { levelName, formulaShort, pluralize } from '../../../lib/format';
 import { shadeTitle, shadeDescription } from '../../../lib/seo';
 import { breadcrumbSchema, productSchema, faqSchema } from '../../../lib/schema';
+import { generateColoristNotes, generateAchievingGuide, generateCommonMistakes } from '../../../lib/content-gen';
 
 export function getStaticPaths() {
   return shades.map((s: any) => ({
@@ -22,9 +23,6 @@ const canon = `${siteBase}/shade/${shade.product_line_slug}/${shade.slug}/`;
 const lineMap = new Map<string, any>();
 for (const b of brands) lineMap.set(b.product_line, b);
 
-const confLabel = conf === 'high' ? 'High confidence' : conf === 'medium' ? 'Under review' : 'Low confidence';
-const confClass = conf === 'high' ? 'tag-ok' : conf === 'medium' ? 'tag-warn' : 'tag-sig';
-
 const levelNum = Math.round(Number(shade.level_numeric));
 const levelRule = chemistryRules.find((r: any) => r.level_id === levelNum);
 const levelShort = levelName(levelNum).replace(/^Level \d+ — /, '');
@@ -37,6 +35,11 @@ const sameLine = (conv?.sections?.same_line || []).map((id: string) => shadeMap.
 const crossTone = (conv?.sections?.cross_tone || []).map((id: string) => shadeMap.get(id)).filter(Boolean);
 const warningsMap = conv?.warnings || {};
 const topMatch = bestMatches[0] || null;
+
+// FALLBACK LOGIC
+const fallbackMatches = shades
+  .filter(s => s.shade_id !== shade.shade_id && Math.round(Number(s.level_numeric)) === Math.round(Number(shade.level_numeric)) && s.primary_tone === shade.primary_tone)
+  .slice(0, 3);
 
 const uniqueWarnings: string[] = Array.from(
   new Set(Object.values(warningsMap).map((w: any) => w.message as string))
@@ -167,61 +170,83 @@ const schema = [
 ];
 
 const markerPos = (levelNum / 10) * 100;
+
+// Generate Editorial Content
+const coloristNotes = generateColoristNotes(shade, line, levelRule);
+const achievingGuide = generateAchievingGuide(shade, line, levelRule);
+const commonMistakes = generateCommonMistakes(shade, line);
 ---
+
 <Base title={shadeTitle(shade, line)} description={shadeDescription(shade, line, bestMatches.length)} canonical={canon} jsonLd={schema} ogType="product">
+  
+  
+
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
-    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
-      <div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: start;">
-        <div style="flex: 1 1 320px; max-width: 440px;">
-          <div class="strand-hero" style={`--a: ${shade.swatch_hex_primary}; --b: ${shade.swatch_hex_highlight || shade.swatch_hex_primary}; width: 100%; height: clamp(220px, 28vw, 340px);`} aria-hidden="true"></div>
-          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--mute); margin-top: 8px;">Rendered swatch {shade.swatch_hex_primary} · results vary on real hair</div>
+    <section id="overview" style="padding-top: clamp(24px, 3vw, 40px) !important;">
+      <div class="hero-grid">
+        <div class="hero-swatch-col">
+          <div class="strand-hero hair-texture" style={`--a: ${shade.swatch_hex_primary}; --b: ${shade.swatch_hex_highlight || shade.swatch_hex_primary}; width: 100%; height: clamp(280px, 35vw, 420px);`} aria-hidden="true"></div>
+          <div class="swatch-caption">Rendered swatch {shade.swatch_hex_primary} · results vary on real hair</div>
         </div>
-        <div style="flex: 2 1 460px;">
+        <div class="hero-info-col">
           <div class="eyebrow">{line.brand_name || shade.brand_title} · {shade.product_line}</div>
-          <h1 style="font-size: clamp(36px, 5vw, 68px); margin-bottom: 12px;">{shade.shade_name.split(' ').slice(0, 3).join(' ')} <span style="color: var(--sig);">{shade.shade_code}</span></h1>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px;">
+          <h1 class="hero-title">
+            {shade.shade_name.split(' ').slice(0, 3).join(' ')} <span class="hero-code">{shade.shade_code}</span>
+          </h1>
+          <div class="hero-tags">
             <span class="tag">Level {levelNum}</span>
             <span class="tag tag-sig">{shade.primary_tone}{shade.secondary_tone ? ' · ' + shade.secondary_tone : ''}</span>
             <span class="tag">{formulaShort(line.formula_type || '')}</span>
-            <span class={`tag ${confClass}`}>{confLabel}</span>
           </div>
-
-          <div class="card-emph">
-            <div class="buy-spec">
-              <div class="item">
-                <div class="label">Best for</div>
-                <div class="value">{bestFor}</div>
-              </div>
-              <div class="item">
-                <div class="label">Not for</div>
-                <div class="value">{notFor}</div>
-              </div>
+          <div class="best-for-grid">
+            <div class="best-item">
+              <div class="label"><span style="color: var(--ok);">✓</span> Best for</div>
+              <div class="value">{bestFor}</div>
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <div class="best-item">
+              <div class="label"><span style="color: var(--sig);">✗</span> Not for</div>
+              <div class="value">{notFor}</div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <div class="buy-buttons">
               {affiliateUrl ? (
                 <a href={affiliateUrl} target="_blank" rel="sponsored noopener" class="btn btn-sig">Check price on {line.affiliate_merchant || 'Amazon'}</a>
               ) : null}
               <a href={sallyUrl} target="_blank" rel="sponsored noopener" class="btn">Shop at Sally Beauty</a>
-              <button type="button" class="btn btn-ghost formula-book-toggle" data-shade-id={shade.shade_id} aria-pressed="false">Save to Formula Book</button>
             </div>
-            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--mute); margin-top: 12px;">Sponsored links. We earn a commission and it never affects the match.</div>
+            <button type="button" class="btn btn-ghost formula-book-toggle full-width-btn" data-shade-id={shade.shade_id} data-code={shade.shade_code} data-name={shade.shade_name} data-brand={line.brand_name || shade.brand_title} data-line={shade.product_line} data-url={`/shade/${shade.product_line_slug}/${shade.slug}/`} data-hexa={shade.swatch_hex_primary} data-hexb={shade.swatch_hex_highlight || shade.swatch_hex_primary} aria-pressed="false">Save to Formula Book</button>
+            <div class="sponsored-note">Sponsored links. We earn a commission and it never affects the match.</div>
           </div>
         </div>
       </div>
     </section>
-      <AdSlot id="shade-top" />
+    
+    <AdSlot id="shade-top" />
 
-
-    <section style="padding-top: 0 !important;">
-      <div class="answer-block">
-        <h2>What is the closest equivalent to {shade.shade_code} {shade.shade_name}?</h2>
-        <p>{directAnswer}</p>
+        <!-- STICKY SUB-NAV -->
+    <nav class="shade-sub-nav">
+      <div class="wrap nav-scroll-container">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#equivalents">Dupes and Matches</a>
+        <a href="#formula">Formula and Mix</a>
+        <a href="#pro-guide">Pro Guide</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+    <section style="padding-top: 48px !important; padding-bottom: 48px !important; max-width: 800px;">
+      <div class="editorial-answer">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Direct Answer</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 0 0 16px 0; line-height: 1.2;">
+          What is the closest equivalent to {shade.shade_code} {shade.shade_name}?
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin: 0; font-weight: 400;">{directAnswer}</p>
       </div>
     </section>
 
-    <section>
+    <section id="equivalents">
       <div class="section-head">
         <h2>Equivalents &amp; dupes for {shade.shade_code}</h2>
         <span class="tag">{pluralize(salonTab.length + diyTab.length, 'match', 'matches')}</span>
@@ -256,7 +281,7 @@ const markerPos = (levelNum / 10) * 100;
                     const fl = fitLabel(fit);
                     return (
                       <tr>
-                        <td><div style={`width: 34px; height: 52px; border-radius: 4px; background: linear-gradient(135deg, ${m.swatch_hex_primary} 0%, ${m.swatch_hex_highlight} 100%);`}></div></td>
+                        <td><div class="hair-texture" style={`--a: ${m.swatch_hex_primary}; --b: ${m.swatch_hex_highlight}; width: 34px; height: 52px; border-radius: 4px;`}></div></td>
                         <td>
                           <div style="font-weight: 600; font-size: 14px; color: var(--ink);">{m.brand_title}</div>
                           <div style="font-size: 12px; color: var(--mute); margin-top: 2px;">{m.product_line}</div>
@@ -281,7 +306,23 @@ const markerPos = (levelNum / 10) * 100;
                 </tbody>
               </table>
             ) : (
-              <p style="margin: 0; font-size: 14px; color: var(--ink2);">No verified professional salon equivalents exist for {shade.shade_code} at Level {levelNum} {toneLower}. This shade's combination of level and tone is unique to {shade.product_line} in our database.</p>
+              <p style="margin: 0 0 16px; font-size: 14px; color: var(--ink2);">No exact equivalents exist for {shade.shade_code}. Here are the closest alternatives at the same Level and Tone:</p>
+              <table class="equiv-table">
+                <tbody>
+                  {fallbackMatches.map((m: any) => (
+                    <tr>
+                      <td><div class="hair-texture" style={`--a: ${m.swatch_hex_primary}; --b: ${m.swatch_hex_highlight}; width: 34px; height: 52px; border-radius: 4px;`}></div></td>
+                      <td>
+                        <div style="font-weight: 600; font-size: 14px; color: var(--ink);">{m.brand_title}</div>
+                        <div style="font-size: 12px; color: var(--mute); margin-top: 2px;">{m.product_line}</div>
+                      </td>
+                      <td style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{m.shade_code}</td>
+                      <td style="font-size: 13px;">{m.primary_tone} Base</td>
+                      <td><a href={`/shade/${m.product_line_slug}/${m.slug}/`} class="btn btn-ghost" style="min-height: 36px; padding: 0 12px; font-size: 12px;">View</a></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             )}
           </div>
         </div>
@@ -309,7 +350,7 @@ const markerPos = (levelNum / 10) * 100;
                     const fl = fitLabel(fit);
                     return (
                       <tr>
-                        <td><div style={`width: 34px; height: 52px; border-radius: 4px; background: linear-gradient(135deg, ${m.swatch_hex_primary} 0%, ${m.swatch_hex_highlight} 100%);`}></div></td>
+                        <td><div class="hair-texture" style={`--a: ${m.swatch_hex_primary}; --b: ${m.swatch_hex_highlight}; width: 34px; height: 52px; border-radius: 4px;`}></div></td>
                         <td>
                           <div style="font-weight: 600; font-size: 14px; color: var(--ink);">{m.brand_title}</div>
                           <div style="font-size: 12px; color: var(--mute); margin-top: 2px;">{m.product_line}</div>
@@ -334,7 +375,23 @@ const markerPos = (levelNum / 10) * 100;
                 </tbody>
               </table>
             ) : (
-              <p style="margin: 0; font-size: 14px; color: var(--ink2);">No verified beauty supply equivalents exist for {shade.shade_code} at Level {levelNum} {toneLower}. This shade's combination of level and tone is unique to {shade.product_line} in our database.</p>
+              <p style="margin: 0 0 16px; font-size: 14px; color: var(--ink2);">No exact equivalents exist for {shade.shade_code}. Here are the closest alternatives at the same Level and Tone:</p>
+              <table class="equiv-table">
+                <tbody>
+                  {fallbackMatches.map((m: any) => (
+                    <tr>
+                      <td><div class="hair-texture" style={`--a: ${m.swatch_hex_primary}; --b: ${m.swatch_hex_highlight}; width: 34px; height: 52px; border-radius: 4px;`}></div></td>
+                      <td>
+                        <div style="font-weight: 600; font-size: 14px; color: var(--ink);">{m.brand_title}</div>
+                        <div style="font-size: 12px; color: var(--mute); margin-top: 2px;">{m.product_line}</div>
+                      </td>
+                      <td style="font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{m.shade_code}</td>
+                      <td style="font-size: 13px;">{m.primary_tone} Base</td>
+                      <td><a href={`/shade/${m.product_line_slug}/${m.slug}/`} class="btn btn-ghost" style="min-height: 36px; padding: 0 12px; font-size: 12px;">View</a></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             )}
           </div>
         </div>
@@ -348,28 +405,27 @@ const markerPos = (levelNum / 10) * 100;
       ) : null}
     </section>
 
-      {override?.vs_comparison?.vs_shade_code ? (
-        <section>
-          <div class="section-head">
-            <h2>When to use {shade.shade_code} vs {override.vs_comparison.vs_shade_code}</h2>
+    {override?.vs_comparison?.vs_shade_code ? (
+      <section>
+        <div class="section-head">
+          <h2>When to use {shade.shade_code} vs {override.vs_comparison.vs_shade_code}</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px;">
+          <div class="card" style="padding: 20px; border-left: 3px solid var(--ok);">
+            <div class="eyebrow" style="color: var(--ok);">Choose {shade.shade_code}</div>
+            <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{override.vs_comparison.when_this}</p>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px;">
-            <div class="card" style="padding: 20px; border-left: 3px solid var(--ok);">
-              <div class="eyebrow" style="color: var(--ok);">Choose {shade.shade_code}</div>
-              <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{override.vs_comparison.when_this}</p>
-            </div>
-            <div class="card" style="padding: 20px; border-left: 3px solid var(--sig);">
-              <div class="eyebrow" style="color: var(--sig);">Choose {override.vs_comparison.vs_shade_code}</div>
-              <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{override.vs_comparison.when_other}</p>
-            </div>
+          <div class="card" style="padding: 20px; border-left: 3px solid var(--sig);">
+            <div class="eyebrow" style="color: var(--sig);">Choose {override.vs_comparison.vs_shade_code}</div>
+            <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{override.vs_comparison.when_other}</p>
           </div>
-        </section>
-      ) : null}
-      </div>
+        </div>
+      </section>
+    ) : null}
 
-            <AdSlot id="shade-after-answer" />
-<section class="ink-section">
-        
+    <AdSlot id="shade-after-answer" />
+
+    <section class="ink-section">
       <div class="wrap">
         <div class="eyebrow">Shade code decoder</div>
         <h2>What {shade.shade_code} actually means</h2>
@@ -406,13 +462,11 @@ const markerPos = (levelNum / 10) * 100;
           <span class={levelNum === 10 ? 'highlight' : ''}>10</span>
         </div>
       </div>
+    </section>
+
     
-      </section>
-
-      <div class="wrap">
-
-
-    <section>
+    <AdSlot id="shade-above-formula" type="in-article" />
+    <section id="formula">
       <div class="section-head">
         <h2>Formula for {shade.shade_code}</h2>
         <span class="tag">{line.default_mixing_ratio || 'Ready to use'}</span>
@@ -446,10 +500,40 @@ const markerPos = (levelNum / 10) * 100;
         </div>
       ) : null}
 
+      <!-- MY HAIR SIMULATOR -->
+      <div class="card" style="margin-top: 24px; margin-bottom: 24px; padding: 24px; border: 1.5px solid var(--line); border-radius: var(--r-md); background: var(--paper);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+          <div>
+            <div class="eyebrow" style="color: var(--sig);">Personalized Check</div>
+            <h3 style="font-size: 20px; margin: 4px 0 0;">Will this work on my hair?</h3>
+          </div>
+          <select id="current-hair-level" data-target={levelNum} data-formula={line.formula_family || 'permanent'} style="width: 100%; max-width: 240px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r-md); background: var(--card); font-family: var(--font-body); font-size: 15px; cursor: pointer;">
+            <option value="">Select your current level...</option>
+            <option value="1">Level 1 (Black)</option>
+            <option value="2">Level 2 (Very Dark Brown)</option>
+            <option value="3">Level 3 (Dark Brown)</option>
+            <option value="4">Level 4 (Medium Brown)</option>
+            <option value="5">Level 5 (Light Brown)</option>
+            <option value="6">Level 6 (Dark Blonde)</option>
+            <option value="7">Level 7 (Medium Blonde)</option>
+            <option value="8">Level 8 (Light Blonde)</option>
+            <option value="9">Level 9 (Very Light Blonde)</option>
+            <option value="10">Level 10 (Lightest Blonde)</option>
+          </select>
+        </div>
+        
+        <div id="simulator-result" style="display: none; padding: 16px; border-radius: 8px; font-size: 15px; line-height: 1.6;">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
       <div class="card-emph" style="margin-top: 20px; padding: clamp(20px, 3vw, 28px);">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center;" class="mix-calculator">
           <div>
-            <div class="eyebrow">Mix quantity</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div class="eyebrow" style="margin: 0;">Mix quantity</div>
+              <button onclick="window.print()" class="btn btn-ghost no-print" style="min-height: 28px; padding: 0 10px; font-size: 12px;">🖨️ Print Formula Card</button>
+            </div>
             <label for="hair-length" style="display: block; font-size: 14px; font-weight: 600; margin: 8px 0 6px;">Hair length</label>
             <select id="hair-length" style="width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r-md); background: var(--card); font-family: var(--font-body); font-size: 15px;">
               <option value="1">Short (chin length)</option>
@@ -496,7 +580,7 @@ const markerPos = (levelNum / 10) * 100;
         <div class="grid grid-4">
           {neighbourData.map((n: any) => (
             <a href={`/shade/${n.shade.product_line_slug}/${n.shade.slug}/`} class="neighbour-card">
-              <div style={`aspect-ratio: 4/3; border-radius: 6px; background: linear-gradient(135deg, ${n.shade.swatch_hex_primary} 0%, ${n.shade.swatch_hex_highlight} 100%);`}></div>
+              <div class="hair-texture" style={`--a: ${n.shade.swatch_hex_primary}; --b: ${n.shade.swatch_hex_highlight}; aspect-ratio: 4/3; border-radius: 6px;`}></div>
               <div class="eyebrow">{n.relation}</div>
               <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--ink);">{n.shade.shade_code}</div>
               <div style="font-size: 13px; color: var(--ink2); line-height: 1.3;">{n.shade.shade_name}</div>
@@ -521,8 +605,45 @@ const markerPos = (levelNum / 10) * 100;
 
     <AdSlot id="shade-inline-1" />
 
-          <AdSlot id="shade-end" />
-<section class="faq">
+    <section id="pro-guide" class="pro-guide-section">
+      <div class="guide-header">
+        <h2>The Pro Guide to {shade.shade_code}</h2>
+        <span class="eyebrow" style="color: var(--mute);">Colorist Insights</span>
+      </div>
+
+      <div class="guide-intro">
+        <p>{coloristNotes}</p>
+      </div>
+
+      
+    <AdSlot id="shade-pro-guide-inline" type="in-article" />
+    <div class="guide-columns">
+        <div class="guide-col">
+          <h3 class="col-title">How to achieve this look</h3>
+          <ul class="guide-list guide-list--steps">
+            {achievingGuide.map((step: string) => (
+              <li>{step}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="guide-col">
+          <h3 class="col-title">Common mistakes to avoid</h3>
+          <ul class="guide-list guide-list--mistakes">
+            {commonMistakes.map((m: any) => (
+              <li>
+                <strong>{m.mistake}</strong>
+                <p>{m.fix}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot id="shade-end" />
+    
+    <section id="faq" class="faq">
       <h2>Frequently asked questions</h2>
       {faqs.map((f: any) => (
         <details>
@@ -549,7 +670,86 @@ const markerPos = (levelNum / 10) * 100;
     </section>
   </div>
 
+  <!-- HIDDEN PRINT CARD -->
+  <div id="print-card" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #000; padding-bottom: 16px; margin-bottom: 24px;">
+      <div>
+        <h1 style="font-family: var(--font-heading); font-size: 32px; margin: 0 0 4px 0; font-weight: 800; letter-spacing: -0.03em;">Hair Color Formula Card</h1>
+        <p style="font-family: var(--font-mono); font-size: 12px; margin: 0; color: #444;">{siteBase.replace("https://", "").replace("http://", "")}</p>
+      </div>
+      <div style="text-align: right;">
+        <img src={`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${canon}`} alt="Scan to view online" style="width: 80px; height: 80px; display: block;" />
+        <p style="font-family: var(--font-mono); font-size: 10px; margin: 4px 0 0 0; color: #444;">Scan to view online</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 32px; margin-bottom: 32px;">
+      <div style="width: 200px; flex-shrink: 0;">
+        <div style={`--a: ${shade.swatch_hex_primary}; --b: ${shade.swatch_hex_highlight || shade.swatch_hex_primary}; width: 100%; height: 260px; border-radius: 8px; border: 1px solid #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: linear-gradient(135deg, var(--a) 0%, var(--b) 50%, var(--a) 100%);`}></div>
+        <h2 style="font-family: var(--font-heading); font-size: 28px; margin: 12px 0 4px 0;">{shade.shade_code}</h2>
+        <p style="font-size: 14px; margin: 0 0 4px 0; font-weight: 600;">{shade.shade_name}</p>
+        <p style="font-family: var(--font-mono); font-size: 12px; margin: 0; color: #444;">Level {levelNum} • {shade.primary_tone}</p>
+      </div>
+
+      <div style="flex: 1;">
+        <div style="margin-bottom: 24px;">
+          <p style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; margin: 0 0 4px 0; color: #666;">Brand & Line</p>
+          <p style="font-size: 18px; font-weight: 600; margin: 0;">{line.brand_name || shade.brand_title} — {shade.product_line}</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+          <div style="border: 1px solid #ccc; padding: 12px; border-radius: 6px;">
+            <p style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; margin: 0 0 4px 0; color: #666;">Mixing Ratio</p>
+            <p style="font-family: var(--font-mono); font-size: 20px; font-weight: 600; margin: 0;">{line.default_mixing_ratio || 'Ready-to-Use'}</p>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 12px; border-radius: 6px;">
+            <p style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; margin: 0 0 4px 0; color: #666;">Developer</p>
+            <p style="font-family: var(--font-mono); font-size: 20px; font-weight: 600; margin: 0;">{line.recommended_developer || 'None'}</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <p style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; margin: 0 0 4px 0; color: #666;">Processing Time</p>
+          <p style="font-size: 14px; margin: 0;">{processingTime} • Apply to {applicationMethod}</p>
+        </div>
+
+        <div>
+          <p style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; margin: 0 0 8px 0; color: #666;">Client / Custom Mix Notes</p>
+          <div style="border-bottom: 1px solid #ccc; height: 24px; margin-bottom: 8px;"></div>
+          <div style="border-bottom: 1px solid #ccc; height: 24px; margin-bottom: 8px;"></div>
+          <div style="border-bottom: 1px solid #ccc; height: 24px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid #ccc; padding-top: 12px; text-align: center;">
+      <p style="font-family: var(--font-mono); font-size: 10px; color: #666; margin: 0;">
+        Scan the QR code or visit {siteBase} to view this shade online. • Disclaimer: Always strand-test before applying any hair color.
+      </p>
+    </div>
+  </div>
+
   <script>
+    // Scrollspy for Sticky Sub-Nav
+    (function() {
+      const sections = document.querySelectorAll('#overview, #equivalents, #formula, #pro-guide, #faq');
+      const navLinks = document.querySelectorAll('.nav-scroll-container a');
+      if (sections.length === 0 || navLinks.length === 0) return;
+      const observerOptions = { root: null, rootMargin: '-100px 0px -60% 0px', threshold: 0 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${id}`) { link.classList.add('active'); }
+            });
+          }
+        });
+      }, observerOptions);
+      sections.forEach(section => observer.observe(section));
+    })();
+
     // Tab switching — progressive enhancement
     (function() {
       document.querySelectorAll('.tabs-container').forEach(function(container) {
@@ -590,32 +790,124 @@ const markerPos = (levelNum / 10) * 100;
       update();
     })();
 
+    // My Hair Simulator
+    (function() {
+      const select = document.getElementById('current-hair-level');
+      const resultBox = document.getElementById('simulator-result');
+      if (!select || !resultBox) return;
+      const targetLevel = parseInt(select.getAttribute('data-target'));
+      const formula = select.getAttribute('data-formula');
+
+      select.addEventListener('change', function() {
+        const currentLevel = parseInt(this.value);
+        if (!currentLevel) { resultBox.style.display = 'none'; return; }
+        resultBox.style.display = 'block';
+        const delta = targetLevel - currentLevel;
+        if (delta === 0) {
+          resultBox.style.background = '#e6f4ea'; resultBox.style.borderLeft = '4px solid #137333'; resultBox.style.color = '#137333';
+          resultBox.innerHTML = `<strong>Perfect Match (Tone-on-Tone).</strong> Your hair is already at Level ${targetLevel}. This shade will deposit perfectly for a rich, accurate result without lifting.`;
+        } else if (delta > 0) {
+          if (formula === 'permanent') {
+            resultBox.style.background = '#fef7e0'; resultBox.style.borderLeft = '4px solid #b06000'; resultBox.style.color = '#b06000';
+            resultBox.innerHTML = `<strong>Lifting Required.</strong> Your hair is darker than this shade. You need to lift ${delta} level(s) to get the true color. Use a higher volume developer (e.g., 30 or 40 Vol) and monitor closely.`;
+          } else {
+            resultBox.style.background = '#fce8e6'; resultBox.style.borderLeft = '4px solid #c5221f'; resultBox.style.color = '#c5221f';
+            resultBox.innerHTML = `<strong>⚠️ Pre-Lightening Required.</strong> This is a deposit-only ${formula} formula. It <strong>will not lift</strong> your Level ${currentLevel} hair. To get this exact color, you must pre-lighten your hair to Level ${targetLevel} first. Otherwise, the color will barely show up.`;
+          }
+        } else {
+          resultBox.style.background = '#e8f0fe'; resultBox.style.borderLeft = '4px solid #1a73e8'; resultBox.style.color = '#1a73e8';
+          resultBox.innerHTML = `<strong>Deposit Only.</strong> Your hair is already lighter (Level ${currentLevel}). This shade will deposit color and may turn out slightly darker than the swatch. That's perfectly safe, but keep in mind it won't lift or brighten your current color.`;
+        }
+      });
+    })();
+
     // Formula Book toggle
     (function() {
       var btn = document.querySelector('.formula-book-toggle');
       if (!btn) return;
       var shadeId = btn.getAttribute('data-shade-id');
       var key = 'formula-book-' + shadeId;
+      var val = localStorage.getItem(key);
       var saved = false;
-      try { saved = localStorage.getItem(key) === '1'; } catch (e) {}
+      if (val && val !== '1') saved = true; 
       function updateBtn() {
-        if (saved) {
-          btn.textContent = 'Saved to Formula Book ✓';
-          btn.setAttribute('aria-pressed', 'true');
-        } else {
-          btn.textContent = 'Save to Formula Book';
-          btn.setAttribute('aria-pressed', 'false');
-        }
+        if (saved) { btn.textContent = 'Saved to Formula Book ✓'; btn.setAttribute('aria-pressed', 'true'); }
+        else { btn.textContent = 'Save to Formula Book'; btn.setAttribute('aria-pressed', 'false'); }
       }
       updateBtn();
       btn.addEventListener('click', function() {
         saved = !saved;
         try {
-          if (saved) localStorage.setItem(key, '1');
-          else localStorage.removeItem(key);
+          if (saved) {
+            var payload = { id: shadeId, code: btn.getAttribute('data-code'), name: btn.getAttribute('data-name'), brand: btn.getAttribute('data-brand'), line: btn.getAttribute('data-line'), url: btn.getAttribute('data-url'), hexA: btn.getAttribute('data-hexa'), hexB: btn.getAttribute('data-hexb') };
+            localStorage.setItem(key, JSON.stringify(payload));
+          } else { localStorage.removeItem(key); }
         } catch (e) {}
         updateBtn();
       });
     })();
   </script>
+
+  <style is:global>
+    /* === STICKY NAV === */
+    .shade-sub-nav { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); box-shadow: 0 4px 12px rgba(0,0,0,0.02); margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%); width: 100vw; }
+    .nav-scroll-container { display: flex; gap: 32px; overflow-x: auto; padding: 16px 0; scrollbar-width: none; }
+    .nav-scroll-container::-webkit-scrollbar { display: none; }
+    .nav-scroll-container a { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute); text-decoration: none; white-space: nowrap; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: all 0.2s ease; }
+    .nav-scroll-container a:hover { color: var(--ink); }
+    .nav-scroll-container a.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--sig); }
+    #overview, #equivalents, #formula, #pro-guide, #faq { scroll-margin-top: 80px; }
+
+    /* === HERO SECTION REDESIGN === */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+    .hero-swatch-col { display: flex; flex-direction: column; gap: 12px; }
+    .swatch-caption { font-family: var(--font-mono); font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(36px, 5vw, 64px); font-weight: 800; line-height: 1.05; margin: 8px 0 16px 0; letter-spacing: -0.02em; }
+    .hero-code { color: var(--sig); }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+    .best-for-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+    .best-item .label { font-family: var(--font-heading); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .best-item .value { font-size: 15px; line-height: 1.5; color: var(--ink2); }
+    .hero-actions { display: flex; flex-direction: column; gap: 16px; }
+    .buy-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .buy-buttons .btn { flex: 1; justify-content: center; }
+    .full-width-btn { width: 100%; justify-content: center; background: var(--card); border: 1.5px solid var(--line); }
+    .sponsored-note { font-family: var(--font-mono); font-size: 11px; color: var(--mute); text-align: center; }
+
+    /* === EDITORIAL ANSWER === */
+    .editorial-answer { border-left: 3px solid var(--sig); padding-left: 24px; }
+
+    /* === PRO GUIDE EDITORIAL LAYOUT === */
+    .pro-guide-section { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px; }
+    .guide-header { margin-bottom: 24px; }
+    .guide-header h2 { font-family: var(--font-heading); font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 0 0 8px 0; color: var(--ink); letter-spacing: -0.02em; }
+    .guide-intro { font-size: 17px; line-height: 1.7; color: var(--ink2); max-width: 75ch; margin-bottom: 48px; }
+    .guide-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .col-title { font-family: var(--font-heading); font-size: 18px; font-weight: 600; margin: 0 0 20px 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--ink); }
+    .guide-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+    .guide-list--steps { counter-reset: custom-counter; }
+    .guide-list--steps li { position: relative; padding-left: 32px; font-size: 15px; line-height: 1.6; color: var(--ink2); counter-increment: custom-counter; }
+    .guide-list--steps li::before { content: counter(custom-counter) "."; position: absolute; left: 0; top: -2px; font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--sig); }
+    .guide-list--mistakes li { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .guide-list--mistakes li:last-child { border-bottom: none; padding-bottom: 0; }
+    .guide-list--mistakes strong { display: block; font-family: var(--font-heading); font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+    .guide-list--mistakes p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2); }
+
+    /* === MOBILE RESPONSIVENESS === */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-swatch-col { order: -1; }
+      .best-for-grid { grid-template-columns: 1fr; gap: 16px; padding: 20px 0; }
+      .buy-buttons { flex-direction: column; }
+      .guide-columns { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* === PRINT STYLES === */
+    @media print {
+      body > header, body > footer, .site-header, .site-footer, .breadcrumb, .ad-slot, .pro-guide-section, .faq, .related-links, .strand-hero, .tabs-container, .btn, .no-print, .formula-book-toggle, .wrap > section, .mix-calculator, .card-emph, .ink-section, .shade-sub-nav { display: none !important; }
+      body { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important; }
+      #print-card { display: block !important; max-width: 800px !important; margin: 0 auto !important; padding: 40px !important; box-sizing: border-box !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
 </Base>

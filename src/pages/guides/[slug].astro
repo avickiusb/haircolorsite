@@ -34,6 +34,8 @@ const crumbs = [
   ]} ogType="article">
   <div class="wrap-narrow">
     <Breadcrumb items={crumbs} />
+    
+    <AdSlot id="guide-article-top" type="leaderboard" />
     <article style="padding-top: var(--space-4);">
       <h1>{guide.data.title}</h1>
       <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-3) 0 var(--space-5); font-size: var(--text-sm); color: var(--ink-3);">
@@ -45,12 +47,13 @@ const crumbs = [
       </div>
       <p class="lead">{guide.data.description}</p>
       <div class="prose"><Content /></div>
+          <AdSlot id="guide-article-mid" type="in-article" />
     </article>
-          <AdSlot id="guide-end" />
+    <AdSlot id="guide-article-end" type="leaderboard" />
+
 <section style="border-top: 1px solid var(--rule); padding: var(--space-5) 0; margin-top: var(--space-6); color: var(--ink-3); font-size: var(--text-sm);">
       <p>Related: <a href="/guides/">All guides</a> · <a href="/colors/">Color families</a> · <a href="/shades/">Browse shades</a></p>
     </section>
-      <AdSlot id="guide-top" />
 
   </div>
 </Base>

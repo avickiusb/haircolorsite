@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { getCollection } from 'astro:content';
-import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 const guides = (await getCollection('guides')).sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
@@ -13,38 +13,255 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Guides' }];
 const categories = [...new Set(guides.map(g => g.data.category))];
 const byCategory = categories.map(cat => ({ name: cat, guides: guides.filter(g => g.data.category === cat) }));
 
+const faqs = [
+  { question: 'How do I read a hair color code?', answer: 'The number represents the level (1-10, where 1 is black and 10 is lightest blonde). The letter or number after it represents the tone (N for Neutral, A for Ash, G for Gold, C for Copper, etc.).' },
+  { question: 'What is the difference between permanent and demi-permanent color?', answer: 'Permanent color lifts the hair cuticle and deposits pigment, providing 100% grey coverage and long-lasting results. Demi-permanent color sits on the outside of the cuticle, deposits tone without lifting, and fades gradually over 4-6 weeks.' },
+  { question: 'How do I fix brassy hair?', answer: 'Brassiness (unwanted warmth) is caused by exposed underlying pigment. To fix it, you must use a color opposite on the color wheel: Blue cancels orange (Levels 5-7), and Violet cancels yellow (Levels 8-10).' },
+  { question: 'What developer volume should I use?', answer: 'Use 10 Vol for deposit only, 20 Vol for standard grey coverage and 1-2 levels of lift, 30 Vol for 2-3 levels of lift, and 40 Vol for maximum lift (4 levels).' }
+];
+
 const schema = [
   collectionPageSchema('Hair Color Guides', 'Expert guides on levels, undertones, developers, and cross-brand shade matching.', canon, guides.length),
   breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Guides', href: canon }]),
+  faqSchema(faqs)
 ];
 ---
+
 <Base title={`Hair Color Guides — ${guides.length} Educational Articles`} description="Expert guides on hair color levels, undertones, developers, formula chemistry, and cross-brand shade matching." canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
+
+    <!-- HERO -->
     <section style="padding: clamp(32px, 5vw, 56px) 0 32px;">
       <div class="eyebrow">Editorial · {guides.length} guides</div>
-      <h1>Hair color guides</h1>
-      <p class="lead" style="margin-top: 20px;">Editorial guides on the chemistry and technique behind every conversion. Written for colorists, cosmetology students, and serious DIYers.</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 20px 0;">Hair Color Guides</h1>
+      <p class="lead" style="margin-top: 20px; max-width: 72ch; font-size: 18px; line-height: 1.7; color: var(--ink2);">
+        Editorial guides on the chemistry and technique behind every conversion. Written for colorists, cosmetology students, and serious DIYers who want predictable, salon-quality results.
+      </p>
+
+      <div class="category-strip" style="margin-top: 32px;">
+        <a href="/shades/" class="category-pill">
+          <span class="num">01</span>
+          <span class="label">All shades</span>
+          <span class="meta">2,656</span>
+        </a>
+        <a href="/colors/" class="category-pill">
+          <span class="num">02</span>
+          <span class="label">Color families</span>
+          <span class="meta">14</span>
+        </a>
+        <a href="/convert/" class="category-pill">
+          <span class="num">03</span>
+          <span class="label">Converter</span>
+          <span class="meta">666 charts</span>
+        </a>
+      </div>
     </section>
-      <AdSlot id="guides-index-top" />
+    
+    <AdSlot id="guides-index-top" />
 
+    <!-- DIRECTORY -->
+    <section style="padding-top: 32px !important;">
+      {byCategory.map((cat, i) => (
+        <div style="margin-bottom: 48px;">
+          <div class="section-head">
+            <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">{cat.name}</h2>
+            <span class="tag">{cat.guides.length} {cat.guides.length === 1 ? 'guide' : 'guides'}</span>
+          </div>
+          
+          <div class="guide-grid">
+            {cat.guides.map(g => (
+              <a href={`/guides/${g.slug}/`} class="guide-card">
+                <div class="guide-content">
+                  <div class="guide-category">{g.data.category}</div>
+                  <h3 class="guide-title">{g.data.title}</h3>
+                  <p class="guide-desc">{g.data.description}</p>
+                </div>
+                <div class="guide-footer">
+                  <span class="guide-cta">Read guide &rarr;</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
 
-    {byCategory.map((cat, i) => (
-      <section>
-        <div class="section-head">
-          <h2>{cat.name}</h2>
-          <span class="tag">{cat.guides.length} {cat.guides.length === 1 ? 'guide' : 'guides'}</span>
+    <!-- EXTENSIVE SEO/AEO CONTENT -->
+    
+    <AdSlot id="guides-mid" type="leaderboard" />
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px;">
+      <div style="max-width: 800px; margin-bottom: 48px;">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Fundamentals</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 24px 0; line-height: 1.2;">
+          The 3 Pillars of Hair Color Mastery
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin-bottom: 24px;">
+          You can memorize every shade code in the database, but without understanding the underlying chemistry, your results will be unpredictable. Professional hair coloring relies on three interconnected pillars.
+        </p>
+      </div>
+
+      <div class="expert-grid">
+        <div class="expert-block">
+          <h3 class="expert-title">1. Depth & Level</h3>
+          <p>The level (1-10) is the canvas. It determines how much underlying pigment is hiding in the hair shaft. The darker the level, the more red and orange pigment is present. When you lift hair, you expose these warm tones.</p>
+          <p><strong>Key Takeaway:</strong> You cannot neutralize a tone unless you understand what underlying pigment is exposed at that specific level.</p>
         </div>
-        <div class="grid grid-2">
-          {cat.guides.map(g => (
-            <a href={`/guides/${g.slug}/`} class="shade-card" style="flex-direction: column; align-items: flex-start; padding: 24px; text-decoration: none;">
-              <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 8px;">{g.data.title}</div>
-              <p style="font-size: 15px; color: var(--ink2); line-height: 1.5; margin: 0;">{g.data.description}</p>
-              <div style="font-family: var(--font-mono); font-size: 13px; color: var(--mute); margin-top: 16px;">Read guide →</div>
-            </a>
-          ))}
+
+        <div class="expert-block">
+          <h3 class="expert-title">2. Tone & Reflect</h3>
+          <p>The tone is the color you see on the surface. It’s the "Ash" in Ash Blonde or the "Copper" in Copper Red. Tones are used not just for aesthetics, but for <em>neutralization</em>.</p>
+          <p><strong>Key Takeaway:</strong> To cancel out an unwanted tone, you must use the color directly opposite it on the color wheel (Blue cancels Orange, Violet cancels Yellow).</p>
         </div>
-      </section>
-    ))}
+      </div>
+
+      <div class="expert-grid" style="margin-top: 32px;">
+        <div class="expert-block">
+          <h3 class="expert-title">3. Developer Volume</h3>
+          <p>Developer (hydrogen peroxide) is what opens the cuticle and oxidizes the dye. The volume determines the lifting power.</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>10 Vol:</strong> Deposit only. No lift.</li>
+            <li><strong>20 Vol:</strong> 1-2 levels of lift. Standard grey coverage.</li>
+            <li><strong>30 Vol:</strong> 2-3 levels of lift.</li>
+            <li><strong>40 Vol:</strong> 4 levels of lift. (Highly damaging, use with caution).</li>
+          </ul>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">The Golden Rule of Color Correction</h3>
+          <p>When in doubt, <strong>strand test</strong>. The condition of the hair (porosity, previous box dye, mineral buildup) will drastically alter how a formula takes.</p>
+          <p>A formula that works on virgin hair might cause a chemical reaction on hair previously treated with metallic salts. Always do a patch test before applying a full formula.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    
+    <AdSlot id="guides-end" type="leaderboard" />
+    <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 64px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink2);">{f.answer}</div>
+        </details>
+      ))}
+    </section>
+
+    <div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/shades/">All shades</a>
+        <a href="/brands/">All brands</a>
+        <a href="/colors/">Color families</a>
+        <a href="/convert/">Conversion charts</a>
+      </div>
+    </div>
   </div>
+
+  <style is:global>
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .guide-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      min-height: 220px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .guide-card:hover {
+      border-color: var(--ink2);
+      transform: translateY(-2px);
+    }
+
+    .guide-category {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sig);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .guide-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px 0;
+      line-height: 1.3;
+    }
+
+    .guide-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink2);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .guide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .guide-cta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--sig);
+      font-weight: 600;
+    }
+
+    /* Editorial */
+    .expert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .expert-block p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink2);
+      margin-bottom: 16px;
+    }
+    .expert-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 16px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .expert-block li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+    .expert-block li strong { color: var(--ink); }
+
+    @media (max-width: 768px) {
+      .expert-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
 </Base>

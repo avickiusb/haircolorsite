@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_020d32884a",
+    "hero_commentary":  "6/0 is the safe Level 6 dark blonde of the Koleston Perfect Pure Naturals family — the shade you reach for when a natural brunette wants to go blonde without committing to visible tone. Where 6/1 adds ash and 6/3 adds gold, 6/0 adds nothing but depth: it replicates the client\u0027s natural dark blonde at Level 6 with better grey coverage and shine than their hair has ever had. This is the most-recommended entry shade for clients going blonde from Level 5-6 natural, because it establishes a baseline with no visible tone shift — no regret, no \u0027it\u0027s too cool\u0027 or \u0027it\u0027s too warm\u0027 conversations.\n\nThe trade-off is that 6/0\u0027s neutrality is also its limitation: it doesn\u0027t correct anything. On a client with visible warmth from previous color, 6/0 shows that warmth as neutral warmth — it doesn\u0027t fight it. For active cool correction at Level 6, use 6/1 instead. For active warm correction, use 6/3. 6/0\u0027s strength is its simplicity: safe, predictable, and perfect as the base of a custom formula. Koleston 6/0 with 20 vol (6%) provides up to 100% grey coverage at 30-40 minutes without heat — it\u0027s the standard Wella recommendation for clients with 50%+ grey at Level 6.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts Koleston Perfect ME+ 6/0 + Welloxon Perfect 6% (20 vol) at 1:1 ratio. Apply to dry hair, process 30-40 minutes without heat (15-20 minutes with heat). Standard grey coverage time for Level 6.",
+                           "full_grey":  "Same 1:1 with 20 vol, process the full 40 minutes and check at 25-30 minutes for full coverage on resistant white. Koleston 6/0 with 20 vol provides up to 100% grey coverage — it is Wella\u0027s recommended shade for 50%+ grey clients at Level 6.",
+                           "lower_lift":  "On already-colored hair at Level 6 (deposit only), use Welloxon Perfect 3% (10 vol) — 1:1 ratio stays the same, process 20-30 minutes for gloss-level deposit without lift.",
+                           "notes":  "Wella officially permits 9% (30 vol) for up to 2 levels of lift on Koleston Perfect, but 6/0 at Level 6 is most predictable with 20 vol. The 6% (20 vol) developer is Wella\u0027s specific recommendation for 1 level of lift OR 100% grey coverage on this shade. Development time: 30-40 min without heat, 15-20 min with heat."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "6/1",
+                          "when_this":  "Use 6/0 when the target is pure neutral Level 6 — the safest choice for virgin-hair clients who want to match their natural tone, blend grey without visible shift, or establish a baseline before future color work.",
+                          "when_other":  "Use 6/1 when the target is cool Level 6 — the ash reflect actively neutralizes warmth and reads visibly cooler than natural hair."
+                      },
+    "application_notes":  [
+                              "Grey coverage: up to 100% with 20 vol at 30-40 minutes. Full 40 minutes for clients with 50%+ grey.",
+                              "Lift: 1 level with 20 vol on virgin, 0 levels on already-colored hair. For lift beyond Level 6, use 7/0 or 8/0.",
+                              "Fade: typically 5-6 weeks (industry estimate — Wella does not publish a specific fade window).",
+                              "6/0 is Wella\u0027s recommended shade for 50%+ grey clients at Level 6 — its neutral base blends white hair most naturally without a visible cool or warm cast.",
+                              "Pair with 6/3 (gold) at 75/25 for a warmer blonde, or 6/1 (ash) at 75/25 for subtle cool, or 6/75 (red-brown) at 90/10 for warmth without visible red."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is 6/0 Koleston Perfect?",
+                           "a":  "6/0 is a Level 6 neutral — dark blonde. Level 6 sits between medium blonde (Level 7) and medium brown (Level 5). In most lighting it reads as dark blonde; in bright light it reads as light brown."
+                       },
+                       {
+                           "q":  "Does 6/0 cover grey hair?",
+                           "a":  "Yes — up to 100% grey coverage with 20 vol at 30-40 minutes. 6/0 is Wella\u0027s recommended shade for clients with 50%+ grey at Level 6 because its neutral base blends white hair most naturally without a visible warm or cool cast."
+                       },
+                       {
+                           "q":  "Can I use 6/0 to go blonde?",
+                           "a":  "6/0 can only lift 1 level from Level 5 with 20 vol, and 0 levels on already-colored hair. For clients starting darker than Level 5, pre-lighten first, then apply 6/0 at 10 vol for tone deposit. For lift beyond Level 6, use 7/0 or 8/0 with 20-30 vol."
+                       },
+                       {
+                           "q":  "What is the difference between 6/0 and 6/00?",
+                           "a":  "6/0 is pure neutral at Level 6. 6/00 is \u0027intense natural\u0027 — the same Level 6 neutral but with extra grey coverage pigment. 6/00 is the choice for clients with 70%+ grey who need maximum opacity; 6/0 handles 50% or less more gracefully."
+                       },
+                       {
+                           "q":  "How does 6/0 compare to Redken Shades EQ 06N?",
+                           "a":  "Same level, different chemistry. Koleston 6/0 is permanent — it lifts and deposits with 100% grey coverage. 06N is demi-permanent — deposit only, zero lift, partial grey coverage. For grey coverage or lift, Koleston 6/0 is the right choice. For low-commitment tonal refresh, 06N is right."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Wella Koleston Perfect official usage guide",
+    "difficulty":  "beginner"
+}

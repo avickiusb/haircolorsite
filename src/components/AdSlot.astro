@@ -1,22 +1,100 @@
 ---
-import adsConfig from '../data/ads.json';
+import adsData from '../data/ads.json';
+
 interface Props {
   id: string;
-  class?: string;
+  type?: 'leaderboard' | 'rectangle' | 'in-article' | 'anchor';
 }
-const { id, class: extraClass = '' } = Astro.props;
-const config = (adsConfig as any).slots.find((s: any) => s.id === id);
-const globalEnabled = (adsConfig as any).globalEnabled;
 
-if (!config) {
-  if (import.meta.env.DEV) console.warn(`[AdSlot] Unknown slot ID: "${id}"`);
-  return null;
-}
-const enabled = globalEnabled && config.enabled;
-if (!enabled) return null;
-const sizeClass = config.size || '';
-const className = `ad ${sizeClass} ${extraClass}`.trim();
+const { id, type = 'leaderboard' } = Astro.props;
+const ads = adsData as any;
+
+// Defensive: handle both string and { code, lang } object formats
+const rawCode = ads.slots?.[id]?.code;
+const adCode = typeof rawCode === 'string' ? rawCode : (rawCode?.code || '');
+
+const isGlobalEnabled = ads.globalEnabled === true;
+const isSlotEnabled = ads.slots?.[id]?.enabled === true;
+const hasCode = adCode.trim() !== '';
+
+// THE KEY FLAG — if any condition fails, we render ZERO output
+const shouldRender = isGlobalEnabled && isSlotEnabled && hasCode;
+
+// Dev-only marker: visible in `npm run dev` but NEVER in production
+// Shows a dashed placeholder so you can see where slots are wired in
+const isDev = import.meta.env.DEV;
+const showDevMarker = isDev && !shouldRender;
+
+const heights: Record<string, string> = {
+  leaderboard: '90px',
+  rectangle: '250px',
+  'in-article': '280px',
+  anchor: '50px'
+};
+const minHeight = heights[type] || '90px';
 ---
-<div class={className} data-slot={id} data-ad-label={config.label}>
-  {config.code ? <Fragment set:html={config.code} /> : <span style="color:var(--ink-3);font-size:var(--text-xs);padding:var(--space-3);text-align:center;display:block;">Advertisement</span>}
-</div>
+
+{shouldRender && (
+  <div class="ad-container" data-ad-slot={id} style={`min-height: ${minHeight};`}>
+    <Fragment set:html={adCode} />
+  </div>
+)}
+
+{showDevMarker && (
+  <div class="ad-dev-marker" data-ad-slot={id}>
+    <span>AD SLOT</span>
+    <code>{id}</code>
+    <em>({type}{isGlobalEnabled ? '' : ' · global OFF'}{!isSlotEnabled ? ' · slot OFF' : ''}{!hasCode ? ' · no code' : ''})</em>
+  </div>
+)}
+
+<style>
+  /* When rendering a real ad: reserve height to prevent CLS */
+  .ad-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 32px auto;
+    overflow: hidden;
+  }
+  .ad-container :global(ins) { width: 100%; }
+
+  /* Dev-only: dashed placeholder — hidden in production via display: none */
+  .ad-dev-marker {
+    width: 100%;
+    min-height: 56px;
+    margin: 24px 0;
+    padding: 12px 16px;
+    border: 2px dashed var(--sig);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--sigbg);
+    color: var(--sig);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .ad-dev-marker span { font-weight: 700; }
+  .ad-dev-marker code {
+    background: var(--card);
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: none;
+    font-size: 11px;
+  }
+  .ad-dev-marker em {
+    font-style: normal;
+    opacity: 0.75;
+    text-transform: none;
+  }
+
+  /* Absolutely guaranteed: production never shows the marker */
+  @media (prefers-reduced-data: reduce) {
+    .ad-dev-marker { display: none; }
+  }
+</style>

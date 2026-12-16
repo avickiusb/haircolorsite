@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import { levelTitle } from '../../../lib/seo';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
-import Strand from '../../../components/Strand.astro';
 import { shades, chemistryRules, getLevelOverride } from '../../../lib/lookups';
 import { levelName, pluralize } from '../../../lib/format';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
@@ -58,156 +57,176 @@ const schema = [
   faqSchema(faqs),
 ];
 ---
+
 <Base title={levelTitle(level, levelShades.length)} description={`Every Level ${level} hair color shade: ${levelShades.length} shades across ${brandCount} brands and ${sortedTones.length} tone families. Chemistry, underlying pigment, and cross-brand reference.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
-    <section style="padding: clamp(32px, 5vw, 56px) 0 clamp(24px, 4vw, 40px);">
-      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center;">
-        <div style="flex: 2 1 460px;">
-          <div class="eyebrow">/colors/level/{level}/</div>
-          <h1 style="font-size: clamp(38px, 6.2vw, 88px);">Level {level} {levelName(level).replace(/^Level \d+ — /, '').toLowerCase()} hair color, every brand</h1>
-          <p class="lead" style="margin-top: 20px;">{levelShades.length} Level {level} shades across {brandCount} brands and {sortedTones.length} tone families, side by side. Same level, different tones and formulas.</p>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;">
+    <!-- HERO SECTION -->
+    <section class="level-hero">
+      <div class="level-hero-grid">
+        <div class="level-hero-text">
+          <div class="eyebrow">Level {level} · {brandCount} Brands</div>
+          <h1 class="level-hero-title">
+            Level {level} {levelName(level).replace(/^Level \d+ — /, '').toLowerCase()} hair color
+          </h1>
+          <p class="level-hero-subtitle">
+            {levelShades.length} Level {level} shades across {brandCount} brands and {sortedTones.length} tone families, side by side. Same level, different tones and formulas.
+          </p>
+          <div class="level-hero-tags">
             <span class="tag tag-sig">Level {level}</span>
             <span class="tag">{brandCount} brands</span>
             <span class="tag">{sortedTones.length} tone families</span>
           </div>
         </div>
-        <div style="flex: 1 1 280px;">
-          <div style="display: flex; gap: 10px; align-items: flex-end;">
-            {heroSwatches.map((s, i) => (
-              <div style={`flex: 1; height: ${[200, 180, 190, 170][i] || 180}px;`}>
-                <Strand primary={s.swatch_hex_primary} highlight={s.swatch_hex_highlight} width="100%" height="100%" radius="6px 6px 40px 40px" />
-              </div>
-            ))}
-          </div>
+        <div class="level-hero-swatches">
+          {heroSwatches.map((s, i) => (
+            <div class="hero-swatch-wrapper">
+              <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary}; width: 100%; height: 100%; border-radius: 8px;`}></div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-      <AdSlot id="level-top" />
+    
+    <AdSlot id="level-top" />
 
+    <!-- EDITORIAL ANSWER -->
+    <section style="padding-top: 48px !important; padding-bottom: 48px !important; max-width: 800px;">
+      <div class="editorial-answer">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Direct Answer</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 0 0 16px 0; line-height: 1.2;">
+          What is Level {level} hair color?
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin: 0; font-weight: 400;">
+          Level {level} is {levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}. When you lighten hair to Level {level}, it exposes {rule?.exposed_underlying_pigment?.toLowerCase() || 'underlying pigment'}. To neutralize it, you need {rule?.neutralizing_base_required || 'the appropriate neutralizing base'}. The {levelShades.length} shades below are grouped by tone family so you can compare across brands at the same level.
+        </p>
+      </div>
+    </section>
 
-    <div class="answer-block">
-      <div class="eyebrow">Short answer</div>
-      <h2>What is Level {level} hair color?</h2>
-      <p>Level {level} is {levelName(level).replace(/^Level \d+ — /, '').toLowerCase()}. When you lighten hair to Level {level}, it exposes {rule?.exposed_underlying_pigment?.toLowerCase() || 'underlying pigment'}. To neutralize it, you need {rule?.neutralizing_base_required || 'the appropriate neutralizing base'}. The {levelShades.length} shades below are grouped by tone family so you can compare across brands at the same level.</p>
-    </div>
-
+    <!-- COLORIST NOTES (Override) -->
     {override?.hero_commentary ? (
-      <section style="padding-top: 0 !important;">
-        <div class="answer-block">
-          <div class="eyebrow">Colorist notes on Level {level}</div>
+      <section style="padding-top: 0 !important; padding-bottom: 48px !important; max-width: 800px;">
+        <div class="editorial-answer">
+          <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">Colorist Notes on Level {level}</div>
           {override.hero_commentary.split('\n\n').map((para: string) => (
-            <p style="margin-top: 12px;">{para}</p>
+            <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); margin-bottom: 16px;">{para}</p>
           ))}
         </div>
       </section>
     ) : null}
-      </div>
+  </div>
 
-      <section class="ink-section">
-        
-      <div class="wrap">
-        <div class="eyebrow">Level chemistry</div>
-        <h2>What hides at Level {level}</h2>
-        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-top: 24px;">
-          <div style="flex: 2 1 460px;">
-            <p style="font-size: 18px; color: #D5D8DE; margin: 0;">{rule ? `Lifting to Level ${level} exposes ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}` : `The underlying pigment at Level ${level} determines which tone family neutralizes it.`}</p>
+  <!-- CHEMISTRY SECTION -->
+  <section class="ink-section">
+    <div class="wrap">
+      <div class="eyebrow">Level chemistry</div>
+      <h2>What hides at Level {level}</h2>
+      <div class="chem-grid">
+        <div class="chem-text">
+          <p>{rule ? `Lifting to Level ${level} exposes ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}` : `The underlying pigment at Level ${level} determines which tone family neutralizes it.`}</p>
+        </div>
+        <div class="chem-visual">
+          <div class="chem-circle-wrap">
+            <div class="chem-circle" style="background: #E19A36;"></div>
+            <div class="chem-label">{rule?.exposed_underlying_pigment || 'Pigment'}</div>
           </div>
-          <div style="flex: 1 1 240px; display: flex; align-items: center; gap: 12px;">
-            <div style="text-align: center;">
-              <div style="width: 84px; height: 84px; border-radius: 50%; background: #E19A36;"></div>
-              <div style="font-family: var(--font-mono); font-size: 13px; color: #A9AFBA; margin-top: 8px;">{rule?.exposed_underlying_pigment || 'Pigment'}</div>
-            </div>
-            <div style="font-family: var(--font-mono); font-size: 28px; color: #F2A58A;">+</div>
-            <div style="text-align: center;">
-              <div style="width: 84px; height: 84px; border-radius: 50%; background: #5A55B0;"></div>
-              <div style="font-family: var(--font-mono); font-size: 13px; color: #A9AFBA; margin-top: 8px;">Neutralizer</div>
-            </div>
-            <div style="font-family: var(--font-mono); font-size: 28px; color: #F2A58A;">=</div>
-            <div style="text-align: center;">
-              <div style="width: 84px; height: 84px; border-radius: 50%; background: #A99A7E;"></div>
-              <div style="font-family: var(--font-mono); font-size: 13px; color: #A9AFBA; margin-top: 8px;">Clean result</div>
-            </div>
+          <div class="chem-op">+</div>
+          <div class="chem-circle-wrap">
+            <div class="chem-circle" style="background: #5A55B0;"></div>
+            <div class="chem-label">Neutralizer</div>
+          </div>
+          <div class="chem-op">=</div>
+          <div class="chem-circle-wrap">
+            <div class="chem-circle" style="background: #A99A7E;"></div>
+            <div class="chem-label">Clean Result</div>
           </div>
         </div>
       </div>
-    
-      </section>
+    </div>
+  </section>
 
-      {override?.neutralizer_guide || override?.underlying_pigment_detail ? (
-        <section class="ink-section" style="background: var(--paper); color: var(--ink);">
-          <div class="wrap">
-            <div class="eyebrow" style="color: var(--sig);">Level {level} neutralizer guide</div>
-            <h2 style="color: var(--ink);">Matching the exact pigment at Level {level}</h2>
-            {override?.underlying_pigment_detail ? (
-              <p style="font-size: 17px; line-height: 1.7; color: var(--ink2); margin-top: 16px; max-width: 72ch;">{override.underlying_pigment_detail}</p>
-            ) : null}
-            {override?.neutralizer_guide ? (
-              <div style="margin-top: 24px; padding: 20px; border-left: 3px solid var(--sig); background: var(--card); border-radius: 6px;">
-                <div class="eyebrow" style="color: var(--sig);">Which neutralizers work</div>
-                {override.neutralizer_guide.split('\n\n').map((para: string) => (
-                  <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{para}</p>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
-
+  <!-- NEUTRALIZER GUIDE (Override) -->
+  {override?.neutralizer_guide || override?.underlying_pigment_detail ? (
+    <section class="ink-section" style="background: var(--paper); color: var(--ink); border-top: 1px solid var(--line);">
       <div class="wrap">
+        <div class="eyebrow" style="color: var(--sig);">Level {level} neutralizer guide</div>
+        <h2 style="color: var(--ink);">Matching the exact pigment at Level {level}</h2>
+        {override?.underlying_pigment_detail ? (
+          <p style="font-size: 17px; line-height: 1.7; color: var(--ink2); margin-top: 16px; max-width: 72ch;">{override.underlying_pigment_detail}</p>
+        ) : null}
+        {override?.neutralizer_guide ? (
+          <div style="margin-top: 24px; padding: 24px; border-left: 3px solid var(--sig); background: var(--card);">
+            <div class="eyebrow" style="color: var(--sig);">Which neutralizers work</div>
+            {override.neutralizer_guide.split('\n\n').map((para: string) => (
+              <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: var(--ink2);">{para}</p>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  ) : null}
 
-    <section>
+  <div class="wrap">
+    <!-- SHADE LIST BY TONE -->
+    
+    <AdSlot id="level-mid" type="rectangle" />
+    <section style="margin-top: 48px;">
       <div class="section-head">
         <h2>All Level {level} shades by tone</h2>
         <span class="tag">{sortedTones.length} families</span>
       </div>
-      {sortedTones.map(([tone, group], i) => (
-        <details open={i === 0}>
-          <summary style="cursor: pointer; font-weight: 700; font-size: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display);">
-            {tone} <span style="color: var(--mute); font-weight: 400; font-family: var(--font-body); font-size: 15px;">({pluralize(group.length, 'shade')})</span>
-          </summary>
-          <div class="grid grid-4" style="margin: 20px 0 32px;">
-            {group.map(s => (
-              <a href={`/shade/${s.product_line_slug}/${s.slug}/`} class="shade-card-lg" style="text-decoration: none;">
-                <Strand primary={s.swatch_hex_primary} highlight={s.swatch_hex_highlight} width="100%" height="110px" radius="0" />
-                <div class="body">
-                  <div class="code">{s.shade_code}</div>
-                  <div class="name">{s.shade_name}</div>
-                  <div class="line">{s.product_line}</div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </details>
-      ))}
+      
+      <div class="tone-accordions">
+        {sortedTones.map(([tone, group], i) => (
+          <details class="tone-accordion" open={i === 0}>
+            <summary class="tone-summary">
+              {tone} <span class="tone-count">{pluralize(group.length, 'shade')}</span>
+            </summary>
+            <div class="tone-grid">
+              {group.map(s => (
+                <a href={`/shade/${s.product_line_slug}/${s.slug}/`} class="tone-card">
+                  <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary}; width: 100%; aspect-ratio: 1/1; border-radius: 6px;`}></div>
+                  <div class="tone-card-body">
+                    <div class="tone-card-code">{s.shade_code}</div>
+                    <div class="tone-card-name">{s.shade_name}</div>
+                    <div class="tone-card-line">{s.product_line}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
     </section>
 
+    <!-- BEST TONERS (Override) -->
     {override?.best_toners && override.best_toners.length > 0 ? (
-      <section>
+      
+    <section style="margin-top: 48px;">
         <div class="section-head">
           <h2>Best Level {level} toners & shades</h2>
           <span class="tag">{override.best_toners.length} picks</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px;">
           {override.best_toners.map((t: any) => (
-            <div class="card" style="padding: 18px;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px;">
-                <div style="font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--ink);">{t.code}</div>
-                <span class="tag" style="font-size: 10px;">{t.brand}</span>
+            <div class="card" style="padding: 24px; border: 1px solid var(--line);">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px;">
+                <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--ink);">{t.code}</div>
+                <span class="tag" style="font-size: 11px;">{t.brand}</span>
               </div>
-              <div style="font-size: 13px; color: var(--mute); margin-bottom: 10px;">{t.line} {t.shade_name ? '· ' + t.shade_name : ''}</div>
-              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{t.why}</p>
+              <div style="font-size: 14px; color: var(--mute); margin-bottom: 12px;">{t.line} {t.shade_name ? '· ' + t.shade_name : ''}</div>
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2);">{t.why}</p>
             </div>
           ))}
         </div>
+        
         {override?.common_mistakes && override.common_mistakes.length > 0 ? (
-          <div class="warn-note" style="margin-top: 24px;">
-            <span class="label">Common mistakes</span>
-            <ul style="margin: 8px 0 0; padding-left: 20px;">
+          <div style="margin-top: 32px; border-top: 1px solid var(--line); padding-top: 32px;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">Common mistakes at Level {level}</h3>
+            <ul style="margin: 0; padding-left: 20px;">
               {override.common_mistakes.map((m: string) => (
-                <li style="margin-bottom: 6px; font-size: 14px; line-height: 1.6;">{m}</li>
+                <li style="margin-bottom: 8px; font-size: 15px; line-height: 1.6; color: var(--ink2);">{m}</li>
               ))}
             </ul>
           </div>
@@ -215,18 +234,22 @@ const schema = [
       </section>
     ) : null}
 
-    <section class="faq">
-      <h2>Frequently asked questions</h2>
+    <!-- FAQ -->
+    <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
       {faqs.map(f => (
-        <details>
-          <summary>{f.question}</summary>
-          <div class="answer">{f.answer}</div>
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ink2);">{f.answer}</div>
         </details>
       ))}
     </section>
 
-          <AdSlot id="level-end" />
-<div class="related-links">
+    <AdSlot id="level-end" />
+    
+    <div class="related-links" style="margin-top: 48px;">
       <div class="related-label">Related</div>
       <div class="related-items">
         <a href="/colors/">All color families</a>
@@ -235,4 +258,44 @@ const schema = [
       </div>
     </div>
   </div>
+
+  <style is:global>
+    /* Level Hero */
+    .level-hero { padding: clamp(32px, 5vw, 56px) 0; }
+    .level-hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+    .level-hero-title { font-family: var(--font-heading); font-size: clamp(38px, 5vw, 64px); font-weight: 800; line-height: 1.05; margin: 12px 0 20px 0; letter-spacing: -0.02em; }
+    .level-hero-subtitle { font-size: 17px; line-height: 1.6; color: var(--ink2); max-width: 60ch; }
+    .level-hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+    .level-hero-swatches { display: flex; gap: 12px; align-items: flex-end; justify-content: flex-end; }
+    .hero-swatch-wrapper { flex: 1; aspect-ratio: 3/4; max-width: 100px; }
+
+    /* Chemistry Section */
+    .chem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 32px; }
+    .chem-text p { font-size: 18px; line-height: 1.6; color: #D5D8DE; margin: 0; }
+    .chem-visual { display: flex; align-items: center; gap: 16px; justify-content: flex-start; }
+    .chem-circle-wrap { text-align: center; }
+    .chem-circle { width: 84px; height: 84px; border-radius: 50%; margin-bottom: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+    .chem-label { font-family: var(--font-mono); font-size: 13px; color: #A9AFBA; }
+    .chem-op { font-family: var(--font-mono); font-size: 28px; color: #F2A58A; }
+
+    /* Accordions */
+    .tone-accordion { border-bottom: 1px solid var(--line); }
+    .tone-summary { cursor: pointer; font-weight: 700; font-size: 20px; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-heading); list-style: none; }
+    .tone-summary::-webkit-details-marker { display: none; }
+    .tone-count { color: var(--mute); font-weight: 400; font-family: var(--font-body); font-size: 15px; }
+    .tone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .tone-card { text-decoration: none; display: flex; flex-direction: column; gap: 12px; }
+    .tone-card-body { display: flex; flex-direction: column; gap: 4px; }
+    .tone-card-code { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--ink); }
+    .tone-card-name { font-size: 13px; color: var(--ink2); line-height: 1.3; }
+    .tone-card-line { font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .level-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .level-hero-swatches { justify-content: flex-start; order: -1; }
+      .hero-swatch-wrapper { max-width: 80px; }
+      .chem-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
 </Base>

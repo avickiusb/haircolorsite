@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_9227034346",
+    "hero_commentary":  "07V Crushed Amethyst is the Level 7 violet of the Shades EQ palette — the shade that cools warmth on darker blondes and light browns where 09V Platinum Ice would over-cool and turn the canvas grey. On a Level 7 with visible gold or copper, 07V neutralizes the warmth toward neutral cool without tipping into icy. This is the correct shade for clients who are \u0027warm dark blonde\u0027 and want to be \u0027cool dark blonde\u0027 — not for clients going platinum. On a true Level 9 or 10, 07V deposits visibly deeper and reads slightly grey because the violet is calibrated for Level 7 depth, not for very light blonde canvas.\n\nThe most common mistake is using 07V as a substitute for 09V on a Level 9-10 blonde. It is a different tool. 07V is the cool-corrector for the Level 6-8 warm zone where 09V would be too aggressive. It is also the shade for refreshing a warm brunette who wants a cool reset without lifting levels. Redken\u0027s 1001 Blondes collection lists 07V in the violet family alongside 09V and 010VV — each calibrated for a different level, not interchangeable.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 07V + Shades EQ Processing Solution (1:1), apply to natural or pre-lightened Level 6-8 hair with visible warmth, process 20 minutes at room temperature. Standard gloss or full-deposit application.",
+                           "full_grey":  "Same 1:1 with Processing Solution. For up to 70% grey coverage, extend process time to 40 minutes at room temperature. Shades EQ is demi-permanent — for 100% grey coverage, use a permanent line.",
+                           "lower_lift":  "For a subtle cooling effect on natural Level 6-7 hair, dilute 07V with Crystal Clear at 50% (or per the Redken Pro \u0027maximum dilution\u0027 formula: 15ml Shades EQ + 45ml Crystal Clear, 3:1 dilution). Then mix 1:1 with Processing Solution. Do NOT change the color-to-Processing-Solution ratio.",
+                           "notes":  "Never mix with oxidative developers — Shades EQ requires the matching Processing Solution (2% H₂O₂, acidic pH). For resistant hair, Redken allows 15 minutes under a pre-heated warm dryer with a plastic cap, then cool 5 minutes, then process an additional 20 minutes at room temperature."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "09V",
+                          "when_this":  "Use 07V Crushed Amethyst when the target is a cool Level 7 dark blonde / light brown — warm hair that needs cooling without tipping into icy or grey.",
+                          "when_other":  "Use 09V Platinum Ice when the target is platinum or near-platinum — Level 9-10 canvas where the violet neutralizes pale yellow without darkening the result."
+                      },
+    "application_notes":  [
+                              "Zero lift — 07V cannot lighten. Pre-lighten to Level 7 minimum, or use on natural Level 6-7 hair for cool correction.",
+                              "20 minute standard process time at room temperature. Up to 40 minutes for up to 70% grey coverage.",
+                              "Fade: typically 4-6 weeks (industry standard for demi-permanent, not an official Redken spec).",
+                              "On a Level 9-10 blonde, 07V reads deeper and slightly grey — for platinum canvas, use 09V or 010VV.",
+                              "Pairs well with 07NB Irish Crème at 50/50 for a softer, less overtly cool result, or with 07N Mirage at 50/50 for a neutral-cool dark blonde."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What is the official name of Redken 07V?",
+                           "a":  "The official Redken name for 07V is Crushed Amethyst. Some third-party databases list it as \u0027Violet Ice\u0027 — this is not the official Redken shade name. The correct name is Crushed Amethyst."
+                       },
+                       {
+                           "q":  "What level is 07V Crushed Amethyst?",
+                           "a":  "07V is a Level 7 violet — a medium-dark blonde (Level 7) with a violet reflect. It is designed to cool gold and copper warmth on Level 6-8 hair, not to tone Level 9-10 platinum."
+                       },
+                       {
+                           "q":  "What is the difference between 07V and 09V?",
+                           "a":  "Both are violet Shades EQ shades, but at different levels. 07V Crushed Amethyst is calibrated for Level 7 canvas — it cools warm dark blondes and light browns. 09V Platinum Ice is calibrated for Level 9 platinum — it neutralizes pale yellow on very light blonde. Using 09V on Level 7 reads grey; using 07V on Level 10 reads deeper and slightly muddy."
+                       },
+                       {
+                           "q":  "Why did 07V turn my hair grey?",
+                           "a":  "Either the canvas was too light (Level 9-10 where 09V would be correct), or the violet was over-applied on porous hair. 07V is designed for Level 7 cool correction — on Level 9-10 canvas it deposits too deep and reads grey rather than cool."
+                       },
+                       {
+                           "q":  "How long does 07V Crushed Amethyst last?",
+                           "a":  "Typically 4-6 weeks (industry estimate — Redken does not publish a specific fade window). Violet tones fade gradually toward warm blonde by week 6."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken official usage guide + Redken 1001 Blondes collection",
+    "difficulty":  "intermediate"
+}

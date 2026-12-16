@@ -1,0 +1,734 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SearchBar from '../components/SearchBar.astro';
+import shades from '../data/hair_shades.json';
+import { COLOR_FAMILIES } from '../lib/families';
+import { getUniqueBrands, slugify } from '../lib/lookups';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/search/`;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Search' }];
+const initialQuery = Astro.url.searchParams.get('q') || '';
+
+// ─── Popular shade codes (by shade count) ───
+const codeInfo: Record<string, { display: string; count: number; brands: Set<string> }> = {};
+for (const s of shades as any[]) {
+  const norm = String(s.shade_code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^0+(?=\d)/, '');
+  if (!norm) continue;
+  if (!codeInfo[norm]) codeInfo[norm] = { display: s.shade_code, count: 0, brands: new Set() };
+  codeInfo[norm].count++;
+  codeInfo[norm].brands.add(s.brand_title || '');
+}
+const topCodes = Object.entries(codeInfo)
+  .map(([norm, info]) => ({ norm, display: info.display, count: info.count, brandCount: info.brands.size }))
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 24);
+
+// ─── Top brands ───
+const topBrands = getUniqueBrands().slice(0, 17);
+
+// ─── Color families ───
+const families = COLOR_FAMILIES.filter((f: any) => f.slug !== 'warm' && f.slug !== 'cool'); // skip composite to avoid duplication
+
+// ─── FAQ ───
+const faqs = [
+  {
+    question: 'What can I search for on this page?',
+    answer: 'You can search by shade code (7/1, 09V, 613), brand name (Wella, Redken, L\'Oréal), shade name (Platinum Ice, Café Au Lait), or tone family (ash blonde, cool brown, copper). Search matches every token in your query against brand, product line, code, name, and tone — so "Wella 7/1" or "Redken cool blonde" both work.',
+  },
+  {
+    question: 'How do I find a cross-brand equivalent for a specific shade?',
+    answer: 'Two ways. First, search for the shade and open its page — every shade page lists verified equivalents across all brands at the same level and tone. Second, browse our 484 conversion charts at /convert/ — each chart compares every shade in one product line against another brand\'s entire palette.',
+  },
+  {
+    question: 'Why doesn\'t my search return results?',
+    answer: 'Try: (1) the code without punctuation — 71 instead of 7/1; (2) the brand name alone — "Redken" instead of "Redken 09V"; (3) a partial name — "Platinum" instead of "Platinum Ice"; (4) alternate spelling — "Oreal" instead of "Oréal". Our database has 2,656 shades; if you know the exact code, the search should find it.',
+  },
+  {
+    question: 'What is the difference between a shade code and a shade name?',
+    answer: 'A shade code is the alphanumeric identifier in a brand\'s numbering system (7/1, 09V, 6N). A shade name is the marketing name a brand gives the color (Platinum Ice, Medium Ash Blonde). The same shade code in different brands often has different names. Search works for both — try "09V" or "Platinum Ice" to find the same Redken shade.',
+  },
+  {
+    question: 'Can I search by brand and tone together?',
+    answer: 'Yes. Type "Wella ash blonde" or "Redken cool brown" to narrow results. Search matches every token in your query against brand, line, code, name, and tone family. The more specific the query, the fewer results you see — this is useful when you know you want a specific brand\'s take on a shade.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Search 2,656 Hair Color Shades',
+    description: 'Search every hair color shade by code, brand, name, or tone. Instant cross-brand matching across 37 product lines.',
+    url: canon,
+  },
+  breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Search', href: canon }]),
+  faqSchema(faqs),
+];
+---
+
+<Base title="Search 2,656 Hair Color Shades — By Code, Brand, or Tone" description="Search every hair color shade by code, brand, name, or tone. Instant cross-brand matching across 37 product lines." canonical={canon} jsonLd={schema}>
+  <div class="wrap" style="max-width: 900px;">
+
+    <Breadcrumb items={crumbs} />
+
+    <!-- HERO -->
+    <section class="search-hero">
+      <div class="eyebrow">Search</div>
+      <h1 class="search-h1">Find any hair color shade</h1>
+      <p class="lead search-lead">
+        Type a shade code (7/1), a brand (Wella), a name (Platinum Ice), or a tone (ash blonde). Instant search across all 2,656 shades in the database.
+      </p>
+      <SearchBar variant="large" value={initialQuery} autofocus={!initialQuery} />
+    </section>
+
+    <!-- EMPTY STATE (shown when no query) -->
+    <div id="empty-state">
+
+      <!-- HOW IT WORKS -->
+      <section class="search-section">
+        <h2 class="section-title">What you can search for</h2>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <div class="howto-label">By code</div>
+            <div class="howto-examples">7/1 · 09V · 613 · 6N</div>
+            <p class="howto-desc">Type any shade code exactly as it appears on the box or salon chart. Punctuation is ignored — 7/1, 7.1, 7-1, and 71 all find the same results.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-label">By brand</div>
+            <div class="howto-examples">Wella · Redken · Majirel</div>
+            <p class="howto-desc">Find every shade in a brand or product line. Search works for full names, partial names, or line names.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-label">By name</div>
+            <div class="howto-examples">Platinum Ice · Café Au Lait</div>
+            <p class="howto-desc">Search by the shade's marketing name — useful when you know the color but not the code.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-label">By tone</div>
+            <div class="howto-examples">ash blonde · cool brown · copper</div>
+            <p class="howto-desc">Search by tone family or color description to see every shade that matches.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- POPULAR CODES -->
+      <section class="search-section">
+        <h2 class="section-title">Most-searched shade codes</h2>
+        <p class="section-desc">These codes appear across many brands — clicking one shows every match grouped by brand.</p>
+        <div class="code-grid">
+          {topCodes.map((c) => (
+            <a href={`/search/?q=${encodeURIComponent(c.display)}`} class="code-chip" title={`${c.count} shades across ${c.brandCount} brands`}>
+              <span class="code-chip-code">{c.display}</span>
+              <span class="code-chip-count">{c.count}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- BRANDS -->
+      <section class="search-section">
+        <h2 class="section-title">Search by brand</h2>
+        <p class="section-desc">Jump directly to a brand hub to see its full shade lineup and product lines.</p>
+        <div class="brand-grid">
+          {topBrands.map((b: any) => (
+            <a href={`/brands/${b.slug}/`} class="brand-card">
+              <span class="brand-card-name">{b.name}</span>
+              <span class="brand-card-count">{b.count}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- COLOR FAMILIES -->
+      <section class="search-section">
+        <h2 class="section-title">Search by color family</h2>
+        <p class="section-desc">Browse shades grouped by their dominant tone — from natural blonde to vivid copper.</p>
+        <div class="family-grid">
+          {families.map((f: any) => (
+            <a href={`/colors/family/${f.slug}/`} class="family-card">
+              <span class="family-card-name">{f.label.replace(' Hair Color', '')}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="search-section">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <div class="faq">
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary class="faq-q">{f.question}</summary>
+              <div class="faq-a">{f.answer}</div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- BROWSE DIRECTORIES -->
+      <section class="search-section">
+        <h2 class="section-title">Browse directories</h2>
+        <p class="section-desc">Search doesn't find what you need? Try one of our main directories.</p>
+        <div class="browse-grid">
+          <a href="/chart/" class="browse-card">
+            <div class="browse-title">The Color Chart</div>
+            <div class="browse-desc">All 2,656 shades, grouped visually by tone</div>
+          </a>
+          <a href="/colors/" class="browse-card">
+            <div class="browse-title">Color families</div>
+            <div class="browse-desc">14 families from blonde to black</div>
+          </a>
+          <a href="/brands/" class="browse-card">
+            <div class="browse-title">Brand directory</div>
+            <div class="browse-desc">17 brands, 37 product lines</div>
+          </a>
+          <a href="/convert/" class="browse-card">
+            <div class="browse-title">Conversion charts</div>
+            <div class="browse-desc">484 cross-brand conversion tables</div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div id="loading-state" style="display: none;">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <!-- RESULTS STATE -->
+    <div id="results-state" style="display: none;">
+      <div class="results-header">
+        <div class="eyebrow" id="result-count"></div>
+      </div>
+      <div id="results-body"></div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const input = document.querySelector('.search-form--large input');
+      const emptyState = document.getElementById('empty-state');
+      const loadingState = document.getElementById('loading-state');
+      const resultsState = document.getElementById('results-state');
+      const resultsBody = document.getElementById('results-body');
+      const resultCount = document.getElementById('result-count');
+
+      let index = null;
+      let indexLoaded = false;
+      let debounceTimer = null;
+
+      // ─── NOINDEX INJECTION for query URLs ───
+      // Ensures /search/?q=anything is not indexed while /search/ remains indexable
+      function ensureNoindex() {
+        if (document.querySelector('meta[name="robots"][content*="noindex"]')) return;
+        const meta = document.createElement('meta');
+        meta.setAttribute('name', 'robots');
+        meta.setAttribute('content', 'noindex, follow');
+        document.head.appendChild(meta);
+      }
+
+      // Add noindex on initial load if q param exists
+      if (new URLSearchParams(location.search).get('q')) {
+        ensureNoindex();
+      }
+
+      function esc(s) {
+        const str = String(s || '');
+        return str.replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function normalizeCode(s) {
+        return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^0+(?=\d)/, '');
+      }
+
+      async function loadIndex() {
+        if (indexLoaded) return index;
+        const res = await fetch('/shade-index.json');
+        index = await res.json();
+        indexLoaded = true;
+        return index;
+      }
+
+      function showState(name) {
+        emptyState.style.display = 'none';
+        loadingState.style.display = 'none';
+        resultsState.style.display = 'none';
+        if (name === 'empty') emptyState.style.display = 'block';
+        else if (name === 'loading') loadingState.style.display = 'block';
+        else if (name === 'results') resultsState.style.display = 'block';
+      }
+
+      function search(data, query) {
+        const q = query.trim();
+        if (!q) return { groups: [], total: 0 };
+
+        const normQ = normalizeCode(q);
+        const lq = q.toLowerCase();
+        const tokens = lq.split(/\s+/).filter(Boolean);
+
+        const exactMatches = [];
+        const codeMatches = [];
+        const nameMatches = [];
+
+        for (const s of data) {
+          const code = String(s.c || '').toUpperCase();
+          const shadeName = String(s.n || s.name || '').toLowerCase();
+          const brand = String(s.b || '').toLowerCase();
+          const line = String(s.ln || '').toLowerCase();
+
+          if (normQ && code === normQ) {
+            exactMatches.push(s);
+            continue;
+          }
+
+          if (normQ && normQ.length >= 2 && code.indexOf(normQ) === 0) {
+            codeMatches.push(s);
+            continue;
+          }
+
+          const haystack = [shadeName, brand, line, code.toLowerCase()].join(' ');
+          const allTokensMatch = tokens.every((t) => haystack.indexOf(t) !== -1);
+          if (allTokensMatch) {
+            nameMatches.push(s);
+          }
+        }
+
+        const groups = [];
+        if (exactMatches.length) groups.push({ label: 'Exact match', items: exactMatches.slice(0, 20) });
+        if (codeMatches.length) groups.push({ label: 'Similar codes', items: codeMatches.slice(0, 20) });
+        if (nameMatches.length) groups.push({ label: 'Other matches', items: nameMatches.slice(0, 30) });
+
+        return { groups, total: exactMatches.length + codeMatches.length + nameMatches.length };
+      }
+
+      function renderResults(query, data) {
+        const result = search(data, query);
+        if (result.total === 0) {
+          resultCount.textContent = 'No matches for "' + query + '"';
+          resultsBody.innerHTML = '<div style="padding: 48px 0; text-align: center; color: var(--mute); font-size: 15px;">Try a different code, brand name, or tone.</div>';
+          showState('results');
+          return;
+        }
+
+        resultCount.textContent = result.total + ' result' + (result.total === 1 ? '' : 's') + ' for "' + query + '"';
+
+        resultsBody.innerHTML = result.groups.map((group) => {
+          const cards = group.items.map((s) => {
+            const code = esc(s.c || '');
+            const brand = esc(s.b || '');
+            const lineName = esc(s.ln || '');
+            const hexA = s.p || '#e0e0e0';
+            const hexB = s.h || hexA;
+            const href = '/shade/' + s.ls + '/' + s.s + '/';
+            const level = s.l || '?';
+            const tone = esc(s.t || '');
+            return (
+              '<a href="' + href + '" class="result-card">' +
+                '<div class="hair-texture result-swatch" style="--a:' + hexA + ';--b:' + hexB + ';"></div>' +
+                '<div class="result-info">' +
+                  '<div class="result-code">' + code + '</div>' +
+                  '<div class="result-brand">' + brand + '</div>' +
+                  '<div class="result-line">' + lineName + '</div>' +
+                '</div>' +
+                '<div class="result-meta">' +
+                  (level !== '?' ? '<span class="result-tag">L' + level + '</span>' : '') +
+                  (tone ? '<span class="result-tag result-tag--tone">' + tone + '</span>' : '') +
+                '</div>' +
+              '</a>'
+            );
+          }).join('');
+
+          return (
+            '<div class="result-group">' +
+              '<div class="result-group-label">' + esc(group.label) + ' <span class="result-group-count">' + group.items.length + '</span></div>' +
+              '<div class="result-list">' + cards + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        showState('results');
+      }
+
+      async function runSearch(query) {
+        if (!query.trim()) {
+          showState('empty');
+          return;
+        }
+
+        // Ensure noindex is added when a query is active
+        ensureNoindex();
+
+        showState('loading');
+
+        try {
+          const data = await loadIndex();
+          renderResults(query, data);
+        } catch (e) {
+          resultCount.textContent = 'Search error';
+          resultsBody.innerHTML = '<div style="padding: 48px 0; text-align: center; color: var(--mute);">Could not load search index. Please refresh.</div>';
+          showState('results');
+        }
+      }
+
+      function updateUrl(q) {
+        try {
+          const url = new URL(window.location.href);
+          if (q.trim()) url.searchParams.set('q', q.trim());
+          else url.searchParams.delete('q');
+          window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
+      }
+
+      input.addEventListener('input', (e) => {
+        const q = e.target.value;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          updateUrl(q);
+          runSearch(q);
+        }, 300);
+      });
+
+      const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+      if (initialQ) {
+        runSearch(initialQ);
+      } else {
+        showState('empty');
+      }
+    })();
+  </script>
+
+  <style is:global>
+    /* Hero */
+    .search-hero {
+      padding-top: clamp(24px, 3vw, 40px) !important;
+      padding-bottom: 32px !important;
+      text-align: center;
+    }
+    .search-h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 12px 0 20px 0;
+    }
+    .search-lead {
+      max-width: 62ch;
+      margin: 0 auto 32px;
+      font-size: 17px;
+      color: var(--ink2);
+    }
+
+    /* Section structure */
+    .search-section {
+      padding: 40px 0 !important;
+      border-top: 1px solid var(--line);
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(22px, 2.6vw, 28px);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px 0;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--ink2);
+      line-height: 1.6;
+      margin: 0 0 20px 0;
+      max-width: 62ch;
+    }
+
+    /* How it works */
+    .howto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .howto-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--card);
+    }
+    .howto-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sig);
+      margin-bottom: 8px;
+    }
+    .howto-examples {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .howto-desc {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Popular codes */
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    .code-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--card);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 150ms, background 150ms;
+    }
+    .code-chip:hover {
+      border-color: var(--ink);
+      background: var(--paper);
+      text-decoration: none;
+    }
+    .code-chip-code {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .code-chip-count {
+      font-size: 11px;
+      color: var(--mute);
+    }
+
+    /* Brands */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 8px;
+    }
+    .brand-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--card);
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 150ms;
+    }
+    .brand-card:hover {
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-card-name {
+      font-weight: 600;
+    }
+    .brand-card-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--mute);
+    }
+
+    /* Families */
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+    }
+    .family-card {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--card);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 150ms;
+    }
+    .family-card:hover {
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* FAQ */
+    .faq {
+      border-top: 1px solid var(--line);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 0;
+    }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      padding: 16px 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--sig);
+      margin-left: 16px;
+    }
+    .faq-item[open] .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 0 20px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink2);
+      max-width: 75ch;
+    }
+
+    /* Browse grid */
+    .browse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .browse-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--card);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 150ms;
+    }
+    .browse-card:hover {
+      border-color: var(--ink);
+      text-decoration: none;
+    }
+    .browse-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .browse-desc {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.4;
+    }
+
+    /* Loading skeleton */
+    .skeleton-card {
+      height: 76px;
+      margin-bottom: 10px;
+      border-radius: var(--r-md);
+      background: linear-gradient(90deg, var(--paper) 0%, var(--chip-hover) 50%, var(--paper) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Results */
+    .results-header {
+      padding-top: 32px;
+      padding-bottom: 16px;
+    }
+    .result-group {
+      margin-bottom: 32px;
+    }
+    .result-group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+    }
+    .result-group-count { color: var(--sig); }
+    .result-list { display: flex; flex-direction: column; gap: 8px; }
+    .result-card {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--card);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 150ms;
+    }
+    .result-card:hover { border-color: var(--ink); text-decoration: none; }
+    .result-swatch { width: 48px; height: 64px; border-radius: 6px; }
+    .result-code {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .result-brand { font-size: 13px; color: var(--ink2); margin-top: 2px; }
+    .result-line { font-size: 12px; color: var(--mute); margin-top: 2px; }
+    .result-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+    .result-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: var(--r-sm);
+      background: var(--chip-hover);
+      color: var(--ink2);
+      white-space: nowrap;
+    }
+    .result-tag--tone { background: var(--sigbg); color: var(--sig); }
+
+    @media (max-width: 600px) {
+      .result-card { grid-template-columns: 40px 1fr; gap: 12px; }
+      .result-swatch { width: 40px; height: 54px; }
+      .result-meta {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        margin-top: 4px;
+      }
+    }
+  </style>
+</Base>

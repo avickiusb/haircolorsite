@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_ce0e0de1ba",
+    "hero_commentary":  "Majirel 7.1 is L\u0027Oréal\u0027s direct answer to Wella Koleston 7/1 — same Level 7, same ash reflect, different chemistry. The most important difference for anyone converting formulas: Majirel mixes 1:1.5 with Oxydant Creme (not 1:1 like Koleston), which means a 30g tube of 7.1 needs 45g of developer, not 30g. Get that ratio wrong and the result will be under-processed or over-diluted. The second difference is texture — Majirel\u0027s Ionène G + Incell complex gives the color a slightly thicker consistency that clings better to grey hair, which is why stylists often prefer it for clients with 50%+ grey coverage needs.\n\nThe reflect itself is nearly identical to Koleston 7/1 — both are Level 7 ash blondes that neutralize warmth without reading grey. Where Majirel pulls ahead is longevity: the Ionène G complex gradually repairs the hair fiber over multiple applications, so clients on recurring Majirel formulas often report their hair feels healthier over time than those on equivalent Koleston formulas. Where Koleston pulls ahead is lift — Koleston\u0027s ME+ dye molecule is more aggressive at lifting, so for clients starting below Level 7 who need 2 levels of lift, Koleston 7/1 with 30 vol will reach Level 7 more reliably than Majirel 7.1 with 30 vol.",
+    "mixing_formula":  {
+                           "standard":  "1 part Majirel 7.1 + 1.5 parts Oxydant Creme (L\u0027Oréal\u0027s developer), typically at 6% (20 vol). Example: 30g 7.1 + 45g Oxydant Creme. Apply to dry hair, process 35 minutes at room temperature. Do NOT mix at 1:1 — that is the Wella ratio, not Majirel\u0027s.",
+                           "full_grey":  "Same 1:1.5 ratio, extend process time to 35 minutes (Majirel\u0027s standard is already 35 min). For clients with 70%+ grey, consider Majirel 7.0 (full neutral) or 7.00 (intense natural) instead — 7.1\u0027s ash reflect can read cool on pure white hair.",
+                           "lower_lift":  "On already-colored hair at Level 7 (deposit only), use 3% (10 vol) Oxydant Creme at the same 1:1.5 ratio, process 20-30 minutes for gloss-level deposit without lift.",
+                           "notes":  "Never substitute Wella Welloxon Perfect or Redken Processing Solution for Majirel — the Oxydant Creme is calibrated specifically for L\u0027Oréal\u0027s pigment system. Using the wrong developer produces unpredictable results. The 1:1.5 ratio (unlike Koleston\u0027s 1:1) means a 30g tube makes 75g of mixed color — enough for a full-root application on medium-length hair, whereas the same tube of Koleston would make only 60g."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "8.1",
+                          "when_this":  "Use 7.1 when the target is a soft Level 7 ash blonde with warmth neutralized but no visible grey cast — the natural-looking cool blonde that most clients actually want.",
+                          "when_other":  "Use 8.1 when the target is a lighter, brighter ash blonde — Level 8 reads more like sunlit cool blonde than the shaded depth of Level 7."
+                      },
+    "application_notes":  [
+                              "Mix ratio is 1:1.5 with Oxydant Creme, NOT 1:1 like Wella Koleston. A 30g tube needs 45g developer, not 30g.",
+                              "Processing: 35 minutes standard at room temperature. Do not shorten below 30 minutes — Majirel\u0027s Ionène G complex needs the full 35 to achieve pigment deposit and fiber conditioning.",
+                              "Up to 100% grey coverage at Level 7 with 20 vol — same as Koleston.",
+                              "Fade: typically 5-6 weeks (industry estimate — L\u0027Oréal does not publish a specific fade window).",
+                              "Pairs well with Majirel 7.0 at 50/50 to soften the ash if the client finds 7.1 reads too cool on their skin tone."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What is the Majirel mixing ratio?",
+                           "a":  "Majirel mixes 1:1.5 with Oxydant Creme — 1 part color to 1.5 parts developer. A 30g tube of Majirel 7.1 needs 45g of Oxydant Creme at the chosen volume. This is different from Wella Koleston\u0027s 1:1 ratio and from Redken\u0027s 1:1 processing solution ratio."
+                       },
+                       {
+                           "q":  "What is the Wella equivalent of Majirel 7.1?",
+                           "a":  "Wella Koleston Perfect 7/1 is the closest direct match — same Level 7, same ash reflect, both permanent oxidative. The differences are mix ratio (Majirel 1:1.5 vs Koleston 1:1) and processing time (Majirel 35 min vs Koleston 30-40 min). The result is close enough that most clients won\u0027t notice a difference if the developer volumes match."
+                       },
+                       {
+                           "q":  "Can Majirel 7.1 cover grey?",
+                           "a":  "Yes — up to 100% grey coverage with 20 vol at 35 minutes. Note that the .1 ash reflect can read cool on pure white hair; some stylists mix 7.1 with 7.0 at 50/50 for clients who want a more natural grey blend without visible cool."
+                       },
+                       {
+                           "q":  "Why did my Majirel 7.1 turn out too warm or too cool?",
+                           "a":  "Two common causes. If too warm: the canvas had residual warmth the ash couldn\u0027t fully neutralize — pre-lighten to a cleaner Level 7 base, or use a stronger ash like 7.11. If too cool or grey: the ash reflect is reading strong on porous or pre-lightened hair — mix with 7.0 or 7.3 at 50/50 to soften."
+                       },
+                       {
+                           "q":  "What is the difference between Majirel and Majirel Cool Cover?",
+                           "a":  "Majirel is the standard permanent oxidative line. Majirel Cool Cover is a reformulated version specifically for grey coverage with cooler reflect — it provides stronger ash and neutral tones on white hair. Use standard Majirel 7.1 for tone deposit on natural or colored hair, Cool Cover for clients with 50%+ grey who want a cool result."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "L\u0027Oréal Professionnel Majirel official documentation",
+    "difficulty":  "intermediate"
+}

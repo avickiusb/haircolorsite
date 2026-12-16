@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_e5d2c3c5e8",
+    "hero_commentary":  "Igora Royal 9-98 is one of the most searched cool blondes in the Schwarzkopf palette — a Level 9 with the -98 suffix that Schwarzkopf markets as an ultra-cool, brass-killing blonde. What makes it distinctive: -98 in the Igora Royal system is a double-tone code where 9 is violet and 8 is red, but in this specific shade the violet dominates the visible reflect while the red provides back-tone support that keeps the result from going flat or grey. The effect is a cool blonde with depth rather than an icy flat platinum — \u0027expensive cool blonde\u0027 rather than \u0027silver hair.\u0027\n\nThe conversion appeal of 9-98 is that it lives in the same functional space as Redken 09V and Wella 9/1 but with a different chemistry — which makes it a common dupe target for 09V specifically. Stylists who use 09V but want to switch to Schwarzkopf often land on 9-98 as the closest cross-brand equivalent. The catch: Igora Royal is a permanent line with 1:1 ratio and 30-45 minute processing (much hotter than 09V\u0027s 20-minute zero-lift demi-permanent), so 9-98 can lift 1-2 levels on virgin hair whereas 09V cannot lift at all. If a client was on 09V for low-commitment toning and you switch them to 9-98, expect more commitment, more lift, and a stronger ash result — this is a formula change, not a shade swap.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts Igora Royal 9-98 + IGORA ROYAL Oil Developer at 6% (20 vol), 1:1 ratio. Apply to dry hair, process 30-45 minutes at room temperature. This is the standard lift-and-deposit application for Level 8-9 canvas.",
+                           "full_grey":  "Same 1:1 with 20 vol, full 45-minute process for up to 100% grey coverage on natural Level 9 hair. For clients with 70%+ grey, Schwarzkopf recommends a -0 or -00 series shade instead — the -98 double-tone can read grey on pure white.",
+                           "lower_lift":  "On pre-lightened Level 9-10 hair (toner application), use 3% (10 vol) IGORA ROYAL Oil Developer at 1:1 ratio, process 20-30 minutes for tonal deposit without additional lift.",
+                           "notes":  "Never substitute a different developer — IGORA ROYAL Oil Developer is formulated specifically for the Igora pigment system. Using Wella Welloxon or L\u0027Oréal Oxydant Creme with Igora 9-98 produces unpredictable results. If the goal is a 09V-style zero-lift toner, do NOT use 9-98 — it\u0027s a permanent oxidative that will lift from any level below its target. For zero-lift toning on Igora Royal, use a demi-permanent line like Igora Vibrance instead."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "9-1",
+                          "when_this":  "Use 9-98 when the target is an ultra-cool blonde that needs maximum brass neutralization — the double violet/red base reads cooler and more corrective than a single ash.",
+                          "when_other":  "Use 9-1 when the target is a softer ash Level 9 — single ash reads more neutral and natural, less overtly cool than the -98 double-tone."
+                      },
+    "application_notes":  [
+                              "Permanent oxidative — this shade lifts as well as tones. It is NOT a zero-lift toner like Redken 09V.",
+                              "Mix 1:1 with IGORA ROYAL Oil Developer. Standard processing is 30-45 minutes at room temperature.",
+                              "Up to 100% grey coverage with 20 vol — but note the -98 double-tone can read grey on pure white; mix with a -0 series if the client has 70%+ grey.",
+                              "Fade: typically 5-6 weeks (industry estimate). The -98 double-tone fades more evenly than a single violet because the red back-tone holds slightly longer.",
+                              "If converting from Redken 09V, expect a stronger, longer-lasting result — 9-98 is permanent with lift, 09V is demi-permanent with zero lift. Client expectations must be reset."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is Igora Royal 9-98?",
+                           "a":  "Igora Royal 9-98 is a Level 9 ultra-cool blonde. The first number (9) indicates the level — very light blonde. The -98 suffix indicates the tone — a cool reflect with violet as the primary pigment and red as secondary back-tone support."
+                       },
+                       {
+                           "q":  "What is the difference between 9-98 and 9-1?",
+                           "a":  "9-1 is a single ash at Level 9 — one tone, reads neutral cool. 9-98 is a double-tone at Level 9 — violet plus red back-tone, reads cooler and more corrective. Use 9-1 for softer natural cool, 9-98 for maximum brass neutralization."
+                       },
+                       {
+                           "q":  "Is 9-98 a toner or a permanent color?",
+                           "a":  "Igora Royal 9-98 is a permanent oxidative color — it lifts and deposits. It is NOT a zero-lift toner like Redken 09V. If you\u0027re looking for a zero-lift toner in the Schwarzkopf system, use Igora Vibrance instead."
+                       },
+                       {
+                           "q":  "What is the Redken equivalent of Igora Royal 9-98?",
+                           "a":  "Redken Shades EQ 09V Platinum Ice is the closest functional match — both are cool Level 9 shades designed to neutralize yellow/warmth. The chemistry differs significantly: Igora 9-98 is permanent (lifts), 09V is demi-permanent (zero lift). This is a formula change, not a straight shade swap."
+                       },
+                       {
+                           "q":  "Can I use 9-98 on Level 7 hair?",
+                           "a":  "Technically yes with 20 vol (1-2 levels of lift), but the result will be warmer than the swatch because Level 7 exposes orange rather than yellow. For a clean 9-98 result, pre-lighten to Level 9 first, then tone with 9-98 at 10 vol."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Schwarzkopf Professional Igora Royal official documentation",
+    "difficulty":  "advanced"
+}

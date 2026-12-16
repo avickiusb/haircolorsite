@@ -1,0 +1,6 @@
+{
+    "headStartScripts":  "\u003cmeta name=\"head-injection-test\" content=\"active\" /\u003e",
+    "headScripts":  "\u003cmeta name=\"head-injection-test\" content=\"end-active\" /\u003e",
+    "bodyStartScripts":  "",
+    "bodyEndScripts":  ""
+}

@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_0cfffb6df4",
+    "hero_commentary":  "06N Moroccan Sand is the Level 6 neutral workhorse of the Shades EQ palette — a dark, warm-neutral blonde that reads as light brown in most lighting and dark blonde in bright light. It\u0027s the shade you reach for when a client with natural Level 6 hair wants a refresh that doesn\u0027t change their level: \u0027same color, shinier\u0027 rather than \u0027new color.\u0027 This is the essence of the Shades EQ system — it\u0027s not a color change product, it\u0027s a tone deposit that respects the client\u0027s existing depth.\n\nThe most common misunderstanding with 06N is trying to use it as a grey blender on a Level 5 client expecting full coverage. Shades EQ is demi-permanent — it deposits tone but doesn\u0027t fully cover grey the way a permanent would. For 06N to work on grey, you need natural hair already at Level 6 (or pre-lightened to it), and even then, grey coverage caps at about 70% with extended processing. If a client\u0027s grey is prominent and they want it gone, 06N is the wrong tool — Wella Koleston 6/0 or a permanent Level 6 neutral is the right one. Where 06N shines is on natural or previously-colored Level 6 clients who want low-maintenance tonal refresh: 20 minutes of processing, no lift, no commitment beyond 4-6 weeks.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 06N + Shades EQ Processing Solution (1:1), apply to natural or pre-lightened Level 6 hair, process 20 minutes at room temperature. This is the standalone neutral deposit — perfect for tonal refresh on a client who likes their existing depth.",
+                           "lower_lift":  "For a subtle gloss on natural Level 5-7 hair, use the Redken Pro refresh pattern: ½ oz 06N + 1½ oz Crystal Clear + 2 oz Processing Solution (a 4:1 dilution). This adds neutral warmth balance without shifting the level.",
+                           "full_grey":  "For up to 70% grey coverage on natural Level 6 hair, extend process time to 40 minutes at room temperature. Note: Shades EQ is demi-permanent — for 100% grey coverage, use a permanent line instead.",
+                           "notes":  "Never mix with oxidative developers — Shades EQ requires the matching Processing Solution (2% H₂O₂, acidic pH). For clients transitioning from permanent to demi-permanent haircolor, 06N is a common stepping stone at the same level — it maintains the client\u0027s familiar depth while removing permanent dye load from the hair."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "06G",
+                          "when_this":  "Use 06N when the target is a neutral, natural-looking refresh — the client wants their existing depth back with a balanced, no-visible-reflect finish.",
+                          "when_other":  "Use 06G when the target is warm — 06G adds a visible gold reflect that reads sunlit and richer than a straight neutral."
+                      },
+    "application_notes":  [
+                              "Zero lift — 06N cannot lighten. Use on natural Level 6 hair or pre-lightened canvas that has been lifted to a Level 6 base.",
+                              "20 minute standard process time at room temperature. For up to 70% grey coverage, extend to 40 minutes.",
+                              "Fade: typically 4-6 weeks (industry standard for demi-permanent, not an official Redken spec).",
+                              "Not a grey-coverage product in the permanent sense — if the client has more than 70% grey or wants full coverage, switch to a permanent Level 6 neutral like Koleston 6/0.",
+                              "Pairs well with 06G Moroccan Oil (for warmth) or 06V (for cool tone) at 50/50 ratios to build custom neutrals."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is 06N Moroccan Sand?",
+                           "a":  "06N is a Level 6 neutral — a dark blonde/light brown tone. Level 6 sits between dark blonde (Level 7) and medium brown (Level 5). In most lighting it reads as light brown; in bright light it reads as dark blonde."
+                       },
+                       {
+                           "q":  "Does 06N cover grey hair?",
+                           "a":  "Partially — up to about 70% grey coverage with extended 40-minute processing. Shades EQ is demi-permanent, so full grey coverage is not achievable. For clients with prominent grey who want complete coverage, use a permanent Level 6 neutral (Wella Koleston 6/0, L\u0027Oréal Majirel 6.0) instead."
+                       },
+                       {
+                           "q":  "Can I use 06N to change my hair color?",
+                           "a":  "No — 06N is a tonal refresh, not a color change. It\u0027s zero-lift demi-permanent, so it deposits neutral tone on hair that\u0027s already at Level 6. If you want to change levels or shift significantly cooler or warmer, you need a permanent shade or a stronger demi-permanent tone."
+                       },
+                       {
+                           "q":  "How does 06N compare to Wella Koleston 6/0?",
+                           "a":  "Same level, different chemistry. Koleston 6/0 is permanent — it lifts and deposits with 100% grey coverage. 06N is demi-permanent — deposit only, zero lift, and partial grey coverage. For a client wanting a low-commitment tonal refresh on natural Level 6, 06N is the right choice. For grey coverage or lift, Koleston 6/0 is the right choice."
+                       },
+                       {
+                           "q":  "What\u0027s the difference between 06N and 05N?",
+                           "a":  "Level difference. 06N is Level 6 (dark blonde / light brown), 05N is Level 5 (medium brown). One level darker, more warmth visible in natural light. Choose based on the client\u0027s natural level — 06N for natural Level 6 hair, 05N for natural Level 5."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken official Shades EQ palette documentation",
+    "difficulty":  "beginner"
+}

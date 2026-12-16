@@ -1,0 +1,46 @@
+{
+    "shade_id":  "sh_96a83adf03",
+    "hero_commentary":  "09VV Lilac Ice is not a toner — it\u0027s a fashion statement with a palette number. The doubled V in the code means the violet pigment concentration is roughly twice that of 09V Platinum Ice, which pushes the reflect past \u0027cool blonde\u0027 into visible lilac or lavender. Used intentionally, it\u0027s the shade that creates soft pastel-pink and lavender blondes for clients who want on-trend color without going full vivid. Used by accident (when someone grabbed 09VV thinking it was 09V), it\u0027s the reason a client walks out with a lavender cast they didn\u0027t ask for.\n\nThe right way to use 09VV is in custom formulas — not as a standalone toner. Redken Pro and the broader pro community tend to pair it with 09V or 09N at 25-50% to soften the visible violet and produce a lilac-leaning cool blonde that still reads as a blonde. Standalone full-strength 09VV on Level 10 platinum gives a definite lavender — beautiful if that\u0027s the goal, wrong if it isn\u0027t. On Level 9 with residual yellow, the doubled violet can go slightly grey-mauve because there isn\u0027t enough yellow to produce a clean pink — the result reads muted rather than vibrant.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 09VV + Shades EQ Processing Solution (1:1), apply to pre-lightened Level 9-10 hair, process 20 minutes at room temperature. Expect a visible lilac or lavender result — this is the intended outcome, not a failure.",
+                           "lower_lift":  "To soften the visible violet and produce a lilac-leaning cool blonde, dilute 09VV with 09V or 09N at 25-50% in the color portion, then mix 1:1 with Processing Solution. Example: ¼ oz 09VV + ¾ oz 09V + 1 oz Processing Solution = soft lilac-platinum.",
+                           "notes":  "Never substitute a different developer — Shades EQ requires the matching Processing Solution. For maximum lilac saturation, verify the canvas is Level 10 with pale yellow only — 09VV on Level 9 reads more grey-mauve than vibrant pink. For grey coverage up to 70%, extend process time to 40 minutes."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "09V",
+                          "when_this":  "Use 09VV when the target is intentional visible lilac, lavender, or pastel pink-blonde — the client wants a trendy fashion tone, not a natural cool blonde.",
+                          "when_other":  "Use 09V Platinum Ice when the target is cool platinum without visible violet — 09V is calibrated to neutralize yellow without reading lavender."
+                      },
+    "application_notes":  [
+                              "Zero lift — 09VV cannot lighten. Pre-lighten to Level 10 with pale yellow only for the cleanest lilac. Level 9 with residual yellow reads more grey-mauve than vibrant.",
+                              "20 minute standard process time at room temperature. For up to 70% grey coverage, extend to 40 minutes.",
+                              "Fade: typically 4-5 weeks on this shade — the visible violet fades faster than a neutral ash because the pink and purple molecules wash out more quickly (industry estimate, not official Redken spec).",
+                              "Standalone 09VV is for intentional pastel use. For subtle lilac-leaning cool, mix 25-50% with 09V or 09N before applying.",
+                              "The doubled-V naming convention follows the same system used across the Shades EQ palette — 09VV, 09VVV, etc. — where doubling a letter increases that reflect\u0027s concentration."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What is the difference between 09V and 09VV?",
+                           "a":  "09V Platinum Ice is a balanced violet designed to neutralize yellow for cool platinum results — the visible reflect is \u0027platinum,\u0027 not lavender. 09VV Lilac Ice has roughly twice the violet pigment, so it reads as a visible lilac or lavender. Use 09V for natural cool blonde, 09VV for intentional pastel or fashion tone."
+                       },
+                       {
+                           "q":  "Can 09VV lighten my hair?",
+                           "a":  "No. Shades EQ is zero-lift demi-permanent — 09VV deposits tone only. You must pre-lighten to Level 9 minimum, ideally Level 10 with pale yellow, for the lilac reflect to appear. On darker canvas, the violet doesn\u0027t have enough lift to show."
+                       },
+                       {
+                           "q":  "Why did 09VV turn my blonde grey?",
+                           "a":  "Two likely causes. First: the canvas was Level 9 with residual yellow — the violet reads as grey-mauve rather than pink when it doesn\u0027t have a clean Level 10 foundation. Second: 09VV was used full-strength where a lower concentration was intended — try 25-50% dilution with 09V or 09N for a softer lilac blonde."
+                       },
+                       {
+                           "q":  "Can I mix 09VV with other Shades EQ shades?",
+                           "a":  "Yes — Shades EQ is designed for intermixing. Common combinations: 09VV + 09V for lilac-platinum, 09VV + 09N for a softer lilac blonde, 09VV + 09P for a pearl-lilac transition tone. Standalone 09VV is for statement fashion looks."
+                       },
+                       {
+                           "q":  "How long does 09VV last?",
+                           "a":  "Typically 4-5 weeks (industry estimate — Redken does not publish a specific fade window). The visible violet washes out faster than a neutral ash because the pink and purple molecules are smaller. Expect the tone to fade toward blonde by week 5."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken official Shades EQ palette documentation",
+    "difficulty":  "intermediate"
+}

@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_480322ac2f",
+    "hero_commentary":  "09N Café Au Lait is the most-used neutral in the Shades EQ palette — a Level 9 natural that neutralizes warmth without reading visibly cool. It\u0027s the difference between \u0027toned\u0027 and \u0027toner visible\u0027: on pre-lightened hair at Level 9-10, 09N deposits a soft neutral blonde that mimics natural sunlight rather than studio cool. This is the shade Redken educators reach for as a base tone in buttery, dimensional blondes — the Sabrina Carpenter signature blonde, for example, is built on 09N mixed with 09G Vanilla Crème.\n\nThe failure mode: expecting 09N to cancel orange at Level 7-8. It won\u0027t — neutral cancels nothing; it just softens. If your canvas is still orange, 09N reads warm because there\u0027s no blue or violet pigment to fight the residual warmth. Pre-lighten to Level 9 with pale yellow only, or reach for 09B Sterling or 09V Platinum Ice if the canvas is imperfect. The Redken Pro 2024 product guide also lists 09N at very low concentration (½ oz in 2 oz total, diluted 4:1 with Crystal Clear) for a subtle gloss on natural levels 5-7 — this is the \u0027barely-there refresh\u0027 application, not blonde toning.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 09N + Shades EQ Processing Solution (1:1), apply to pre-lightened Level 9-10 hair, process 20 minutes at room temperature. This is the classic blonde-toning formula.",
+                           "lower_lift":  "For a subtle gloss on natural Level 5-7 hair, use the Redken Pro refresh formula: ½ oz 09N + 1½ oz Crystal Clear + 2 oz Processing Solution (a 4:1 dilution — ¼ color, ¾ clear). Process 20 minutes. This adds neutral warmth balance without changing the level.",
+                           "full_grey":  "For up to 70% grey coverage, extend process time to 40 minutes at room temperature. Shades EQ is demi-permanent, so grey coverage is partial — for 100% grey, use a permanent line instead.",
+                           "notes":  "Never substitute a different developer — Shades EQ requires the matching Processing Solution (2% H₂O₂, acidic pH). Mixing with oxidative developer produces unpredictable results. For resistant hair, Redken allows 15 minutes under a pre-heated warm dryer with a plastic cap, then cool 5 minutes and process an additional 20 minutes at room temperature."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "09V",
+                          "when_this":  "Use 09N when the target is a natural, sunlit blonde — the client wants \u0027better version of my own hair\u0027 rather than an icy or platinum result.",
+                          "when_other":  "Use 09V Platinum Ice when the target is cool, platinum blonde — the violet base actively neutralizes yellow rather than softening it."
+                      },
+    "application_notes":  [
+                              "Zero lift — 09N cannot lighten. Pre-lighten to Level 9 minimum, ideally Level 10 for the truest neutral result.",
+                              "Standard process time is 20 minutes at room temperature. For up to 70% grey coverage, extend to 40 minutes.",
+                              "Fade: typically 4-6 weeks (industry standard for demi-permanent, not an official Redken spec).",
+                              "On porous ends, 09N can deposit slightly darker than the swatch — check at 15 minutes and be prepared to rinse early.",
+                              "Pairs well with 09G Vanilla Crème (for warmth) or 010GI Tahitian Sand (for a warmer, more dimensional blonde) at 50/50 to 60/40 ratios."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "Does 09N lift or tone only?",
+                           "a":  "09N is zero-lift — it tones only. It deposits color on hair that is already at Level 9 or lighter. If you are starting from Level 6-8, you must pre-lighten first. Shades EQ is acidic and demi-permanent; it does not open the cuticle to lift."
+                       },
+                       {
+                           "q":  "What is the difference between 09N and 09NB?",
+                           "a":  "09N Café Au Lait is a pure neutral. 09NB Irish Crème is neutral-beige — it has a slight warm-beige undertone that reads softer and more golden than 09N. Use 09N for true-neutral results, 09NB when the client wants a hint of warmth."
+                       },
+                       {
+                           "q":  "Why did my 09N turn brassy?",
+                           "a":  "The canvas wasn\u0027t clean enough. 09N can only neutralize warmth it can reach — if the hair was Level 8 with residual orange, the orange dominates and 09N just softens it slightly. The fix: pre-lighten to Level 9-10 with pale yellow only, or use a stronger corrector (09V or 09B) if the base is imperfect."
+                       },
+                       {
+                           "q":  "Can I mix 09N with other Shades EQ shades?",
+                           "a":  "Yes — Shades EQ is designed for intermixing. Redken Pro\u0027s own signature formulas use 09N combined with 09G Vanilla Crème and 010GI Tahitian Sand to build dimensional butter-blondes. Mix 09N with 09V or 09T to add coolness, or with 09G to add warmth."
+                       },
+                       {
+                           "q":  "How does 09N compare to Wella T18?",
+                           "a":  "They are not the same. T18 is a silver/ash toner designed to cancel yellow and give icy results — it\u0027s blue-based. 09N is a neutral — it softens warmth without visible coolness. For a T18-style result in Shades EQ, use 09T Chrome or 09B Sterling, not 09N."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken official usage guide + Redken Pro 2024 product guide",
+    "difficulty":  "beginner"
+}

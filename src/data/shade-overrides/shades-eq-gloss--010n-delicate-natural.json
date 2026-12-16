@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_ed62ab21fe",
+    "hero_commentary":  "010N is the Level 10 neutral of the Shades EQ palette — the shade that produces \u0027neutral, creamy blonde toning\u0027 on high-level blondes. It sits at the very top of the Shades EQ level system, which means its job is to tone rather than to correct: on a clean Level 10 canvas with pale yellow only, 010N softens the residual yellow toward cream without introducing a visible violet or ash cast. Redken\u0027s own team describes 010N as \u0027best for neutral, creamy blonde toning\u0027 and 010VV as \u0027best for cool, icy blonde toning\u0027 — the choice between them depends on whether the client wants warm-neutral cream or visible icy cool.\n\nThe margin for error on 010N is smaller than on lower-level neutrals because there\u0027s less underlying warmth to protect the result. On a Level 10 with pale yellow, 010N is beautiful. On a Level 9 with visible gold, it deposits darker and warmer than expected — closer to a shadow root than a blonde. On a Level 10 with residual ash or green from previous color work, 010N can read slightly grey because there\u0027s no warmth left for the neutral to soften. The correct use is on a verified clean Level 10, either standalone for soft cream or mixed with 010G Lemon Icing for a warmer butter-blonde, 010VV Lavender Ice for icy cool, or 010GI Tahitian Sand for a warmer dimensional blonde.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 010N + Shades EQ Processing Solution (1:1), apply to pre-lightened Level 10 hair with pale yellow undertones, process 20 minutes at room temperature. This is the standalone creamy blonde toner.",
+                           "full_grey":  "Same 1:1 with Processing Solution. For up to 70% grey coverage, extend to 40 minutes at room temperature. Shades EQ is demi-permanent — for 100% grey coverage, use a permanent line.",
+                           "lower_lift":  "For a subtle cream gloss, dilute 010N with Crystal Clear using Redken\u0027s \u0027maximum dilution\u0027 approach: 15ml Shades EQ + 45ml Crystal Clear (3:1), then mix 1:1 with Processing Solution. This reduces the deposit intensity without changing the developer ratio.",
+                           "notes":  "Never mix with oxidative developers — Shades EQ requires the matching Processing Solution (2% H₂O₂, acidic pH). For resistant hair, Redken allows 15 minutes under a pre-heated warm dryer with a plastic cap, then cool 5 minutes, then process an additional 20 minutes at room temperature."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "010VV",
+                          "when_this":  "Use 010N when the target is neutral, creamy, warm-leaning blonde toning — the client wants \u0027soft sunlit platinum\u0027 rather than \u0027icy cool.\u0027 Redken\u0027s own product team positions 010N as the cream-toning Level 10 shade.",
+                          "when_other":  "Use 010VV Lavender Ice when the target is icy, cool, visibly violet-toned blonde — the client wants a visible cool cast, not a warm cream."
+                      },
+    "application_notes":  [
+                              "Zero lift — 010N cannot lighten. Pre-lighten to Level 10 with pale yellow only. Level 9 canvas pulls the result warmer and darker.",
+                              "20 minute standard process time at room temperature. Up to 40 minutes for up to 70% grey coverage.",
+                              "Fade: typically 4-6 weeks (industry estimate — Redken does not publish a specific fade window).",
+                              "On Level 10 with residual ash or green, 010N can read slightly grey — verify a warm base is present before applying.",
+                              "Pairs well with 010G Lemon Icing (warmer butter-blonde), 010VV Lavender Ice (icy cool), or 010GI Tahitian Sand (warmer dimensional blonde)."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What is the official name of 010N?",
+                           "a":  "The official Redken Shades EQ name for 010N is Delicate Natural. Some retailers and third-party databases incorrectly list it as \u0027Killer Queen\u0027 — this is not the official Redken shade name. The correct name is Delicate Natural."
+                       },
+                       {
+                           "q":  "What level is 010N?",
+                           "a":  "010N is a Level 10 neutral — the lightest blonde level in the Shades EQ palette. Level 10 sits above Level 9 (very light blonde) and represents the lightest possible blonde before white."
+                       },
+                       {
+                           "q":  "What is the difference between 010N and 010VV?",
+                           "a":  "010N is neutral — it softens pale yellow toward cream without a visible cool reflect. 010VV Lavender Ice is violet — it actively neutralizes yellow and produces an icy, visibly cool result. Redken positions 010N for cream toning and 010VV for icy toning."
+                       },
+                       {
+                           "q":  "Can I use 010N on Level 9 hair?",
+                           "a":  "Technically yes, but the result will be darker than the swatch because 010N is calibrated for Level 10. On Level 9 with visible gold, 010N deposits warmer and deeper — closer to a Level 9.5 dark blonde than a Level 10 platinum. For Level 9 toning, use 09N Café Au Lait or 09V Platinum Ice."
+                       },
+                       {
+                           "q":  "How long does 010N last?",
+                           "a":  "Typically 4-6 weeks (industry estimate — Redken does not publish a specific fade window). Neutral Level 10 toning fades toward warm blonde by week 5-6 on porous hair."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken Team via SalonCentric (Platinum Perfection article) + L\u0027Oréal Partner Shop",
+    "difficulty":  "intermediate"
+}

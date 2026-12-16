@@ -1,34 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
-import AdSlot from '../components/AdSlot.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { getCollection } from 'astro:content';
 
+import AdSlot from '../components/AdSlot.astro';
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
-  return pages.map(p => ({ params: { slug: p.slug }, props: { page: p } }));
+  return pages.map(page => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
 }
 
 const { page } = Astro.props;
 const { Content } = await page.render();
+
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
 const canon = `${siteBase}/${page.slug}/`;
-const crumbs = [
-  { name: 'Home', href: '/' },
-  { name: page.data.title },
-];
+const crumbs = [{ name: 'Home', href: '/' }, { name: page.data.title }];
 ---
-<Base title={page.data.title} description={page.data.description} canonical={canon}>
-  <div class="wrap-narrow">
-    <Breadcrumb items={crumbs} />
-    <article style="padding-top: var(--space-4);">
-      <h1>{page.data.title}</h1>
-      <div class="prose"><Content /></div>
-    </article>
-    <section style="border-top: 1px solid var(--rule); padding: var(--space-5) 0; margin-top: var(--space-6); color: var(--ink-3); font-size: var(--text-sm);">
-      <p>Related: <a href="/about/">About</a> · <a href="/editorial/">Editorial</a> · <a href="/contact/">Contact</a></p>
-    </section>
-      <AdSlot id="static-top" />
 
+<Base title={`${page.data.title} — HairColorConvert`} description={page.data.description || ''} canonical={canon}>
+  <div class="wrap" style="max-width: 800px; padding-top: clamp(32px, 5vw, 64px); padding-bottom: 64px;">
+    <Breadcrumb items={crumbs} />
+
+    <header style="margin-bottom: 48px;">
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">
+        {page.data.title}
+      </h1>
+      {page.data.description && (
+        <p class="lead" style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin-top: 16px;">
+          {page.data.description}
+        </p>
+      )}
+    </header>
+
+    
+    <AdSlot id="content-page-top" type="leaderboard" />
+    <article class="prose">
+      <Content />
+    </article>
   </div>
 </Base>
+
+<style is:global>
+  /* Premium Typography for Markdown */
+  .prose {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink2);
+  }
+  .prose p {
+    margin-bottom: 24px;
+  }
+  .prose h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 48px 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .prose h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 32px 0 12px 0;
+  }
+  .prose ul, .prose ol {
+    margin-bottom: 24px;
+    padding-left: 20px;
+  }
+  .prose li {
+    margin-bottom: 8px;
+  }
+  .prose a {
+    color: var(--sig);
+    text-decoration: underline;
+  }
+  .prose strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .prose blockquote {
+    border-left: 3px solid var(--sig);
+    padding-left: 20px;
+    margin: 32px 0;
+    font-style: italic;
+    color: var(--ink2);
+  }
+</style>

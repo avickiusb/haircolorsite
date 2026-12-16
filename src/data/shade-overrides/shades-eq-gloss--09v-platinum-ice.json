@@ -1,0 +1,46 @@
+{
+    "shade_id":  "sh_e43c9818ac",
+    "hero_commentary":  "09V Platinum Ice is the single most-converted toner in our database, and for good reason: on a clean Level 9-10 canvas it lands as the coolest, most neutral platinum Shades EQ makes. The violet reflect is calibrated to knock out yellow without reading lavender — on a true Level 9 with pale yellow only, 09V is the professional equivalent of \u0027toner that looks like nothing was done.\u0027\n\nThe failure mode everyone hits: putting 09V on Level 7 or 8 hair that still has orange underneath. Violet cancels yellow, not orange. On an orange base you get muddy mauve or brown, not platinum. Pre-lighten to Level 9 first, or use 09B Sterling (blue-based) if you\u0027re working at Level 7-8 and accept a darker, cooler result.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 09V + Shades EQ Processing Solution (1:1), apply to pre-lightened Level 9-10 hair, process 20 minutes at room temperature",
+                           "lower_lift":  "To soften intensity on very light or porous hair, dilute 09V with Shades EQ Crystal Clear (e.g., 1 part 09V + 1 part Crystal Clear, then mix 1:1 with Processing Solution). Do NOT change the color-to-Processing-Solution ratio — it stays 1:1.",
+                           "notes":  "Never mix with oxidative developers — Shades EQ is acidic and requires the matching Processing Solution. For resistant hair, Redken allows 15 minutes under a pre-heated warm dryer with a plastic cap, then cool 5 minutes and process an additional 20 minutes at room temperature."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "09T",
+                          "when_this":  "Use 09V when the target is warm-platinum blonde that still reads as natural hair — the violet base gives coolness without turning silver or visibly grey.",
+                          "when_other":  "Use 09T Chrome when the target is icy, silvery, or visibly cool — titanium is a deeper cool than violet, but it\u0027s less forgiving on imperfect canvas."
+                      },
+    "application_notes":  [
+                              "Zero lift — 09V cannot lighten. Pre-lighten to Level 9 minimum, ideally Level 10 with pale yellow only.",
+                              "Standard process time is 20 minutes at room temperature. Do not extend for more cooling — over-processing shifts violet into visible purple on porous hair.",
+                              "Fade: typically 4-6 weeks (industry standard for demi-permanent, not an official Redken spec).",
+                              "If the client\u0027s hair pulls warm at the ends (common after prior lightening), apply 09V to mids and ends first, roots last.",
+                              "Pairs well with 09N Café Au Lait or 09P Opal Glow at 50/50 if the client wants platinum without visible lavender reflect."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "Can 09V lift my hair to platinum?",
+                           "a":  "No. Shades EQ is zero-lift demi-permanent. 09V deposits tone onto hair that is already Level 9 or lighter. If you are starting from Level 6-7, you must pre-lighten first."
+                       },
+                       {
+                           "q":  "What is the difference between 09V and 09VV?",
+                           "a":  "09V is a balanced violet at Level 9 — cool but still platinum blonde. 09VV Lilac Ice has roughly twice the violet pigment, so it reads as visible lilac or lavender. Use 09V for platinum, 09VV only when you want a visible pink or purple cast."
+                       },
+                       {
+                           "q":  "Why did my 09V turn grey or muddy?",
+                           "a":  "You applied it to hair that was still orange (Level 6-7 base), not yellow. Violet cancels yellow, not orange. On orange, 09V goes muddy. Pre-lighten to Level 9 first, or use a blue-based shade like 09B Sterling for orange-level correction."
+                       },
+                       {
+                           "q":  "How long does 09V last?",
+                           "a":  "Typically 4-6 weeks of visible coolness (industry standard, not an official Redken spec). Shades EQ fades gradually because it is demi-permanent — expect the tone to warm up by week 6, at which point you refresh with the same formula or a slightly stronger variant."
+                       },
+                       {
+                           "q":  "Can I mix 09V with other Shades EQ shades?",
+                           "a":  "Yes — Shades EQ is designed for mixing. Common combinations: 50/50 with 09N for a softer platinum, 50/50 with 09P Opal Glow for a warmer champagne platinum, or 75/25 with 09T Chrome for extra coolness."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken official usage guide",
+    "difficulty":  "intermediate"
+}

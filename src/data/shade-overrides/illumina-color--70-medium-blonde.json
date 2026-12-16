@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_3caf25b4ad",
+    "hero_commentary":  "Illumina Color 7/0 is the premium \u0027shine\u0027 shade of Wella\u0027s portfolio — the Level 7 neutral blonde in a permanent color line built around Microlight Technology, which Wella claims allows light to enter hair and radiate out for a luminous result. Where Koleston 7/0 is the workhorse neutral, Illumina 7/0 is the \u0027expensive blonde\u0027 version of the same idea: same Level 7 depth, same neutral reflect, but with a sheerer, more luminous deposit that reads almost like glass-blown blonde hair in natural light. Most stylists reach for Illumina when the client wants \u0027my own color, but better\u0027 with a visible quality difference over time — and Koleston when the client needs maximum grey coverage, predictability, or lift.\n\nThe critical conversion trap: **Illumina and Koleston Perfect are not interchangeable and Wella explicitly notes that Illumina is not recommended for mixing with Koleston Perfect.** The Illumina pigment system is calibrated for Illumina developers only (Welloxon Perfect Creme in 6, 10, 20, 30, or 40 vol) and produces unpredictable results if mixed with Koleston or substituted developers. Illumina 7/0 is a 1:1 mix, standard processing is 30-40 minutes without heat or 15-25 minutes with Climazon (Wella\u0027s heat accelerator). It provides up to 100% grey coverage and up to 3 levels of lift — but the neutral base at Level 7 is most predictable with 20 vol for 1 level of lift. The reason Illumina costs more than Koleston isn\u0027t the pigment strength — it\u0027s the Microlight technology and the sheerer, more light-reflective finish that clients can see in photos and in sunlight.",
+    "mixing_formula":  {
+                           "standard":  "1 part Illumina Color 7/0 + 1 part Welloxon Perfect Creme Developer at 6% (20 vol), 1:1 ratio. Apply to dry hair from roots to ends for full-head application, or to root area for regrowth (approximately first 1/2 inch). Process 30-40 minutes without heat, or 15-25 minutes with Climazon.",
+                           "full_grey":  "Same 1:1 with 20 vol, full 30-40 minute process for up to 100% grey coverage on natural Level 7 hair. For 70%+ grey, Illumina 7/0 provides full coverage — but note that the sheer result may read slightly warm on pure white hair; mix with 7/ (neutral) if the client prefers a cooler read.",
+                           "lower_lift":  "On already-colored hair at Level 7 (deposit only) or for a sheer gloss, use Welloxon Perfect Creme 3% (10 vol) or Pastel 1.9% (6 vol) at 1:1 ratio, process 20-30 minutes for tonal deposit without lift. The Pastel developer is Wella\u0027s recommended option for deposit-only services.",
+                           "notes":  "NEVER mix Illumina with Koleston Perfect — Wella explicitly states this in the product guidance, and the two pigment systems are not compatible. Never substitute a different developer — Illumina requires Welloxon Perfect Creme Developer (Pastel 1.9% / 3% / 6% / 9% / 12%). Illumina at 12% (40 vol) is technically permitted but rarely used; professional consensus is 20 vol maximum for 7/0 for predictable neutral results."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "7/0",
+                          "when_this":  "Use Illumina 7/0 when the client wants the premium \u0027shine\u0027 result — luminous, sheer, light-reflective blonde that reads more expensive in photos and daylight. Also when up to 3 levels of lift is needed with a neutral result.",
+                          "when_other":  "Use Koleston Perfect 7/0 (in the Koleston line) when the client needs maximum predictability, stronger grey coverage, or a more opaque result — or when the salon stocks Koleston but not Illumina."
+                      },
+    "application_notes":  [
+                              "Illumina is NOT interchangeable with Koleston — different pigment system, different developers. Do not mix the two lines.",
+                              "Developer options: Welloxon Perfect Creme Pastel 1.9% (6 vol), 3% (10 vol), 6% (20 vol), 9% (30 vol), 12% (40 vol). Match volume to the lift needed.",
+                              "Processing: 30-40 minutes without heat, or 15-25 minutes with Climazon.",
+                              "Up to 100% grey coverage and up to 3 levels of lift — but 7/0 at 20 vol (1 level) is the most predictable application.",
+                              "Fade: typically 6-8 weeks (industry estimate — Illumina is permanent and reads less \u0027faded\u0027 than demi-permanent lines)."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is Illumina Color 7/0?",
+                           "a":  "Illumina 7/0 is a Level 7 neutral — medium blonde. Level 7 sits between light blonde (Level 8) and dark blonde (Level 6). The /0 suffix indicates pure neutral. In Wella\u0027s Illumina numbering system, 7/ (single digit) and 7/0 (with neutral suffix) are the same SKU and shade."
+                       },
+                       {
+                           "q":  "Can I mix Illumina Color with Koleston Perfect?",
+                           "a":  "No. Wella explicitly states that Illumina is not recommended for mixing with Koleston Perfect — the two lines have different pigment systems and different developer requirements. Use Welloxon Perfect Creme Developer for Illumina, and Welloxon Perfect for Koleston."
+                       },
+                       {
+                           "q":  "What is the difference between Illumina 7/0 and Koleston 7/0?",
+                           "a":  "Same Level 7 neutral, different chemistry. Illumina is Wella\u0027s premium \u0027shine\u0027 line with Microlight Technology — a sheerer, more luminous result with a visible quality difference over time. Koleston is the workhorse permanent line — more opaque, more predictable, less expensive. Illumina costs more because of the technology, not the pigment strength."
+                       },
+                       {
+                           "q":  "Does Illumina Color 7/0 cover grey?",
+                           "a":  "Yes — up to 100% grey coverage with 20 vol at 30-40 minutes. The sheer result means grey coverage may read slightly warmer on pure white hair; mix with 7/ (or a neutral) if a cooler read is preferred."
+                       },
+                       {
+                           "q":  "What is the difference between Illumina and Koleston Perfect?",
+                           "a":  "Both are permanent oxidative colors from Wella. Illumina is the premium \u0027shine\u0027 line with Microlight Technology — sheerer, more light-reflective, and more expensive. Koleston Perfect is the workhorse permanent line — more opaque, more predictable, and the standard for grey coverage. Neither is \u0027better\u0027 — they serve different client briefs."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Wella Professionals official Illumina Color usage guide",
+    "difficulty":  "intermediate"
+}

@@ -66,17 +66,18 @@ const schema = [
   faqSchema(faqs),
 ];
 ---
+
 <Base title={brandTitle(brandName, totalShades, linesData.length)} description={`${brandName} hair color: ${totalShades} shades across ${linesData.length} product lines. Full shade charts, formula specs, and cross-brand equivalents.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
-    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+    <!-- HERO SECTION -->
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 32px !important;">
       <div class="eyebrow">Brand · {linesData.length} product lines · {totalShades} shades</div>
-      <h1 style="font-size: clamp(40px, 6vw, 80px);">{brandName}</h1>
-      <p class="lead" style="margin-top: 20px; max-width: 72ch;">{description}</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 20px 0;">{brandName}</h1>
+      <p class="lead" style="margin-top: 20px; max-width: 72ch; font-size: 18px; line-height: 1.7; color: var(--ink2);">{description}</p>
 
-
-      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
         <span class="tag tag-sig">{totalShades} shades</span>
         <span class="tag">{linesData.length} lines</span>
         {topTones.slice(0, 2).map(([tone, count]) => (
@@ -84,91 +85,102 @@ const schema = [
         ))}
       </div>
     </section>
-      <AdSlot id="brand-top" />
+    
+    <AdSlot id="brand-top" />
 
-
-    <section>
+    <!-- PRODUCT LINES -->
+    <section style="padding-top: 32px !important;">
       <div class="section-head">
-        <h2>Product lines</h2>
+        <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Product lines</h2>
         <span class="tag">{linesData.length} total</span>
       </div>
-      <div style="display: grid; gap: 10px;">
+      <div class="line-grid">
         {linesData.map(line => (
-          <a href={`/shade/${line.lineSlug}/`} style="display: grid; grid-template-columns: 100px 1fr auto; gap: 16px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); text-decoration: none; color: inherit;">
-            <div style="display: flex; gap: 3px; height: 56px;">
+          <a href={`/shade/${line.lineSlug}/`} class="line-card">
+            <div class="line-swatches">
               {line.shades.slice(0, 3).map((s: any) => (
-                <div style={`flex: 1; border-radius: 3px; background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary}; width: 100%; height: 100%;`}></div>
               ))}
             </div>
-            <div>
-              <div style="font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink);">{line.product_line}</div>
-              <div style="font-size: 13px; color: var(--ink2); margin-top: 2px;">{line.formula_type}{line.default_mixing_ratio ? ' · ' + line.default_mixing_ratio : ''}</div>
+            <div class="line-info">
+              <div class="line-name">{line.product_line}</div>
+              <div class="line-meta">{line.formula_type}{line.default_mixing_ratio ? ' · ' + line.default_mixing_ratio : ''}</div>
             </div>
-            <div style="text-align: right;">
-              <div style="font-family: var(--font-mono); font-size: 15px; color: var(--ink); font-weight: 500;">{line.shades.length}</div>
-              <div style="font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em;">shades</div>
+            <div class="line-count-wrap">
+              <div class="line-count">{line.shades.length}</div>
+              <div class="line-count-label">shades</div>
             </div>
           </a>
         ))}
       </div>
     </section>
 
-
-      {override?.hero_commentary ? (
-        <div style="margin-top: 24px; max-width: 72ch; padding: 20px; border-left: 3px solid var(--sig); background: var(--paper); border-radius: 6px;">
-          <div class="eyebrow" style="color: var(--sig);">Colorist notes on {brandName}</div>
+    <!-- EDITORIAL NOTES (Override) -->
+    {override?.hero_commentary ? (
+      <section style="margin-top: 48px;">
+        <div class="editorial-answer">
+          <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">Colorist notes on {brandName}</div>
           {override.hero_commentary.split('\n\n').map((para: string) => (
-            <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink2);">{para}</p>
+            <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: var(--ink2);">{para}</p>
           ))}
         </div>
-      ) : null}
+      </section>
+    ) : null}
 
-      {override?.history ? (
-        <div style="margin-top: 20px; max-width: 72ch;">
-          <div class="eyebrow">History</div>
+    {override?.history ? (
+      <section style="margin-top: 32px;">
+        <div class="editorial-answer" style="border-left-color: var(--line);">
+          <div class="eyebrow" style="margin-bottom: 12px;">History</div>
           {override.history.split('\n\n').map((para: string) => (
-            <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink2);">{para}</p>
+            <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: var(--ink2);">{para}</p>
           ))}
         </div>
-      ) : null}
+      </section>
+    ) : null}
+
+    <!-- SIGNATURE SHADES -->
     {override?.signature_shades && override.signature_shades.length > 0 ? (
-      <section>
+      
+    <AdSlot id="brand-mid" type="leaderboard" />
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
         <div class="section-head">
-          <h2>Signature {brandName} shades</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Signature {brandName} shades</h2>
           <span class="tag">{override.signature_shades.length} picks</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px;">
           {override.signature_shades.map((sh: any) => (
-            <div class="card" style="padding: 18px;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px;">
-                <div style="font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--ink);">{sh.code}</div>
-                <span class="tag" style="font-size: 10px;">{sh.line}</span>
+            <div class="card" style="padding: 24px; border: 1px solid var(--line); border-radius: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px;">
+                <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--ink);">{sh.code}</div>
+                <span class="tag" style="font-size: 11px;">{sh.line}</span>
               </div>
-              {sh.shade_name ? <div style="font-size: 13px; color: var(--mute); margin-bottom: 10px;">{sh.shade_name}</div> : null}
-              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{sh.why}</p>
+              {sh.shade_name ? <div style="font-size: 14px; color: var(--mute); margin-bottom: 12px;">{sh.shade_name}</div> : null}
+              <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2);">{sh.why}</p>
             </div>
           ))}
         </div>
       </section>
     ) : null}
 
+    <!-- VS BRANDS (Anti-Slop) -->
     {override?.vs_brands && override.vs_brands.length > 0 ? (
-      <section>
+      
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
         <div class="section-head">
-          <h2>{brandName} vs other brands</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">{brandName} vs other brands</h2>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 32px; margin-top: 24px;">
           {override.vs_brands.map((v: any) => (
-            <div class="card" style="padding: 20px;">
-              <div class="eyebrow" style="margin-bottom: 8px;">{brandName} vs {v.brand}</div>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-                <div style="border-left: 3px solid var(--ok); padding-left: 12px;">
-                  <div style="font-size: 12px; color: var(--ok); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Choose {brandName}</div>
-                  <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{v.when_this}</p>
+            <div>
+              <div class="eyebrow" style="margin-bottom: 16px; color: var(--sig);">{brandName} vs {v.brand}</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;" class="vs-grid">
+                <div>
+                  <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; margin-bottom: 8px;">Choose {brandName}</div>
+                  <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2);">{v.when_this}</p>
                 </div>
-                <div style="border-left: 3px solid var(--sig); padding-left: 12px;">
-                  <div style="font-size: 12px; color: var(--sig); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Choose {v.brand}</div>
-                  <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink2);">{v.when_other}</p>
+                <div>
+                  <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; margin-bottom: 8px;">Choose {v.brand}</div>
+                  <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2);">{v.when_other}</p>
                 </div>
               </div>
             </div>
@@ -177,18 +189,22 @@ const schema = [
       </section>
     ) : null}
 
-    <section class="faq">
-      <h2>Frequently asked questions</h2>
+    <!-- FAQ -->
+    <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
       {faqs.map(f => (
-        <details>
-          <summary>{f.question}</summary>
-          <div class="answer">{f.answer}</div>
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ink2);">{f.answer}</div>
         </details>
       ))}
     </section>
 
-          <AdSlot id="brand-end" />
-<div class="related-links">
+    <AdSlot id="brand-end" />
+    
+    <div class="related-links" style="margin-top: 48px;">
       <div class="related-label">Related</div>
       <div class="related-items">
         <a href="/brands/">All brands</a>
@@ -198,4 +214,87 @@ const schema = [
       </div>
     </div>
   </div>
+
+  <style is:global>
+    .line-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    
+    .line-card {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .line-card:hover {
+      border-color: var(--ink2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .line-swatches {
+      display: flex;
+      gap: 4px;
+      height: 64px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .line-name {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .line-meta {
+      font-size: 14px;
+      color: var(--ink2);
+      margin-top: 4px;
+    }
+
+    .line-count-wrap {
+      text-align: right;
+    }
+
+    .line-count {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .line-count-label {
+      font-size: 11px;
+      color: var(--mute);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .line-card {
+        grid-template-columns: 80px 1fr auto;
+        gap: 16px;
+      }
+      .line-swatches { height: 50px; }
+      .line-name { font-size: 16px; }
+      .line-count { font-size: 16px; }
+      
+      .vs-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+    }
+  </style>
 </Base>

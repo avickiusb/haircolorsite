@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_418623ccea",
+    "hero_commentary":  "9/1 is where ash blonde becomes a commitment. At Level 9, there\u0027s almost no natural warmth left in the hair to protect the ash reflect — which means 9/1 either lands as a beautiful cool platinum-leaning blonde, or it goes visibly grey-green if the canvas isn\u0027t clean enough. The margin for error narrows dramatically compared to 8/1. On a verified Level 9 pre-lightened base with pale yellow undertone, 9/1 is one of the most elegant cool blondes Wella makes. On Level 8 with residual orange, or on damaged hair with uneven porosity, it goes green.\n\nThis is why 9/1 is often applied as a toner rather than a lift-and-deposit shade. If the client is already blonde at Level 9 or 10, 9/1 with 10 vol is a safe cool refresh. If the client is natural Level 7-8, 9/1 with 30 vol risks exposing too much warmth for the ash to fully control — professional consensus is 20 vol maximum with a pre-lightening step first. The Wella Koleston Perfect line technically permits 9% (30 vol) for up to 2 levels of lift, but 9/1 at Level 9 is not the place to push that limit. Pre-lighten, then tone with 9/1 at 10 or 20 vol.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts Koleston Perfect ME+ 9/1 + Welloxon Perfect 6% (20 vol) at 1:1 ratio for deposit on pre-lightened Level 9 canvas. Apply to dry hair, process 30-40 minutes without heat (15-20 minutes with heat). Use 20 vol when the base is already Level 9 and lift is not needed.",
+                           "lower_lift":  "On clean pre-lightened Level 9-10 hair (toner application), use Welloxon Perfect 3% (10 vol) — 1:1 ratio, process 20-30 minutes. This is the safe cool-refresh application for existing blondes, and the recommended approach for most 9/1 uses.",
+                           "full_grey":  "Same 1:1 with 20 vol, process the full 40 minutes for up to 100% grey coverage. Note that 9/1\u0027s ash on white hair reads cool grey rather than warm — mix with 9/0 at 50/50 if the client prefers a softer result.",
+                           "notes":  "Professional consensus is 20 vol maximum for 9/1. Wella officially permits 30 vol for up to 2 levels of lift on Koleston Perfect, but Level 9 ash at higher volume exposes warmth the ash base cannot fully neutralize — result is grey-green on mid-lengths. If lift is needed, pre-lighten with a separate product, then tone with 9/1 at 10 vol."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "9/0",
+                          "when_this":  "Use 9/1 when the target is a cool, visibly ash Level 9 blonde — the shade for clients who want clearly cool tones and accept the tighter margin for error at this level.",
+                          "when_other":  "Use 9/0 when the target is pure neutral Level 9 — 9/0 is the safest choice for clients who want to avoid any visible cool or warm reflect."
+                      },
+    "application_notes":  [
+                              "Grey coverage: up to 100% with 20 vol at 30-40 minutes. Full 40 minutes for clients with 30%+ grey.",
+                              "Lift: 9/1 can only reach Level 9 with pre-lightening — do not attempt to lift from Level 7 or darker with 30 vol on this shade.",
+                              "Fade: typically 5-6 weeks (industry estimate). Cooler ash tones fade more slowly than gold or copper, but at Level 9 the margin shrinks — expect visible warming by week 5 on porous hair.",
+                              "Application order: roots first, then mids, then ends last — critical at Level 9 because any over-deposit on porous ends reads as visible grey-green.",
+                              "For toner applications, mix with 9/0 at 50/50 for softer cooling, or with 9/16 (ash/pearl) at 75/25 for extra cool without going silver."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is 9/1 in Koleston Perfect?",
+                           "a":  "9/1 is a Level 9 ash blonde — very light blonde with a cool ash reflect. Level 9 sits between light blonde (Level 8) and lightest blonde (Level 10). The /1 suffix indicates ash, which neutralizes warmth without going silver."
+                       },
+                       {
+                           "q":  "Can I use 9/1 on natural Level 7 hair?",
+                           "a":  "Not without pre-lightening. 9/1 can only lift 1 level from Level 8 with 20 vol, and the risk of grey-green on the exposed warmth is high. For a Level 7 to Level 9 transition, pre-lighten to Level 9 first, then apply 9/1 at 10 vol for tonal deposit."
+                       },
+                       {
+                           "q":  "Why did 9/1 turn my blonde green?",
+                           "a":  "The ash base at Level 9 is unforgiving. On any residual orange or warmth (typical of Level 8 canvas or uneven pre-lightening), the blue-green ash reflect reacts with the orange and produces a green-grey cast. The fix: pre-lighten to a clean Level 9 with pale yellow only before applying 9/1, and always use 20 vol or lower."
+                       },
+                       {
+                           "q":  "Is 9/1 too cool for a natural blonde?",
+                           "a":  "It depends on the client\u0027s natural undertone. For clients whose natural blonde pulls cool (light ash, light neutral), 9/1 is a natural-looking shade. For clients whose natural blonde pulls warm or golden, 9/1 reads visibly cool — mix 50/50 with 9/0 to soften."
+                       },
+                       {
+                           "q":  "How does 9/1 compare to 9/0?",
+                           "a":  "9/1 is ash — actively cools and neutralizes warmth with a blue-green base. 9/0 is neutral — no dominant reflect, mimics natural hair. Use 9/1 for visible cool blonde, 9/0 for the safest natural look or for mixing to soften 9/1\u0027s coolness."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Wella Koleston Perfect official usage guide",
+    "difficulty":  "advanced"
+}

@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_d3b7240c78",
+    "hero_commentary":  "8/1 is Wella\u0027s most-searched single shade, and it\u0027s not hard to see why: Level 8 ash blonde is the exact intersection of \u0027light enough to feel blonde\u0027 and \u0027cool enough to kill brass\u0027 without tipping into grey. On a clean Level 8 canvas, it lands as a soft, natural-looking ash blonde that reads cool in sunlight but doesn\u0027t look flat or artificial indoors. This is the shade most often used as a client\u0027s first permanent ash at Level 8 — the entry point to cool blonde without full commitment to Level 9-10 ice.\n\nThe most common mistake is applying 8/1 to hair that\u0027s already Level 9 or 10 and expecting it to lighten. It won\u0027t — it deposits at Level 8 with 20 vol (1 level lift on virgin Level 7) and can only lift from Level 7 to 8. On hair already at Level 9-10, 8/1 reads as a deeper ash blonde than expected, closer to a shadow root than a blonde. Use 9/1 or 10/1 for Level 9-10 applications. Also: 8/1\u0027s ash base becomes harder to control at 30 vol or above — professional consensus is 20 vol maximum for this shade, even though Wella technically permits 30 vol for up to 2 levels of lift across the Koleston line.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts Koleston Perfect ME+ 8/1 + Welloxon Perfect 6% (20 vol) at 1:1 ratio. Apply to dry hair, process 30-40 minutes without heat (15-20 minutes with heat). Standard grey coverage time for Level 8.",
+                           "full_grey":  "Same 1:1 with 20 vol, but process the full 40 minutes (not 30) and check at 25-30 minutes to ensure full coverage on resistant white. 8/1 with 20 vol provides up to 100% grey coverage.",
+                           "lower_lift":  "On already-colored hair at Level 8 (deposit only), use Welloxon Perfect 3% (10 vol) — 1:1 ratio stays the same, process 20-30 minutes for gloss-level deposit without lift.",
+                           "notes":  "Wella officially permits 9% (30 vol) for up to 2 levels of lift on Koleston Perfect, but professional consensus favors 20 vol maximum on 8/1 — the ash base at Level 8 becomes harder to control at higher volume, and mid-lengths can go grey-green on porous hair. For lift beyond Level 8, use 9/1 or 10/1 separately rather than pushing 8/1 with higher developer."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "8/0",
+                          "when_this":  "Use 8/1 when the target is cool Level 8 blonde that visibly reads as ash — for clients with natural warmth who want a cool finish, or for permanent ash refresh on hair that pulls golden.",
+                          "when_other":  "Use 8/0 when the target is pure neutral Level 8 — 8/0 is the safest virgin-hair choice for clients who want \u0027their own hair, better,\u0027 with no visible reflect at all."
+                      },
+    "application_notes":  [
+                              "Grey coverage: up to 100% with 20 vol at 30-40 minutes. Full 40 minutes for clients with 30%+ grey.",
+                              "Lift: 1 level on virgin hair with 20 vol. 0 levels on already-colored hair. For lift beyond Level 8, use 9/1 or 10/1.",
+                              "Fade: typically 5-6 weeks (industry estimate — Wella does not publish a specific fade window). Cooler ash tones fade more slowly than gold or copper.",
+                              "Application order: roots first, then mids, then ends last — minimizes over-deposit on porous ends and prevents grey-green cast when ash hits damaged ends too early.",
+                              "Mixing cap: professional consensus favors 20 vol maximum for this shade, even though Wella\u0027s official Koleston guidance permits 9% (30 vol) across the line."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is 8/1 in Koleston Perfect?",
+                           "a":  "8/1 is a Level 8 ash blonde — light blonde with a cool ash reflect. Level 8 sits between medium blonde (Level 7) and very light blonde (Level 9). The /1 suffix indicates the ash reflect, which neutralizes warmth without going silver or grey."
+                       },
+                       {
+                           "q":  "Can 8/1 lighten my hair to blonde?",
+                           "a":  "Only from Level 7 with 20 vol (1 level of lift). 8/1 cannot lighten from Level 6 or darker — you must pre-lighten first. To lift from Level 6 to Level 8, use 30 vol on a virgin Level 6 base, or pre-lighten separately and then apply 8/1 at 10 vol for tonal deposit."
+                       },
+                       {
+                           "q":  "Does 8/1 cover grey hair?",
+                           "a":  "Yes — up to 100% grey coverage with 20 vol at 30-40 minutes. Note that 8/1\u0027s ash reflect can read cool on pure white hair; some stylists mix 8/1 with 8/0 at 50/50 for clients who want a more natural grey blend without a visible cool cast."
+                       },
+                       {
+                           "q":  "Why did my 8/1 turn green or grey?",
+                           "a":  "Two common causes. First: developer volume above 20 vol, which exposes warmth the ash base cannot fully hide — result reads grey-green on mid-lengths. Second: application to damaged or overly porous hair that pulled the ash too strongly. The fix is 20 vol maximum and careful application order: roots first, ends last."
+                       },
+                       {
+                           "q":  "What is the difference between 8/1 and 8/0?",
+                           "a":  "8/1 is ash — it has a blue-green base that actively neutralizes warmth and reads cool. 8/0 is neutral — it has no dominant reflect and mimics natural hair exactly. Use 8/1 when the client wants visible coolness, 8/0 when they want \u0027no visible tone.\u0027"
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Wella Koleston Perfect official usage guide",
+    "difficulty":  "intermediate"
+}

@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_640a37ea38",
+    "hero_commentary":  "7/0 is the reference neutral of the Koleston Perfect palette — a pure Level 7 blonde with no dominant reflect, and the shade most recommended by Wella educators as the safe entry to permanent blonde for natural Level 7 clients. Where 7/1 adds visible cool and 7/3 adds visible warmth, 7/0 exists to do one thing: replicate the client\u0027s natural tone with better coverage and shine than their hair can achieve on its own. This is the shade for the client who says \u0027I just want my own color, but healthier.\u0027 It\u0027s also the workhorse base for custom mixing — the 7/0 starting point that stylists add 7/34 (copper gold) or 7/89 (pearl) to in small percentages when a client wants a subtle tone shift without full commitment.\n\nThe value of 7/0 is its neutrality, but that\u0027s also its limitation: it doesn\u0027t correct anything. On a client who is naturally warmer than Level 7 or who has residual warmth from previous color, 7/0 reads warm because it has no counter-pigment to fight the existing undertone. It shows the underlying warmth as neutral warmth. If the goal is to actually neutralize warmth, use 7/1. If the goal is to blend grey and match natural depth, 7/0 is the safe choice. Most first-time permanent blonde clients should start with 7/0, not 7/1 — it\u0027s the smaller commitment, and it establishes a baseline the stylist can shift on subsequent visits.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts Koleston Perfect ME+ 7/0 + Welloxon Perfect 6% (20 vol) at 1:1 ratio. Apply to dry hair, process 30-40 minutes without heat (15-20 minutes with heat). Standard grey coverage time for Level 7.",
+                           "full_grey":  "Same 1:1 with 20 vol, but process the full 40 minutes (not 30) and check at 25-30 minutes to ensure full coverage on resistant white. 7/0 with 20 vol provides up to 100% grey coverage and is Wella\u0027s recommended shade for 50%+ grey clients at Level 7.",
+                           "lower_lift":  "On already-colored hair at Level 7 (deposit only), use Welloxon Perfect 3% (10 vol) — 1:1 ratio stays the same, process 20-30 minutes for gloss-level deposit without lift.",
+                           "notes":  "Professional consensus favors 20 vol maximum for 7/0, even though Wella officially permits 30 vol across the line. 7/0\u0027s strength is its simplicity — it\u0027s the safest shade in the Koleston palette because it doesn\u0027t attempt to correct anything. Do not mix with ash or warm shades expecting to preserve 7/0\u0027s neutrality — 7/0 is the base, not the final tone when combined."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "7/1",
+                          "when_this":  "Use 7/0 when the target is pure neutral Level 7 — the safest choice for virgin-hair clients who want to match their natural tone, blend grey without visible tone shift, or establish a baseline before future color work.",
+                          "when_other":  "Use 7/1 when the target is cool Level 7 — the ash reflect actively neutralizes warmth and reads visibly cooler than natural hair."
+                      },
+    "application_notes":  [
+                              "Grey coverage: up to 100% with 20 vol at 30-40 minutes. Full 40 minutes for clients with 30%+ grey. Wella\u0027s recommended shade for 50%+ grey coverage at Level 7.",
+                              "Lift: 1 level on virgin hair with 20 vol. 0 levels on already-colored hair. For lift beyond Level 7, use 8/0 or 9/0.",
+                              "Fade: typically 5-6 weeks (industry estimate — Wella does not publish a specific fade window). Neutral tones fade evenly because they don\u0027t have a dominant reflect to lose first.",
+                              "7/0 is the safest first-time permanent shade for Level 7 natural blondes — it establishes a baseline that the stylist can shift on subsequent visits with 7/1, 7/3, or custom mixes.",
+                              "Pair with 7/34 (copper gold) at 75/25 for a warmer blonde, or 7/89 (pearl) at 75/25 for subtle cool without full ash commitment."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is 7/0 in Koleston Perfect?",
+                           "a":  "7/0 is a Level 7 neutral — medium blonde. Level 7 sits between light blonde (Level 8) and dark blonde (Level 6). The /0 suffix indicates pure neutral — no dominant warm or cool reflect. It\u0027s designed to mimic the natural blonde tone at that level."
+                       },
+                       {
+                           "q":  "Does 7/0 cover grey hair?",
+                           "a":  "Yes — up to 100% grey coverage with 20 vol at 30-40 minutes. 7/0 is Wella\u0027s recommended shade for clients with 50%+ grey at Level 7 because its neutral base blends white hair most naturally without a visible warm or cool cast."
+                       },
+                       {
+                           "q":  "Is 7/0 good for a first-time blonde?",
+                           "a":  "Yes — 7/0 is the safest first-time permanent shade for natural Level 7 clients. It matches natural depth without introducing visible tone shift, establishes a baseline, and can be adjusted on subsequent visits. For clients wanting visible cool or warmth, 7/1 or 7/3 are the follow-up options."
+                       },
+                       {
+                           "q":  "What is the difference between 7/0 and 7/00?",
+                           "a":  "7/0 is pure neutral at Level 7. 7/00 is \u0027intense natural\u0027 — the same Level 7 neutral but with extra grey coverage pigment. 7/00 is the choice for clients with 70%+ grey who need maximum opacity; 7/0 handles 50% or less more gracefully."
+                       },
+                       {
+                           "q":  "Can I mix 7/0 with other Koleston shades?",
+                           "a":  "Yes — 7/0 is the standard base for custom mixing at Level 7. Common combinations: 7/0 + 7/3 (75/25) for warmer blonde, 7/0 + 7/1 (75/25) for subtle cool, 7/0 + 7/89 (75/25) for pearl blonde. 7/0 is also used to soften strong ash or warm shades when the client wants less visible reflect."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Wella Koleston Perfect official usage guide",
+    "difficulty":  "beginner"
+}

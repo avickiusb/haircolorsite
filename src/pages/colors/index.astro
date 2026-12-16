@@ -4,7 +4,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { COLOR_FAMILIES } from '../../lib/families';
 import { getShadesByFamily } from '../../lib/lookups';
-import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
 const canon = `${siteBase}/colors/`;
@@ -25,19 +25,32 @@ function preview(shades: any[], count: number) {
 }
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Color families' }];
+
+const faqs = [
+  { question: 'What is a hair color family?', answer: 'A hair color family groups shades by their dominant tone or reflect. While a "level" (1-10) tells you how light or dark a color is, the "family" tells you the warmth or coolness (e.g., Ash, Gold, Copper, Neutral).' },
+  { question: 'What is the difference between warm and cool hair tones?', answer: 'Warm tones (Gold, Copper, Red) reflect light and add richness, best for neutralizing cool or ashy skin. Cool tones (Ash, Blue, Violet) absorb light and neutralize brassiness, best for balancing warm or ruddy skin.' },
+  { question: 'How do I know my natural hair color family?', answer: 'Look at your hair in natural sunlight. If it reflects red, orange, or gold, you have a warm family. If it reflects grey, blue, or green, you have a cool family. If it reflects no distinct color, you are in the neutral family.' },
+  { question: 'Which hair color family is most low maintenance?', answer: 'Neutral and dark brown families are the most low maintenance because they match the natural underlying pigments found in most hair types, resulting in slower visible regrowth and less brassiness over time.' }
+];
+
 const schema = [
   collectionPageSchema('Hair Color Families', `${familiesWithData.length} families across every product line.`, canon, familiesWithData.length),
   breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Color families', href: canon }]),
+  faqSchema(faqs)
 ];
 ---
-<Base title="Hair Color Families — Every Tone Across 2,656 Shades" description="Browse hair color by family — blonde, warm, neutral, cool, brunette, red, ash, gold, platinum, mahogany, violet, copper, brown, black. 14 families across 37 product lines." canonical={canon} jsonLd={schema}>
+
+<Base title="Hair Color Families — The Complete Guide to Every Tone" description="Learn how hair color families work. Browse blonde, warm, neutral, cool, brunette, red, ash, gold, platinum, mahogany, violet, copper, brown, and black shades." canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
+    <!-- HERO -->
     <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
       <div class="eyebrow">Color families · {familiesWithData.length} families</div>
-      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Hair color families</h1>
-      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every shade grouped by color family — blonde, warm, neutral, cool, brunette, red, ash, gold, platinum, mahogany, violet, copper, brown, black.</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 20px 0;">The Hair Color Spectrum</h1>
+      <p class="lead" style="max-width: 72ch; margin-bottom: 24px; font-size: 18px; line-height: 1.7; color: var(--ink2);">
+        Every hair color is a combination of a <strong>Level</strong> (how light or dark it is) and a <strong>Family</strong> (its dominant underlying tone). Choose a family below to explore every shade.
+      </p>
 
       <div class="category-strip">
         <a href="/shades/" class="category-pill">
@@ -57,14 +70,15 @@ const schema = [
         </a>
       </div>
     </section>
-      <AdSlot id="colors-index-top" />
+    
+    <AdSlot id="colors-index-top" />
 
-
+    <!-- DIRECTORY GRIDS -->
     {topFamilies.length > 0 && (
-      <section style="padding-top: 32px !important;">
+      <section style="padding-top: 48px !important;">
         <div class="section-head">
-          <h2>Biggest families</h2>
-          <span class="tag">Top {topFamilies.length} by shade count</span>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">The core families</h2>
+          <span class="tag">Largest by shade count</span>
         </div>
         <div class="family-hero-grid">
           {topFamilies.map((f: any) => {
@@ -73,7 +87,7 @@ const schema = [
               <a href={`/colors/family/${f.slug}/`} class="family-hero-card">
                 <div class="family-hero-mosaic">
                   {previews.map((s: any) => (
-                    <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                    <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary};`}></div>
                   ))}
                 </div>
                 <div class="family-hero-body">
@@ -89,9 +103,9 @@ const schema = [
     )}
 
     {restFamilies.length > 0 && (
-      <section>
+      <section style="margin-top: 48px;">
         <div class="section-head">
-          <h2>More families</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Explore all families</h2>
           <span class="tag">{restFamilies.length} families</span>
         </div>
         <div class="family-compact-grid">
@@ -101,7 +115,7 @@ const schema = [
               <a href={`/colors/family/${f.slug}/`} class="family-compact-card">
                 <div class="family-compact-preview">
                   {previews.map((s: any) => (
-                    <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                    <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary};`}></div>
                   ))}
                 </div>
                 <div class="family-compact-name">{f.label.replace(' Hair Color', '')}</div>
@@ -113,11 +127,149 @@ const schema = [
       </section>
     )}
 
-    <section style="padding-top: 0 !important;">
-      <div class="answer-block">
-        <h2>What is a hair color family?</h2>
-        <p>A color family groups shades by their dominant tone — blonde for lightness, warm for gold/copper/red, neutral for balanced brunettes, cool for ash/violet/silver. Each family page lists every shade at that tone across all 37 product lines, grouped by level so you can compare at the same lightness.</p>
+    <!-- EDITORIAL: HOW IT WORKS (Moved Below) -->
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 48px; max-width: 800px;">
+      <div class="editorial-answer">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Color Theory</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 0 0 16px 0; line-height: 1.2;">
+          What is a hair color family?
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin: 0 0 24px 0;">
+          Think of the hair color wheel like a painter's palette. The <strong>Level</strong> is the canvas (black to light blonde), and the <strong>Family</strong> is the paint you apply on top. Families dictate the <em>reflect</em> of the hair—how light bounces off the cuticle.
+        </p>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin: 0;">
+          <strong>Warm families</strong> (Gold, Copper, Red) add energy and brightness. <strong>Cool families</strong> (Ash, Violet, Pearl) mute warmth and create depth. <strong>Neutral families</strong> sit perfectly in the middle, mimicking natural, untreated hair.
+        </p>
       </div>
+    </section>
+
+    <!-- EDITORIAL: HOW TO CHOOSE -->
+    <section style="padding-bottom: 64px;">
+      <div class="guide-columns">
+        <div class="guide-col">
+          <h3 class="col-title">How to choose your family</h3>
+          <ul class="guide-list">
+            <li><strong>For low maintenance:</strong> Stick to the Neutral, Brown, or Black families. These reflect the natural underlying pigments of hair and fade gradually without obvious "roots."</li>
+            <li><strong>To neutralize brassiness:</strong> If your blonde turns yellow or orange, you need the Ash or Violet families. These cool tones cancel out unwanted warmth.</li>
+            <li><strong>To add warmth and shine:</strong> The Gold and Copper families are incredibly reflective. They make dull hair look immediately healthier and brighter.</li>
+            <li><strong>For bold fashion:</strong> The Red and Mahogany families have the largest pigment molecules. They fade the fastest, but they pack the most visible punch.</li>
+          </ul>
+        </div>
+        <div class="guide-col">
+          <h3 class="col-title">The science of fading</h3>
+          <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); margin-bottom: 16px;">Not all families fade equally. Because warm tones (red, copper, gold) have larger pigment molecules, they wash out of the hair cuticle much faster than cool tones (ash, blue, violet).</p>
+          <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); margin-bottom: 16px;">If you color your hair a Copper Red, expect it to fade significantly within 3-4 weeks. If you color with an Ash Blonde, the cool tones will hold their shape much longer, but they may eventually fade to a slightly warmer tone as the blue molecules wash away first.</p>
+          <p style="font-size: 16px; line-height: 1.7; color: var(--ink2);">Always use a color-safe, sulfate-free shampoo to slow down the fading process.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTENSIVE SEO/AEO CONTENT -->
+    
+    <AdSlot id="colors-mid" type="leaderboard" />
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px;">
+      <div style="max-width: 800px; margin-bottom: 48px;">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Encyclopedia</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 24px 0; line-height: 1.2;">
+          Mastering Hair Color Theory
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin-bottom: 24px;">
+          To achieve predictable hair color, you must understand the relationship between the <strong>Level</strong> (depth), the <strong>Tone</strong> (reflect), and the <strong>Underlying Pigment</strong> (what’s naturally hiding in the hair). This is the foundation of all color correction and formulation.
+        </p>
+      </div>
+
+      <div class="expert-grid">
+        <div class="expert-block">
+          <h3 class="expert-title">1. The Color Wheel & Neutralization</h3>
+          <p>Hair color follows the standard artist's color wheel. When you lighten hair, you expose warm underlying pigments (red, orange, yellow). To neutralize these unwanted warm tones, you must use the color directly opposite them on the color wheel.</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>Blue</strong> cancels out <strong>Orange</strong>. (Used for Level 6-7 brassiness).</li>
+            <li><strong>Violet</strong> cancels out <strong>Yellow</strong>. (Used for Level 8-10 blondes).</li>
+            <li><strong>Green</strong> cancels out <strong>Red</strong>. (Used for neutralizing red tones or fixing chlorine damage).</li>
+          </ul>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">2. The 10 Levels of Depth</h3>
+          <p>Every hair color sits on a scale from 1 (black) to 10 (lightest blonde). This is the "canvas" you are working with. The darker the level, the more warm pigment is hiding inside the hair shaft.</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>Levels 1-3:</strong> Black to very dark brown. Underlying pigment: Red.</li>
+            <li><strong>Levels 4-5:</strong> Dark brown to medium brown. Underlying pigment: Red-Orange.</li>
+            <li><strong>Levels 6-7:</strong> Light brown to medium blonde. Underlying pigment: Orange.</li>
+            <li><strong>Levels 8-9:</strong> Light blonde to very light blonde. Underlying pigment: Yellow.</li>
+            <li><strong>Level 10:</strong> Lightest blonde. Underlying pigment: Pale Yellow.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="expert-grid" style="margin-top: 32px;">
+        <div class="expert-block">
+          <h3 class="expert-title">3. Decoding the Letters (Tones)</h3>
+          <p>While the number tells you how light the color is, the letter tells you the dominant tone. While brands vary slightly, the industry standard uses these abbreviations:</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>N (Neutral):</strong> Balanced warmth and coolness. Mimics natural hair and provides the best grey coverage.</li>
+            <li><strong>A (Ash):</strong> Blue-based. Cools down warmth and creates a smoky or icy finish.</li>
+            <li><strong>G (Gold):</strong> Yellow-based. Adds warmth, brightness, and shine.</li>
+            <li><strong>C (Copper):</strong> Orange-based. Adds vibrant, fiery warmth.</li>
+            <li><strong>V (Violet):</strong> Violet-based. Used heavily in toners to cancel yellow and create platinum blondes.</li>
+            <li><strong>R (Red):</strong> Red-based. Intense, bold warmth.</li>
+          </ul>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">4. Common Color Mistakes</h3>
+          <p><strong>Using Ash over Dark Hair:</strong> If you put an Ash (blue) shade over Level 4 (red-orange) hair, the colors will mix and create a muddy, greenish-brown result. You must lift the hair first.</p>
+          <p><strong>Lifting too fast:</strong> Using 40 Vol developer on the scalp can cause scalp burns and excessive cuticle damage. Always use the lowest developer volume required for the lift.</p>
+          <p><strong>Ignoring Underlying Pigment:</strong> If you mix a Neutral shade over pre-lightened hair, the underlying warmth will "eat" the neutral pigment, and the result will look warmer than the swatch.</p>
+        </div>
+      </div>
+    </section>
+
+    <style is:global>
+      .expert-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      .expert-block p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--ink2);
+        margin-bottom: 16px;
+      }
+      .expert-title {
+        font-family: var(--font-heading);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0 0 16px 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .expert-block li {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink2);
+      }
+      .expert-block li strong { color: var(--ink); }
+      @media (max-width: 768px) {
+        .expert-grid { grid-template-columns: 1fr; gap: 32px; }
+      }
+    </style>
+
+    <!-- AEO FAQ -->
+    
+    <AdSlot id="colors-end" type="leaderboard" />
+    <section class="faq" style="border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 64px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink2);">{f.answer}</div>
+        </details>
+      ))}
     </section>
 
     <div class="related-links">
@@ -126,8 +278,139 @@ const schema = [
         <a href="/shades/">All 2,656 shades</a>
         <a href="/brands/">All brands</a>
         <a href="/convert/">Conversion charts</a>
-        <a href="/guides/">Guides</a>
+        <a href="/guides/">Color guides</a>
       </div>
     </div>
   </div>
+
+  <style is:global>
+    .editorial-answer { border-left: 3px solid var(--sig); padding-left: 24px; }
+    
+    .family-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .family-hero-card {
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+    .family-hero-card:hover { border-color: var(--ink2); }
+    
+    .family-hero-mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 120px;
+    }
+    .family-hero-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .family-name {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .family-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sig);
+      margin-bottom: 8px;
+    }
+    .family-desc {
+      font-size: 15px;
+      color: var(--ink2);
+      line-height: 1.6;
+    }
+
+    .family-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .family-compact-card {
+      text-decoration: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+    .family-compact-card:hover { border-color: var(--ink2); }
+    
+    .family-compact-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 60px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .family-compact-name {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .family-compact-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--mute);
+    }
+
+    .guide-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .col-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .guide-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .guide-list li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink2);
+      padding-left: 20px;
+      position: relative;
+    }
+    .guide-list li::before {
+      content: "•";
+      color: var(--sig);
+      position: absolute;
+      left: 0;
+      font-size: 20px;
+      line-height: 1;
+      top: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .guide-columns { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
 </Base>

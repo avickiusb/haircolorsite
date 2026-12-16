@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { brands, shades, slugify } from '../../lib/lookups';
-import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
 const canon = `${siteBase}/brands/`;
@@ -27,19 +27,32 @@ const featureBrands = allBrands.slice(1, 5);
 const smallBrands = allBrands.slice(5);
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Brands' }];
+
+const faqs = [
+  { question: 'What is the difference between professional and retail hair color brands?', answer: 'Professional brands (like Wella, Redken, Schwarzkopf) use higher concentrations of pigment and require a separate developer. Retail brands (box dye) contain lower concentrations and use a fixed developer volume (usually 20 Vol) to be safer for home use.' },
+  { question: 'What is a product line in hair color?', answer: 'A brand (e.g., Redken) may offer multiple product lines (e.g., Shades EQ, Color Gels). Each line has a different formula type (permanent, demi-permanent, semi-permanent) and different shade numbering systems.' },
+  { question: 'Which hair color brand is best for grey coverage?', answer: 'For 100% grey coverage, professional permanent lines like Wella Koleston Perfect or L\'Oréal Majirel are generally considered the gold standard, as they offer high pigment density and reliable mixing ratios.' },
+  { question: 'Are all hair color brands the same?', answer: 'No. While they use similar color codes (like a 7 Ash Blonde), the underlying pigment, developer strength, and molecular size of the dye differ. This is why a 7A in one brand might look slightly warmer or cooler in another.' }
+];
+
 const schema = [
   collectionPageSchema('Hair Color Brands', `${allBrands.length} brands in our database.`, canon, allBrands.length),
   breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Brands', href: canon }]),
+  faqSchema(faqs)
 ];
 ---
+
 <Base title={`Hair Color Brands — ${allBrands.length} Brands, ${shades.length} Shades`} description={`Browse every hair color brand — ${allBrands.length} brands, ${brands.length} product lines, ${shades.length} shades. Full shade charts and cross-brand equivalents.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
+    <!-- HERO -->
     <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
       <div class="eyebrow">Brand directory · {allBrands.length} brands</div>
-      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Hair color brands</h1>
-      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every brand in our database, sorted by shade count. Click any brand to see its product lines and full shade charts.</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 20px 0;">Hair Color Brands</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 24px; font-size: 18px; line-height: 1.7; color: var(--ink2);">
+        Every brand in our database, sorted by shade count. Click any brand to see its product lines and full shade charts.
+      </p>
 
       <div class="category-strip">
         <a href="/shades/" class="category-pill">
@@ -59,47 +72,52 @@ const schema = [
         </a>
       </div>
     </section>
-      <AdSlot id="brands-index-top" />
+    
+    <AdSlot id="brands-index-top" />
 
-
+    <!-- HERO BRAND -->
     {heroBrand && (
-      <section style="padding-top: 32px !important;">
+      <section style="padding-top: 48px !important;">
         <a href={`/brands/${heroBrand.slug}/`} class="brand-hero">
-          <div>
+          <div class="brand-hero-text">
             <div class="eyebrow">Largest in database</div>
             <h2>{heroBrand.name}</h2>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
               <span class="tag tag-sig">{heroBrand.shadeCount} shades</span>
               <span class="tag">{heroBrand.lines.length} product lines</span>
             </div>
             <div class="line-list">{heroBrand.lines.map((l: any) => `${l.line} (${l.count})`).join(' · ')}</div>
+            <div style="margin-top: 24px; font-family: var(--font-mono); font-size: 13px; color: var(--sig);">View brand directory &rarr;</div>
           </div>
-          <div class="mosaic">
+          <div class="brand-hero-mosaic">
             {heroBrand.samples.slice(0, 4).map((s: any) => (
-              <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+              <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary};`}></div>
             ))}
           </div>
         </a>
       </section>
     )}
 
+    <!-- FEATURE BRANDS -->
     {featureBrands.length > 0 && (
-      <section>
+      
+    <AdSlot id="brands-mid" type="leaderboard" />
+    <section style="margin-top: 48px;">
         <div class="section-head">
-          <h2>Top brands</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Top professional brands</h2>
           <span class="tag">{featureBrands.length} brands</span>
         </div>
         <div class="brand-feature-grid">
           {featureBrands.map((b: any) => (
             <a href={`/brands/${b.slug}/`} class="brand-feature">
               <h3>{b.name}</h3>
-              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
                 <span class="tag">{b.shadeCount} shades</span>
                 <span class="tag">{b.lines.length} lines</span>
               </div>
-              <div class="preview">
+              <div class="brand-feature-preview">
                 {b.samples.slice(0, 4).map((s: any) => (
-                  <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                  <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary};`}></div>
                 ))}
               </div>
             </a>
@@ -108,10 +126,12 @@ const schema = [
       </section>
     )}
 
+    <!-- SMALL BRANDS -->
     {smallBrands.length > 0 && (
-      <section>
+      
+    <section style="margin-top: 48px;">
         <div class="section-head">
-          <h2>More brands</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">More brands</h2>
           <span class="tag">{smallBrands.length} brands</span>
         </div>
         <div class="brand-small-grid">
@@ -119,9 +139,9 @@ const schema = [
             <a href={`/brands/${b.slug}/`} class="brand-small">
               <h3>{b.name}</h3>
               <div class="meta">{b.shadeCount} shades · {b.lines.length} line{b.lines.length !== 1 ? 's' : ''}</div>
-              <div class="preview">
+              <div class="brand-small-preview">
                 {b.samples.slice(0, 3).map((s: any) => (
-                  <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+                  <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary};`}></div>
                 ))}
               </div>
             </a>
@@ -129,6 +149,110 @@ const schema = [
         </div>
       </section>
     )}
+
+    <!-- EDITORIAL: HOW TO CHOOSE -->
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 48px; max-width: 800px;">
+      <div class="editorial-answer">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Colorist Guide</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 0 0 16px 0; line-height: 1.2;">
+          How do you choose a hair color brand?
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin: 0 0 24px 0;">
+          Choosing a brand is less about "the best" and more about the <strong>formula type</strong> and <strong>underlying pigment</strong> that fits your hair's chemistry.
+        </p>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin: 0;">
+          <strong>Professional brands</strong> (Wella, Redken, Schwarzkopf) offer predictable, intense pigment and require you to mix a separate developer. They are formulated for precision and are the standard for salon work. <strong>Retail brands</strong> (box dye) are pre-mixed with a fixed developer, making them easier to use but less customizable and often harsher on the hair cuticle over time.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXTENSIVE SEO/AEO CONTENT -->
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px;">
+      <div style="max-width: 800px; margin-bottom: 48px;">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Industry Standard</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 24px 0; line-height: 1.2;">
+          The Expert Guide to Hair Color Brands
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin-bottom: 24px;">
+          Not all hair color is created equal. The hair color industry is roughly divided into two distinct worlds: <strong>Professional (Salon)</strong> and <strong>Retail (Box Dye)</strong>. Understanding the differences between these tiers, and the major corporate portfolios that own them, is essential for getting predictable, salon-quality results.
+        </p>
+      </div>
+
+      <div class="expert-grid">
+        <div class="expert-block">
+          <h3 class="expert-title">The Professional Tier</h3>
+          <p>Professional brands like <strong>Wella, Redken, and Schwarzkopf</strong> are formulated for licensed colorists. Their primary advantage is <strong>customizability</strong>. The color molecules are highly concentrated, allowing the user to mix specific shades together and pair them with different developer volumes (10 Vol for deposit, 20 Vol for standard lift, 30/40 Vol for maximum lift).</p>
+          <p>This tier requires an understanding of color theory and chemistry. Because they lack the protective buffers found in box dyes, misuse can damage the hair cuticle. However, when used correctly, they offer unmatched grey coverage, superior grey blending, and predictable lift.</p>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">The Retail Tier (Box Dye)</h3>
+          <p>Retail brands found at drugstores are designed for the consumer who wants a "one-size-fits-all" solution. They come pre-mixed with a fixed developer (usually 20 Vol). The dye concentration is lower, and they rely heavily on heavy conditioning agents to mask damage.</p>
+          <p>The primary drawback of retail brands is the lack of control. You cannot adjust the developer volume, which means you cannot safely lift more than 1-2 levels. Additionally, box dyes often use metallic salts which build up on the hair over time, making future salon corrections (like bleaching) unpredictable and sometimes dangerous.</p>
+        </div>
+      </div>
+
+      <div class="expert-grid" style="margin-top: 32px;">
+        <div class="expert-block">
+          <h3 class="expert-title">The Corporate Portfolios</h3>
+          <p>Many of the brands you see in salons are owned by the same parent companies. Understanding these portfolios helps colorists understand why certain brands share similar chemistries:</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>Wella Company:</strong> Owns Wella Professionals (Koleston, Illumina), Clairol, and Sebastian Professional.</li>
+            <li><strong>L'Oréal Groupe:</strong> Owns L'Oréal Professionnel (Majirel, INOA), Redken (Shades EQ, Color Gels), and Matrix.</li>
+            <li><strong>Henkel (Schwarzkopf):</strong> Owns Schwarzkopf Professional (Igora, BlondMe) and IGORA Royal.</li>
+            <li><strong>Coty:</strong> Owns Wella (until recently), Clairol, and OPI.</li>
+          </ul>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">How to Choose a Brand for Your Needs</h3>
+          <p><strong>For 100% Grey Coverage:</strong> You need a permanent oxidative line with high pigment density. Wella Koleston Perfect, L'Oréal Majirel, and Schwarzkopf Igora Royal are the industry standards for covering resistant grey.</p>
+          <p><strong>For Blondes and Toning:</strong> Demi-permanent lines are essential. Redken Shades EQ and Wella Color Touch are the most popular for zero-lift toning, glazing, and neutralizing brassiness.</p>
+          <p><strong>For Fashion Colors:</strong> Vivid, direct-dye brands like Arctic Fox, Pulp Riot, and Manic Panic are best. They require pre-lightened hair and deposit intense, semi-permanent color.</p>
+        </div>
+      </div>
+    </section>
+
+    <style is:global>
+      .expert-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+      .expert-block p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--ink2);
+        margin-bottom: 16px;
+      }
+      .expert-title {
+        font-family: var(--font-heading);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0 0 16px 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      @media (max-width: 768px) {
+        .expert-grid { grid-template-columns: 1fr; gap: 32px; }
+      }
+    </style>
+
+    <!-- FAQ -->
+    
+    <AdSlot id="brands-end" type="leaderboard" />
+    <section class="faq" style="padding-bottom: 64px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink2);">{f.answer}</div>
+        </details>
+      ))}
+    </section>
 
     <div class="related-links">
       <div class="related-label">Related</div>
@@ -140,4 +264,119 @@ const schema = [
       </div>
     </div>
   </div>
+
+  <style is:global>
+    .editorial-answer { border-left: 3px solid var(--sig); padding-left: 24px; }
+
+    /* Hero Brand */
+    .brand-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 48px;
+      background: var(--ink);
+      border-radius: 12px;
+      text-decoration: none;
+      color: #F3F2EE;
+      transition: transform 0.2s;
+    }
+    .brand-hero:hover { transform: translateY(-2px); }
+    .brand-hero h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      margin: 8px 0 16px 0;
+      color: #fff;
+    }
+    .brand-hero .eyebrow { color: #A9AFBA; }
+    .brand-hero .tag { background: #2A2E36; border-color: #3B404A; color: #F3F2EE; }
+    .brand-hero .tag-sig { background: var(--sig); border-color: var(--sig); color: #fff; }
+    .brand-hero .line-list { font-size: 14px; color: #C9CDD5; line-height: 1.6; }
+    .brand-hero-mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      height: 240px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* Feature Brands */
+    .brand-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .brand-feature {
+      text-decoration: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+    .brand-feature:hover { border-color: var(--ink2); }
+    .brand-feature h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      color: var(--ink);
+    }
+    .brand-feature-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      height: 60px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* Small Brands */
+    .brand-small-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .brand-small {
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s;
+    }
+    .brand-small:hover { border-color: var(--ink2); }
+    .brand-small h3 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+    .brand-small .meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--mute);
+    }
+    .brand-small-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      height: 40px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .brand-hero { grid-template-columns: 1fr; padding: 32px; gap: 32px; }
+      .brand-hero-mosaic { height: 160px; }
+    }
+  </style>
 </Base>

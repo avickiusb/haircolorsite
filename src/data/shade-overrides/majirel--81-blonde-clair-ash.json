@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_bab511ecd1",
+    "hero_commentary":  "Majirel 8.1 is one step lighter than 7.1 and gets asked for by name by clients who saw a Pinterest blonde and want \u0027that cool platinum but not platinum.\u0027 Level 8 is the sweet spot for ash blonde — light enough to read clearly blonde, dark enough to hold the ash reflect without going silver-grey. On a clean Level 8 canvas, 8.1 is a beautiful cool sunlit blonde that reads sophisticated rather than icy. On Level 7 canvas, 8.1 with 20 vol lifts 1 level and lands exactly where it should; on Level 9 canvas, it deposits deeper than expected.\n\nThe most common conversion trap: stylists converting from Koleston 8/1 to Majirel 8.1 often mix at 1:1 out of habit, forgetting Majirel\u0027s 1:1.5 ratio. This produces a formula that\u0027s 33% too concentrated — the result reads cooler and darker than intended. Correct formula is 30g 8.1 + 45g Oxydant Creme at 20 vol, 35 minutes. Also: Majirel 8.1 at Level 8 with 30 vol (9%) can technically lift up to 2 levels, but the ash reflect at Level 8 becomes harder to control above 20 vol — same margin narrowing as Wella 8/1 at Level 8.",
+    "mixing_formula":  {
+                           "standard":  "1 part Majirel 8.1 + 1.5 parts Oxydant Creme at 6% (20 vol). Example: 30g 8.1 + 45g Oxydant Creme. Apply to dry hair, process 35 minutes at room temperature. This is the standard 1-level lift or deposit application for Level 7-8 canvas.",
+                           "full_grey":  "Same 1:1.5 with 20 vol, full 35-minute process for up to 100% grey coverage. For 70%+ grey, consider Majirel 8.0 or Cool Cover 8.1 instead — the ash reflect on pure white can read grey.",
+                           "lower_lift":  "On already-colored or pre-lightened Level 8-9 hair (toner application), use 3% (10 vol) Oxydant Creme at 1:1.5 ratio, process 20-30 minutes for a cool gloss without deposit depth.",
+                           "notes":  "Never mix at 1:1 — the correct ratio is 1:1.5. Using Wella or Redken developer with Majirel produces unpredictable results because the Oxydant Creme is calibrated for L\u0027Oréal\u0027s pigment system. For lift beyond Level 8, use 9.1 or 10.1 rather than pushing 8.1 with 30 vol."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "7.1",
+                          "when_this":  "Use 8.1 when the target is a lighter, brighter ash blonde — Level 8 reads as clearly blonde rather than shaded or shadowed.",
+                          "when_other":  "Use 7.1 when the target is a deeper cool blonde with more shadow — Level 7 reads as shaded blonde rather than bright blonde."
+                      },
+    "application_notes":  [
+                              "Mix ratio is 1:1.5 with Oxydant Creme. If you\u0027re converting from Koleston 8/1, do NOT use the same 1:1 ratio — 8.1 needs 50% more developer by weight.",
+                              "Processing: 35 minutes standard at room temperature.",
+                              "Up to 100% grey coverage with 20 vol.",
+                              "Fade: typically 5-6 weeks (industry estimate). Cooler ash tones fade slower than gold, but at Level 8 the margin shrinks — expect warming by week 5 on porous hair.",
+                              "For a softer, more natural ash blonde, mix 8.1 with 8.0 at 50/50 — reduces visible cool while keeping the ash correction."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is Majirel 8.1?",
+                           "a":  "Majirel 8.1 is a Level 8 ash blonde (Blonde Clair Ash) — light blonde with a cool ash reflect. Level 8 sits between medium blonde (Level 7) and very light blonde (Level 9)."
+                       },
+                       {
+                           "q":  "What is the Koleston equivalent of Majirel 8.1?",
+                           "a":  "Wella Koleston Perfect 8/1 is the closest direct match — same Level 8, same ash reflect. Mix ratio differs: Majirel 8.1 is 1:1.5 with Oxydant Creme; Koleston 8/1 is 1:1 with Welloxon Perfect. Processing time is also slightly longer for Majirel (35 min vs 30-40 min for Koleston)."
+                       },
+                       {
+                           "q":  "Can I mix Majirel 8.1 with 8.0 to soften the ash?",
+                           "a":  "Yes — 50/50 with 8.0 is the standard way to reduce the visible coolness of 8.1 while keeping the ash correction. If the client wants a warmer result, mix with 8.3 (gold). If cooler, mix with 8.11 (intense ash)."
+                       },
+                       {
+                           "q":  "Why did my 8.1 turn grey or green?",
+                           "a":  "Two common causes. First: applied to Level 7 canvas with residual orange warmth — the ash couldn\u0027t neutralize it at 1 level of lift. Second: developer volume above 20 vol, which exposes warmth the ash can\u0027t hide. Pre-lighten to a clean Level 8 first, or use 9.1 for Level 9 target."
+                       },
+                       {
+                           "q":  "Does Majirel 8.1 cover grey hair?",
+                           "a":  "Yes — up to 100% with 20 vol at 35 minutes. For clients with 70%+ grey who want a cool result, Majirel Cool Cover 8.1 provides stronger coverage on white hair than standard Majirel 8.1."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "L\u0027Oréal Professionnel Majirel official documentation",
+    "difficulty":  "intermediate"
+}

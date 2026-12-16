@@ -1,0 +1,46 @@
+{
+    "shade_id":  "sh_6a26426177",
+    "hero_commentary":  "09B Sterling is the most misunderstood shade in the Shades EQ palette. It\u0027s labeled Level 9 Blue, but it\u0027s not a blonde toner — it\u0027s a blue corrector. Redken Pro\u0027s own product guide lists it at ¼ oz or ½ oz in a 2 oz total formula (a 4:1 to 8:1 dilution with Crystal Clear) for orange and gold refinement at natural Levels 5-7. That\u0027s the intended use: canceling the orange that lives in darker bases, not silver-toning a Level 9 blonde.\n\nUsed full-strength on a Level 9-10 blonde, 09B reads grey-green because the blue in the pigment reacts with any residual yellow. The result isn\u0027t \u0027cool platinum\u0027 — it\u0027s \u0027muddy ash.\u0027 For silver and grey looks, 09T Chrome is the correct shade. For platinum cool, 09V Platinum Ice. 09B is the tool you reach for when a Level 6-7 brunette is pulling too orange and needs to be cooled without changing the level, or when you\u0027re building a cool-toned custom formula and need a small blue note to stabilize warmth. Redken Pro lists it in the Silver Strong collection as part of the \u0027Ash Brown\u0027 family, which confirms its role as a corrector rather than a standalone toner.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 09B + Shades EQ Processing Solution (1:1) for full-strength application — but verify the canvas first. This strength is only appropriate when you are intentionally canceling heavy orange at Level 6-7 and accept a cool, slightly muted result.",
+                           "lower_lift":  "For the Redken Pro-recommended soft correction, use ¼ oz 09B + 1¼ oz Crystal Clear + 2 oz Processing Solution (a 5:1 dilution). This is the formula Redken lists as \u0027Natural Ash .01NA\u0027 — soft blue tones to refine orange/gold at Levels 5-7 without pushing the result toward green or grey.",
+                           "notes":  "For maximum orange refinement on Levels 5-7, Redken Pro lists ½ oz 09B + 1½ oz Crystal Clear + 2 oz Processing Solution (4:1 dilution). Never substitute a different developer — Shades EQ requires Processing Solution. Full-strength 09B on Level 9-10 blonde is a common mistake and produces grey-green results."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "09T",
+                          "when_this":  "Use 09B when the target is orange correction at Levels 5-7 — cooling a warm brunette, canceling brassiness in a dark base, or adding a stabilizing blue note to a custom formula.",
+                          "when_other":  "Use 09T Chrome when the target is silver or icy grey-blonde at Levels 9-10 — titanium cools on a different axis than blue and is safer for platinum and grey results."
+                      },
+    "application_notes":  [
+                              "09B is a corrector, not a standalone blonde toner. Used full-strength on Level 9-10, it reads grey-green — not silver.",
+                              "20 minute standard process time at room temperature.",
+                              "For Levels 5-7 orange correction, dilute 4:1 to 5:1 with Crystal Clear before mixing 1:1 with Processing Solution — this is the Redken Pro-recommended application.",
+                              "Fade: typically 4-5 weeks on cool-correction applications (industry estimate, not official Redken spec).",
+                              "Never mix with 09V or 09T for a platinum formula — the blue + violet combination can produce an unstable grey-green on imperfect canvas. Use 09V alone or 09T alone for platinum."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "Is 09B a silver toner?",
+                           "a":  "No. Despite the \u0027Blue\u0027 label, 09B is a blue corrector used primarily on Levels 5-7 for orange cancellation. For a silver or grey-blonde result at Levels 9-10, use 09T Chrome. 09B full-strength on blonde reads grey-green, not silver."
+                       },
+                       {
+                           "q":  "Why did 09B turn my blonde green?",
+                           "a":  "Because the blue in 09B reacted with residual yellow and orange in the hair. 09B is designed for orange correction at darker levels — on a Level 9-10 blonde with any residual warmth, the blue + yellow combination shifts to green. Pre-lighten further, or use 09T or 09V for cool blondes instead."
+                       },
+                       {
+                           "q":  "What is the difference between 09B and 09T?",
+                           "a":  "09B is a pure blue pigment, formulated for orange cancellation at Levels 5-7. 09T is titanium (silver + blue), formulated for silver and grey results at Levels 9-10. They are different tools — 09B corrects warmth, 09T tones blonde."
+                       },
+                       {
+                           "q":  "Can I mix 09B with other Shades EQ shades?",
+                           "a":  "Yes — 09B is often used as a small percentage (¼ to ½ oz) in a larger formula to stabilize warmth. Redken Pro lists it in combination formulas with 010VV, 09GI, and other shades. Keep the proportion low (under 25% of the total color volume) unless the goal is heavy correction."
+                       },
+                       {
+                           "q":  "How much 09B should I use to cool a Level 6 brunette?",
+                           "a":  "Redken Pro\u0027s recommended dilution is ¼ oz 09B + 1¼ oz Crystal Clear + 2 oz Processing Solution — that\u0027s a 5:1 dilution of color to clear, then 1:1 with developer. This gives a soft cooling effect without turning the brunette grey or green."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken Pro 2024 product guide (Blue .18L and Natural Ash .01NA formulas)",
+    "difficulty":  "advanced"
+}

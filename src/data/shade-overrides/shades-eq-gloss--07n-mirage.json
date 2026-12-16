@@ -1,0 +1,47 @@
+{
+    "shade_id":  "sh_077a20a0f7",
+    "hero_commentary":  "07N Mirage is the true middle of the Shades EQ palette — a Level 7 neutral blonde that functions as the universal base tone for dimensional blondes. Where 09N is \u0027sunlit blonde\u0027 and 06N is \u0027dark blonde,\u0027 07N is the workhorse blonde that most naturally-blonde clients actually live in: medium blonde with a soft, natural-looking cast. It\u0027s also the most-used shade as a base layer in multi-tonal dimension work — the neutral canvas that 09V, 09P, or 09B sits on top of to build visible cool or visible warmth.\n\nThe most important thing to understand about 07N is that its neutrality is what makes it valuable — but it\u0027s not a neutralizer. It doesn\u0027t cancel warmth; it reads neutral because the reflect is balanced to look like untreated hair. If you put 07N on hair with residual orange (Level 6 canvas, or a Level 7 with visible warmth from previous color), the orange shows through and 07N reads warm. The rule: 07N works best on clean Level 7 canvas, natural or pre-lightened, and functions as the \u0027base tone\u0027 for custom mixing rather than a corrective on its own. Redken Pro\u0027s workhorse formulas — the dimensional blondes that appear on every salon menu — almost always use 07N as the base with 07V, 07G, or 07NB added in small percentages to shift the reflect.",
+    "mixing_formula":  {
+                           "standard":  "Equal parts 07N + Shades EQ Processing Solution (1:1), apply to natural or pre-lightened Level 7 hair, process 20 minutes at room temperature. This is the standalone neutral blonde for a low-commitment refresh.",
+                           "lower_lift":  "For subtle gloss on natural Level 6-8 hair, use the Redken Pro refresh pattern: ½ oz 07N + 1½ oz Crystal Clear + 2 oz Processing Solution (a 4:1 dilution). Adds neutral balance without shifting the client\u0027s natural depth.",
+                           "full_grey":  "For up to 70% grey coverage on natural Level 7 hair, extend process time to 40 minutes at room temperature. Shades EQ is demi-permanent — for 100% grey coverage, use a permanent line.",
+                           "notes":  "Never mix with oxidative developers — Shades EQ requires the matching Processing Solution. For dimensional blonde work, 07N is often used at 60-80% of the formula with 07V (for cool), 07G (for warm), or 09V (for visible coolness) making up the rest."
+                       },
+    "vs_comparison":  {
+                          "vs_shade_code":  "07NB",
+                          "when_this":  "Use 07N when the target is a true neutral Level 7 — a soft, natural blonde with no visible cool or warm reflect, mimicking untreated hair.",
+                          "when_other":  "Use 07NB when the target is slightly warmer — 07NB Irish Crème has a beige undertone that reads as a softer, creamier blonde than pure 07N."
+                      },
+    "application_notes":  [
+                              "Zero lift — 07N cannot lighten. Use on natural Level 7 hair or pre-lightened canvas at Level 7.",
+                              "20 minute standard process time at room temperature. For up to 70% grey coverage, extend to 40 minutes.",
+                              "Fade: typically 4-6 weeks (industry standard for demi-permanent, not an official Redken spec).",
+                              "07N is a base tone, not a corrector — it will not neutralize orange on Level 6 canvas. Pre-lighten to Level 7 first if the goal is a clean neutral blonde.",
+                              "Common combination: 70% 07N + 30% 07V for a soft cool blonde, or 70% 07N + 30% 07G for a warmer natural blonde."
+                          ],
+    "shade_faqs":  [
+                       {
+                           "q":  "What level is 07N Mirage?",
+                           "a":  "07N is a Level 7 neutral — medium blonde. Level 7 sits between light blonde (Level 8) and dark blonde (Level 6). In most lighting it reads as a soft, natural medium blonde; the neutral reflect mimics untreated hair."
+                       },
+                       {
+                           "q":  "Does 07N cover grey hair?",
+                           "a":  "Partially — up to about 70% grey coverage with extended 40-minute processing. Shades EQ is demi-permanent, so full grey coverage is not achievable. For clients with prominent grey who want complete coverage, use a permanent Level 7 neutral (Wella Koleston 7/0, L\u0027Oréal Majirel 7.0) instead."
+                       },
+                       {
+                           "q":  "Can I use 07N to go blonder?",
+                           "a":  "No. 07N is zero-lift demi-permanent — it deposits neutral tone at Level 7 but doesn\u0027t lighten. If your hair is darker than Level 7, you need to pre-lighten or use a permanent shade with developer. If it\u0027s already Level 7 or lighter, 07N refreshes the tone without changing the level."
+                       },
+                       {
+                           "q":  "What\u0027s the difference between 07N and 07NB?",
+                           "a":  "07N Mirage is a pure neutral — balanced reflect, mimics untreated hair. 07NB Irish Crème is neutral-beige — the beige undertone gives a softer, creamier, slightly warmer read. Use 07N for pure natural, 07NB when the client wants a hint of warmth or cream."
+                       },
+                       {
+                           "q":  "How does 07N compare to Wella Koleston 7/0?",
+                           "a":  "Same level, different chemistry. Koleston 7/0 is permanent — it lifts and deposits with 100% grey coverage. 07N is demi-permanent — deposit only, zero lift, partial grey coverage. For a client wanting a low-commitment tonal refresh on natural Level 7, 07N is right. For grey coverage or lift, Koleston 7/0 is right."
+                       }
+                   ],
+    "last_verified":  "2026-12-12",
+    "verified_by":  "Redken official Shades EQ palette documentation",
+    "difficulty":  "beginner"
+}

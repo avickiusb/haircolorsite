@@ -3,7 +3,6 @@ import Base from '../../../../layouts/Base.astro';
 import AdSlot from '../../../../components/AdSlot.astro';
 import { chartTitle } from '../../../../lib/seo';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
-import Strand from '../../../../components/Strand.astro';
 import { shades, conversions, brands, shadeMap } from '../../../../lib/lookups';
 import { formulaShort, pluralize } from '../../../../lib/format';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../../lib/schema';
@@ -63,87 +62,100 @@ const schema = [
   faqSchema(faqs),
 ];
 ---
+
 <Base title={chartTitle(fromLine.product_line, toLine.product_line)} description={`${forwardMatched} ${fromLine.product_line} shades matched to ${toLine.product_line}, plus ${reverseMatched} reverse matches. Verified conversion table with level, tone, and formula comparison.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
-    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+    <!-- HERO -->
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 32px !important;">
       <div class="eyebrow">Conversion chart</div>
-      <h1 style="max-width: 22ch;">{fromLine.product_line} to {toLine.product_line}</h1>
-      <p class="lead" style="margin-top: 16px;">Each {fromLine.product_line} shade with its nearest {toLine.product_line} equivalent, scored for level, tone and formula. {formulaShort(fromBrand.formula_type || '')} to {formulaShort(toBrand.formula_type || '')}.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px;">
-        <span class="tag tag-ok" style="padding: 6px 12px; font-size: 13px;">{fromLine.product_line}</span>
-        <span style="font-family: var(--font-mono); color: var(--sig);">⇄</span>
-        <span class="tag tag-warn" style="padding: 6px 12px; font-size: 13px;">{toLine.product_line}</span>
-        <a href="#reverse" class="btn btn-ghost" style="min-height: 40px; padding: 0 14px; font-size: 13px;">Jump to reverse ↓</a>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 72px); font-weight: 800; letter-spacing: -0.03em; max-width: 22ch; margin: 12px 0 20px 0;">{fromLine.product_line} to {toLine.product_line}</h1>
+      <p class="lead" style="margin-top: 16px; font-size: 18px; line-height: 1.7; color: var(--ink2);">Each {fromLine.product_line} shade with its nearest {toLine.product_line} equivalent, scored for level, tone and formula. {formulaShort(fromBrand.formula_type || '')} to {formulaShort(toBrand.formula_type || '')}.</p>
+      
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px;">
+        <span class="tag tag-ok" style="padding: 8px 16px; font-size: 14px; font-weight: 600;">{fromLine.product_line}</span>
+        <span style="font-family: var(--font-mono); color: var(--sig); font-size: 18px;">&harr;</span>
+        <span class="tag tag-warn" style="padding: 8px 16px; font-size: 14px; font-weight: 600;">{toLine.product_line}</span>
+        <a href="#reverse" class="btn btn-ghost" style="min-height: 40px; padding: 0 16px; font-size: 13px; margin-left: auto;">Jump to reverse &darr;</a>
       </div>
     </section>
-      <AdSlot id="chart-top" />
+    
 
-
-    <section>
-      <div class="answer-block">
-        <h2>Is {toLine.product_line} the same as {fromLine.product_line}?</h2>
-        <p>No, but several shades match closely. {fromLine.product_line} is {formulaShort(fromBrand.formula_type || 'color')}, while {toLine.product_line} is {formulaShort(toBrand.formula_type || 'color')}. Pick the {toLine.product_line} shade at the same level and tone, then cut the processing time and strand test.</p>
-        <div style="display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap;">
-          <div style="flex: 1 1 200px; background: var(--paper); padding: 12px; border-radius: var(--r-md);">
+    <!-- DIRECT ANSWER -->
+    <section style="padding-top: 0 !important; padding-bottom: 48px !important; max-width: 800px;">
+      <div class="editorial-answer">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Direct Answer</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin: 0 0 16px 0; line-height: 1.2;">
+          Is {toLine.product_line} the same as {fromLine.product_line}?
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin-bottom: 24px;">
+          No, but several shades match closely. {fromLine.product_line} is {formulaShort(fromBrand.formula_type || 'color')}, while {toLine.product_line} is {formulaShort(toBrand.formula_type || 'color')}. Pick the {toLine.product_line} shade at the same level and tone, then cut the processing time and strand test.
+        </p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 500px;">
+          <div style="background: var(--paper); padding: 16px; border-radius: 8px;">
             <div class="eyebrow" style="margin-bottom: 4px;">Shades matched</div>
-            <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 500; color: var(--ink);">{forwardMatched} of {fromShades.length}</div>
+            <div style="font-family: var(--font-mono); font-size: 24px; font-weight: 600; color: var(--ink);">{forwardMatched} <span style="font-size: 14px; color: var(--mute); font-weight: 400;">of {fromShades.length}</span></div>
           </div>
-          <div style="flex: 1 1 200px; background: var(--paper); padding: 12px; border-radius: var(--r-md);">
-            <div class="eyebrow" style="margin-bottom: 4px;">Avg level Δ</div>
-            <div style="font-family: var(--font-mono); font-size: 22px; font-weight: 500; color: var(--ink);">{avgDelta}</div>
+          <div style="background: var(--paper); padding: 16px; border-radius: 8px;">
+            <div class="eyebrow" style="margin-bottom: 4px;">Avg level &Delta;</div>
+            <div style="font-family: var(--font-mono); font-size: 24px; font-weight: 600; color: var(--ink);">{avgDelta}</div>
           </div>
         </div>
       </div>
     </section>
 
     {fromBrand.formula_type !== toBrand.formula_type && (
-      <section style="padding-top: 0 !important;">
-        <div class="warn-note">
-          <span class="label">Formula shift</span>
-          {fromLine.product_line} is {fromBrand.formula_type}, while {toLine.product_line} is {toBrand.formula_type}. Developer volume and processing time differ — check the destination line's specs before substituting.
+      <section style="padding-top: 0 !important; padding-bottom: 32px !important;">
+        <div style="background: #fef7e0; border-left: 3px solid #b06000; padding: 16px 20px; border-radius: 0 8px 8px 0; color: #b06000; font-size: 15px; line-height: 1.6;">
+          <strong style="font-family: var(--font-heading);">Formula shift:</strong> {fromLine.product_line} is {fromBrand.formula_type}, while {toLine.product_line} is {toBrand.formula_type}. Developer volume and processing time differ — check the destination line's specs before substituting.
         </div>
       </section>
     )}
 
-    <section>
-      <h2>{fromLine.product_line} → {toLine.product_line} ({pluralize(forwardMatched, 'match', 'matches')})</h2>
-      <div style="background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; margin-top: 16px;">
-        <table style="width: 100%; min-width: 800px; border-collapse: collapse;">
+    <!-- FORWARD TABLE -->
+    <section style="margin-top: 32px;">
+      <div class="section-head">
+        <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">{fromLine.product_line} &rarr; {toLine.product_line}</h2>
+        <span class="tag">{pluralize(forwardMatched, 'match', 'matches')}</span>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="convert-table">
           <thead>
             <tr>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px 12px 16px; border-bottom: 1.5px solid var(--ink);">Level</th>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);">{fromLine.product_line}</th>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);"></th>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 16px 12px 8px; border-bottom: 1.5px solid var(--ink);">{toLine.product_line}</th>
+              <th>Level</th>
+              <th>{fromLine.product_line}</th>
+              <th></th>
+              <th>{toLine.product_line}</th>
             </tr>
           </thead>
           <tbody>
             {forward.map(r => (
-              <tr style="border-bottom: 1px solid var(--line);">
-                <td style="padding: 8px 8px 8px 16px; font-family: var(--font-mono); color: var(--ink2); font-size: 13px;">L{Math.round(Number(r.from.level_numeric))}</td>
-                <td style="padding: 8px;">
-                  <a href={`/shade/${r.from.product_line_slug}/${r.from.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
-                    <Strand primary={r.from.swatch_hex_primary} highlight={r.from.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
-                    <span>
-                      <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.from.shade_code}</span>
-                      <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.from.shade_name}</span>
-                    </span>
+              <tr>
+                <td class="level-cell">L{Math.round(Number(r.from.level_numeric))}</td>
+                <td>
+                  <a href={`/shade/${r.from.product_line_slug}/${r.from.slug}/`} class="shade-link">
+                    <div class="hair-texture" style={`--a: ${r.from.swatch_hex_primary}; --b: ${r.from.swatch_hex_highlight || r.from.swatch_hex_primary}; width: 32px; height: 44px; border-radius: 4px; flex-shrink: 0;`}></div>
+                    <div class="shade-info">
+                      <span class="shade-code">{r.from.shade_code}</span>
+                      <span class="shade-name">{r.from.shade_name}</span>
+                    </div>
                   </a>
                 </td>
-                <td style="padding: 8px; color: var(--sig); font-family: var(--font-mono); font-size: 12px;">→</td>
-                <td style="padding: 8px 16px 8px 8px;">
+                <td class="arrow-cell">&rarr;</td>
+                <td>
                   {r.to ? (
-                    <a href={`/shade/${r.to.product_line_slug}/${r.to.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
-                      <Strand primary={r.to.swatch_hex_primary} highlight={r.to.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
-                      <span>
-                        <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.to.shade_code}</span>
-                        <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.to.shade_name}</span>
-                      </span>
+                    <a href={`/shade/${r.to.product_line_slug}/${r.to.slug}/`} class="shade-link">
+                      <div class="hair-texture" style={`--a: ${r.to.swatch_hex_primary}; --b: ${r.to.swatch_hex_highlight || r.to.swatch_hex_primary}; width: 32px; height: 44px; border-radius: 4px; flex-shrink: 0;`}></div>
+                      <div class="shade-info">
+                        <span class="shade-code">{r.to.shade_code}</span>
+                        <span class="shade-name">{r.to.shade_name}</span>
+                      </div>
                     </a>
                   ) : (
-                    <span style="color: var(--mute); font-style: italic; font-size: 13px;">no safe match</span>
+                    <span class="no-match">no safe match</span>
                   )}
                 </td>
               </tr>
@@ -153,43 +165,52 @@ const schema = [
       </div>
     </section>
 
-    <section id="reverse">
-      <h2>{toLine.product_line} → {fromLine.product_line} ({pluralize(reverseMatched, 'match', 'matches')})</h2>
-      <div style="background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; margin-top: 16px;">
-        <table style="width: 100%; min-width: 800px; border-collapse: collapse;">
+    <!-- REVERSE TABLE -->
+    
+    <AdSlot id="convert-line-top" type="leaderboard" />
+        <AdSlot id="convert-mid" type="rectangle" />
+
+    <section id="reverse" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+      <div class="section-head">
+        <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">{toLine.product_line} &rarr; {fromLine.product_line}</h2>
+        <span class="tag">{pluralize(reverseMatched, 'match', 'matches')}</span>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="convert-table">
           <thead>
             <tr>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px 12px 16px; border-bottom: 1.5px solid var(--ink);">Level</th>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);">{toLine.product_line}</th>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 8px; border-bottom: 1.5px solid var(--ink);"></th>
-              <th style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); text-align: left; padding: 12px 16px 12px 8px; border-bottom: 1.5px solid var(--ink);">{fromLine.product_line}</th>
+              <th>Level</th>
+              <th>{toLine.product_line}</th>
+              <th></th>
+              <th>{fromLine.product_line}</th>
             </tr>
           </thead>
           <tbody>
             {reverse.map(r => (
-              <tr style="border-bottom: 1px solid var(--line);">
-                <td style="padding: 8px 8px 8px 16px; font-family: var(--font-mono); color: var(--ink2); font-size: 13px;">L{Math.round(Number(r.from.level_numeric))}</td>
-                <td style="padding: 8px;">
-                  <a href={`/shade/${r.from.product_line_slug}/${r.from.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
-                    <Strand primary={r.from.swatch_hex_primary} highlight={r.from.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
-                    <span>
-                      <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.from.shade_code}</span>
-                      <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.from.shade_name}</span>
-                    </span>
+              <tr>
+                <td class="level-cell">L{Math.round(Number(r.from.level_numeric))}</td>
+                <td>
+                  <a href={`/shade/${r.from.product_line_slug}/${r.from.slug}/`} class="shade-link">
+                    <div class="hair-texture" style={`--a: ${r.from.swatch_hex_primary}; --b: ${r.from.swatch_hex_highlight || r.from.swatch_hex_primary}; width: 32px; height: 44px; border-radius: 4px; flex-shrink: 0;`}></div>
+                    <div class="shade-info">
+                      <span class="shade-code">{r.from.shade_code}</span>
+                      <span class="shade-name">{r.from.shade_name}</span>
+                    </div>
                   </a>
                 </td>
-                <td style="padding: 8px; color: var(--sig); font-family: var(--font-mono); font-size: 12px;">→</td>
-                <td style="padding: 8px 16px 8px 8px;">
+                <td class="arrow-cell">&rarr;</td>
+                <td>
                   {r.to ? (
-                    <a href={`/shade/${r.to.product_line_slug}/${r.to.slug}/`} style="display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;">
-                      <Strand primary={r.to.swatch_hex_primary} highlight={r.to.swatch_hex_highlight} width="28px" height="40px" radius="4px" />
-                      <span>
-                        <span style="display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 500;">{r.to.shade_code}</span>
-                        <span style="display: block; font-size: 12px; color: var(--mute); margin-top: 2px;">{r.to.shade_name}</span>
-                      </span>
+                    <a href={`/shade/${r.to.product_line_slug}/${r.to.slug}/`} class="shade-link">
+                      <div class="hair-texture" style={`--a: ${r.to.swatch_hex_primary}; --b: ${r.to.swatch_hex_highlight || r.to.swatch_hex_primary}; width: 32px; height: 44px; border-radius: 4px; flex-shrink: 0;`}></div>
+                      <div class="shade-info">
+                        <span class="shade-code">{r.to.shade_code}</span>
+                        <span class="shade-name">{r.to.shade_name}</span>
+                      </div>
                     </a>
                   ) : (
-                    <span style="color: var(--mute); font-style: italic; font-size: 13px;">no safe match</span>
+                    <span class="no-match">no safe match</span>
                   )}
                 </td>
               </tr>
@@ -199,18 +220,23 @@ const schema = [
       </div>
     </section>
 
-    <section class="faq">
-      <h2>Frequently asked questions</h2>
+    <!-- FAQ -->
+        <AdSlot id="convert-line-end" type="leaderboard" />
+
+    <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
       {faqs.map(f => (
-        <details>
-          <summary>{f.question}</summary>
-          <div class="answer">{f.answer}</div>
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ink2);">{f.answer}</div>
         </details>
       ))}
     </section>
 
-          <AdSlot id="chart-end" />
-<div class="related-links">
+    
+    <div class="related-links" style="margin-top: 48px;">
       <div class="related-label">Related</div>
       <div class="related-items">
         <a href={`/shade/${fromSlug}/`}>{fromLine.product_line}</a>
@@ -220,4 +246,92 @@ const schema = [
       </div>
     </div>
   </div>
+
+  <style is:global>
+    .editorial-answer { border-left: 3px solid var(--sig); padding-left: 24px; }
+    
+    .table-responsive {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 24px;
+    }
+
+    .convert-table {
+      width: 100%;
+      min-width: 700px;
+      border-collapse: collapse;
+    }
+
+    .convert-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      text-align: left;
+      padding: 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .convert-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .convert-table tr:hover {
+      background: var(--paper);
+    }
+
+    .level-cell {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink2);
+      white-space: nowrap;
+    }
+
+    .shade-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .shade-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shade-code {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .shade-name {
+      font-size: 13px;
+      color: var(--ink2);
+      margin-top: 2px;
+    }
+
+    .arrow-cell {
+      color: var(--sig);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .no-match {
+      color: var(--mute);
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .convert-table th, .convert-table td { padding: 12px 8px; }
+      .shade-name { display: none; } /* Hide shade name on mobile to save space */
+    }
+  </style>
 </Base>

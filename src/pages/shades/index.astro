@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { shades, brands } from '../../lib/lookups';
-import { collectionPageSchema, breadcrumbSchema } from '../../lib/schema';
+import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
 const canon = `${siteBase}/shades/`;
@@ -50,19 +50,32 @@ function findShade(line: string, code: string) {
 const featuredShades = featuredShadeQueries.map((q: any) => findShade(q.line, q.code)).filter(Boolean);
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'All shades' }];
+
+const faqs = [
+  { question: 'How many hair color shades are in this database?', answer: `Our database contains ${shades.length.toLocaleString()} individual hair color shades across ${allLines.length} product lines and 17 major brands. Every shade is cross-referenced for level, tone, and formula type.` },
+  { question: 'How do I find a specific hair color shade?', answer: 'Use the search bar above to filter by brand or line. If you know the exact shade code (e.g., 7/1 or 09V), use the homepage converter to see cross-brand equivalents instantly.' },
+  { question: 'What is the difference between a product line and a brand?', answer: 'A brand is the manufacturer (e.g., Redken). A product line is a specific formula within that brand (e.g., Redken Shades EQ). Different lines within the same brand often use different numbering systems.' },
+  { question: 'Are all shades on this page available for purchase?', answer: 'This is a cross-reference database. We compile data from manufacturer charts. Some lines may be discontinued or region-specific. Always check with your local salon or beauty supply store.' }
+];
+
 const schema = [
   collectionPageSchema('All Hair Color Shades', `${shades.length} shades across ${allLines.length} product lines.`, canon, shades.length),
   breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'All shades', href: canon }]),
+  faqSchema(faqs)
 ];
 ---
+
 <Base title={`All Hair Color Shades — ${shades.length} Across ${allLines.length} Lines`} description={`Complete shade database: ${shades.length} hair color shades across ${allLines.length} product lines. Search by code, browse by product line.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
+    <!-- HERO -->
     <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
       <div class="eyebrow">Shade database · {shades.length} shades · {allLines.length} lines</div>
-      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">All hair color shades</h1>
-      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">Every shade in our database, grouped by product line. Search by line or brand below to jump straight to a chart.</p>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 20px 0;">All hair color shades</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 24px; font-size: 18px; line-height: 1.7; color: var(--ink2);">
+        Every shade in our database, grouped by product line. Search by line or brand below to jump straight to a chart.
+      </p>
 
       <div class="category-strip">
         <a href="/brands/" class="category-pill">
@@ -82,68 +95,131 @@ const schema = [
         </a>
       </div>
     </section>
-      <AdSlot id="shades-index-top" />
+    
+    <AdSlot id="shades-index-top" />
 
-
-    <section style="padding-top: 24px !important;">
+    <!-- DIRECTORY -->
+    <section style="padding-top: 48px !important;">
       <div class="section-head">
-        <h2>All {allLines.length} product lines</h2>
+        <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">All {allLines.length} product lines</h2>
         <span class="tag">{shades.length} shades total</span>
       </div>
-      <div class="line-search-bar">
-        <input type="text" id="line-filter" placeholder="Filter by brand or line (e.g. Redken, Shades EQ, Igora)" aria-label="Filter product lines" />
-        <span class="count" id="line-count" style="font-family: var(--font-mono); font-size: 12px; color: var(--mute);">Showing {allLines.length} of {allLines.length}</span>
+      
+      <div class="shade-search-bar" style="margin-bottom: 32px;">
+        <input type="text" id="line-filter" placeholder="Filter by brand or line (e.g. Redken, Shades EQ, Igora)" aria-label="Filter product lines" style="max-width: 400px;" />
+        <span class="count" id="line-count" style="font-family: var(--font-mono); font-size: 13px; color: var(--mute); margin-left: 16px;">Showing {allLines.length} of {allLines.length}</span>
       </div>
-      <div class="line-grid" id="line-grid">
+
+      <div class="line-grid" id="line-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
         {allLines.map((l: any) => (
           <a
             href={`/shade/${l.lineSlug}/`}
             class="line-card"
             data-search={`${l.brand} ${l.line} ${l.formulaType}`}
           >
-            <div class="preview">
-              {l.shades.slice(0, 3).map((s: any) => (
-                <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
+            <div class="line-preview">
+              {l.shades.slice(0, 4).map((s: any) => (
+                <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary};`}></div>
               ))}
             </div>
-            <div class="body">
-              <div class="name">{l.line}</div>
-              <div class="brand">{l.brand}</div>
-              <div class="count">{l.shades.length} shades</div>
+            <div class="line-body">
+              <div class="line-name">{l.line}</div>
+              <div class="line-brand">{l.brand}</div>
+              <div class="line-count">{l.shades.length} shades</div>
             </div>
           </a>
         ))}
       </div>
     </section>
 
+    <!-- FEATURED SHADES -->
     {featuredShades.length > 0 && (
-      <section>
+      
+    <AdSlot id="shades-mid" type="leaderboard" />
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
         <div class="section-head">
-          <h2>Featured shades</h2>
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Featured shades</h2>
           <span class="tag">Most-searched</span>
         </div>
-        <div class="featured-compact">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 24px;">
           {featuredShades.map((s: any) => (
-            <a href={`/shade/${s.product_line_slug}/${s.slug}/`} class="line-card">
-              <div class="preview" style="grid-template-columns: 1fr;">
-                <div style={`background: linear-gradient(135deg, ${s.swatch_hex_primary} 0%, ${s.swatch_hex_highlight} 100%);`}></div>
-              </div>
-              <div class="body">
-                <div class="name">{s.shade_code}</div>
-                <div class="brand">{s.brand_title}</div>
-                <div class="count">Level {Math.round(Number(s.level_numeric))}</div>
-              </div>
+            <a href={`/shade/${s.product_line_slug}/${s.slug}/`} class="featured-card">
+              <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary}; aspect-ratio: 1/1; border-radius: 6px; margin-bottom: 12px;`}></div>
+              <div class="featured-code">{s.shade_code}</div>
+              <div class="featured-brand">{s.brand_title}</div>
+              <div class="featured-level">Level {Math.round(Number(s.level_numeric))}</div>
             </a>
           ))}
         </div>
       </section>
     )}
 
-    <section style="padding-top: 0 !important;">
-      <div class="answer-block">
-        <h2>How do I find a specific shade?</h2>
-        <p>Search any code on the <a href="/" style="color: var(--sig); text-decoration: underline;">homepage converter</a> to see cross-brand equivalents instantly. Browse the 37 product lines above if you know which line you want, or jump to <a href="/colors/" style="color: var(--sig); text-decoration: underline;">color families</a> to browse by tone (blonde, red, ash, platinum).</p>
+    <!-- EXTENSIVE SEO/AEO CONTENT -->
+    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px;">
+      <div style="max-width: 800px; margin-bottom: 48px;">
+        <div class="eyebrow" style="color: var(--sig); margin-bottom: 12px;">The Encyclopedia</div>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 24px 0; line-height: 1.2;">
+          How to Read Hair Color Shade Codes
+        </h2>
+        <p style="font-size: 18px; line-height: 1.7; color: var(--ink2); margin-bottom: 24px;">
+          If you look at a professional shade chart, it can look like a secret language of numbers and letters. But every code follows a specific formula based on the <strong>Level</strong> (depth) and the <strong>Tone</strong> (reflect).
+        </p>
       </div>
+
+      <div class="expert-grid">
+        <div class="expert-block">
+          <h3 class="expert-title">1. The Level (Depth)</h3>
+          <p>The first number in a shade code always indicates the level of depth, from 1 (black) to 10 (lightest blonde). This tells you how light or dark the color will be.</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>Level 1-3:</strong> Black to very dark brown.</li>
+            <li><strong>Level 4-6:</strong> Medium brown to dark blonde.</li>
+            <li><strong>Level 7-8:</strong> Medium blonde to light blonde.</li>
+            <li><strong>Level 9-10:</strong> Very light blonde to platinum.</li>
+          </ul>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">2. The Tone (Reflect)</h3>
+          <p>The letter or secondary number after the level indicates the dominant tone. While brands use slightly different systems, the industry standard includes:</p>
+          <ul style="list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 12px;">
+            <li><strong>N (Neutral):</strong> Balanced. Best for natural looks and grey coverage.</li>
+            <li><strong>A (Ash):</strong> Blue-based. Cools down warmth and brassiness.</li>
+            <li><strong>G (Gold):</strong> Yellow-based. Adds warmth and shine.</li>
+            <li><strong>C (Copper):</strong> Orange-based. Adds vibrant, fiery warmth.</li>
+            <li><strong>V (Violet):</strong> Violet-based. Neutralizes yellow, used heavily in toners.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="expert-grid" style="margin-top: 32px;">
+        <div class="expert-block">
+          <h3 class="expert-title">3. The Base Pigment</h3>
+          <p>Underneath the level and tone, every shade has a <strong>base pigment</strong>. This is the underlying color that the dye relies on to neutralize warmth or build depth. It is often represented by the secondary number in a code (e.g., 7.1 or 6/0).</p>
+          <p>For example, a shade with a "Blue" base is designed to cancel out orange tones. A shade with a "Yellow" base is designed to cancel out violet tones.</p>
+        </div>
+
+        <div class="expert-block">
+          <h3 class="expert-title">4. How to Use This Database</h3>
+          <p><strong>Find a specific shade:</strong> Use the search bar above to filter by brand or line.</p>
+          <p><strong>Find a dupe:</strong> Copy the shade code and paste it into the homepage converter to see matches across all other brands.</p>
+          <p><strong>Save a formula:</strong> Click any shade to open its page, then click "Save to Formula Book" to keep track of your mixes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    
+    <AdSlot id="shades-end" type="leaderboard" />
+    <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 64px; padding-bottom: 64px;">
+      <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
+      {faqs.map(f => (
+        <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
+          <summary style="font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+            {f.question}
+          </summary>
+          <div style="margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--ink2);">{f.answer}</div>
+        </details>
+      ))}
     </section>
 
     <div class="related-links">
@@ -179,4 +255,111 @@ const schema = [
       input.addEventListener('input', update);
     })();
   </script>
+
+  <style is:global>
+    .line-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .line-card:hover { border-color: var(--ink2); }
+    
+    .line-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      height: 60px;
+      background: var(--paper);
+      padding: 8px;
+    }
+    .line-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .line-name {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .line-brand {
+      font-size: 14px;
+      color: var(--ink2);
+    }
+    .line-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--mute);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 8px;
+    }
+
+    .featured-card {
+      text-decoration: none;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 8px;
+      transition: border-color 0.2s;
+    }
+    .featured-card:hover { border-color: var(--ink2); }
+    .featured-code {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .featured-brand {
+      font-size: 13px;
+      color: var(--ink2);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .featured-level {
+      font-size: 11px;
+      color: var(--mute);
+      margin-top: 6px;
+    }
+
+    /* Editorial */
+    .expert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .expert-block p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink2);
+      margin-bottom: 16px;
+    }
+    .expert-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 16px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .expert-block li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+    .expert-block li strong { color: var(--ink); }
+
+    @media (max-width: 768px) {
+      .expert-grid { grid-template-columns: 1fr; gap: 32px; }
+      .line-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
 </Base>

@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import AdSlot from '../components/AdSlot.astro';
+import shades from '../data/hair_shades.json';
+
+// Group shades by primary tone
+const toneMap = new Map();
+for (const s of shades) {
+  const t = s.primary_tone || 'Other';
+  if (!toneMap.has(t)) toneMap.set(t, []);
+  toneMap.get(t).push(s);
+}
+
+// Sort groups by largest count first
+const sections = Array.from(toneMap.entries())
+  .map(([label, list]) => ({
+    label,
+    list: list.sort((a, b) => (Number(a.level_numeric) || 99) - (Number(b.level_numeric) || 99))
+  }))
+  .sort((a, b) => b.list.length - a.list.length);
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+const canon = `${siteBase}/chart/`;
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Color Chart' }];
+---
+
+<Base title="Complete Hair Color Chart — Every Shade by Tone" description={`Browse all ${shades.length.toLocaleString()} professional hair color shades organized by primary tone. Find the exact match for your level and reflect.`} canonical={canon}>
+  <div class="wrap">
+    <Breadcrumb items={crumbs} />
+
+    <!-- HERO SECTION -->
+    <section style="padding-top: clamp(24px, 3vw, 40px) !important; padding-bottom: 0 !important;">
+      <div class="eyebrow">Master Color Chart · {shades.length.toLocaleString()} Shades</div>
+      <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">The Complete Hair Chart</h1>
+      <p class="lead" style="max-width: 62ch; margin-bottom: 0;">
+        Every professional shade in our database, grouped by primary tone. Click any swatch to view levels, developer requirements, and cross-brand equivalents.
+      </p>
+
+      <div class="category-strip">
+        {sections.map((sec) => (
+          <a href={`#${sec.label.toLowerCase()}`} class="category-pill">
+            <span class="label">{sec.label}</span>
+            <span class="meta">{sec.list.length}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- EDUCATIONAL CARD -->
+    <section style="padding-top: 20px !important; padding-bottom: 20px !important;">
+      <div class="answer-block" style="background: var(--card); padding: 24px; border-radius: var(--r-md); border: 1px solid var(--line);">
+        <h2 style="font-size: 20px; margin-top: 0;">How to read shade codes</h2>
+        <p style="margin-bottom: 0;">Most professional hair colors use a two-part numbering system: The <strong>Number</strong> (1-10) indicates the Level (depth). 1 is black, 5 is medium brown, 10 is lightest blonde. The <strong>Letter</strong> (N, A, G, C) indicates the Tone (reflect). For example, <strong>7A</strong> is a Level 7 (medium blonde) with an Ash tone.</p>
+      </div>
+    </section>
+
+    <AdSlot id="chart-top" />
+
+    <!-- CHART SECTIONS -->
+    {sections.map((sec, idx) => (
+      <section id={sec.label.toLowerCase()} style="scroll-margin-top: 2rem;">
+        <div class="section-head">
+          <h2>{sec.label} Shades</h2>
+          <span class="tag">{sec.list.length} shades</span>
+        </div>
+
+        
+    <AdSlot id="chart-mid" type="rectangle" />
+    <div class="chart-grid">
+          {sec.list.map((s) => (
+            <a class="chart-item" href={`/shade/${s.product_line_slug}/${s.slug}/`} title={`${s.shade_code} — ${s.shade_name}`}>
+              <div class="chart-swatch hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary};`}></div>
+              <div class="chart-label">{s.shade_code}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <AdSlot id="chart-end" />
+
+    <!-- FAQ SECTION -->
+    <section class="faq" style="margin-top: 40px;">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>How do I read hair color numbers and letters?</summary>
+        <div class="answer">The number (1-10) represents the depth or level of the hair color, where 1 is black and 10 is lightest blonde. The letter represents the tone or reflect (N for Neutral, A for Ash, G for Gold, C for Copper).</div>
+      </details>
+      <details>
+        <summary>What is the difference between ash and neutral shades?</summary>
+        <div class="answer">Neutral shades contain a balance of warm and cool pigments for a natural look. Ash shades contain cool pigments (blue/green) specifically designed to cancel out warm tones like red or orange.</div>
+      </details>
+    </section>
+
+    <div class="related-links">
+      <div class="related-label">Related</div>
+      <div class="related-items">
+        <a href="/colors/">Color families</a>
+        <a href="/brands/">All brands</a>
+        <a href="/convert/">Conversion charts</a>
+        <a href="/guides/">Guides</a>
+      </div>
+    </div>
+
+  </div>
+</Base>
+
+<style>
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .chart-item {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chart-swatch {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .chart-item:hover .chart-swatch {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .chart-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+</style>
