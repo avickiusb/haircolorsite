@@ -58,7 +58,7 @@ const totalMatches = (validPairsData as any[]).reduce((s: number, p: any) => s +
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Converter' }];
 
 const faqs = [
-  { question: 'How do you convert a hair color formula between brands?', answer: 'To convert between brands, match three things: the Level (1-10 depth), the Tone (the letter or secondary number), and the Formula Type (permanent vs. demi-permanent). For example, a Level 7 Ash in Wella (7/1) matches a Level 7 Ash in Redken (07A), but the mixing ratios and processing times will differ.' },
+  { question: 'How do you convert a hair color formula between brands?', answer: 'To convert between brands, match three things: the Level (1-10 depth), the Tone (the letter or secondary number), and the Formula Type (permanent vs. demi-permanent). For example, Wella Koleston 7/1 matches L\'Oréal Majirel 7.1 (both Level 7 Ash; there is a verified chart at /convert/koleston-perfect-me/to/majirel/), but the mixing ratios differ: Koleston 1:1 vs Majirel 1:1.5.' },
   { question: 'Can I use the same developer volume across all brands?', answer: 'No. Developer volume controls lift. Some brands like Redken Shades EQ are acidic and zero-lift, requiring a specific processing solution. Permanent lines like Wella Koleston use standard 10, 20, 30, or 40 Vol developers. Always check the destination brand\'s instructions.' },
   { question: 'Why does a perfect match look different on the hair?', answer: 'A "match" means the swatches align in level and tone. However, the final result depends on the underlying pigment exposed by your hair, the developer used, and the porosity of your hair. A perfect 1-to-1 shade match might still require formula adjustments.' },
   { question: 'What is the difference between a demi-permanent and permanent conversion?', answer: 'A demi-permanent color (like Shades EQ) deposits tone without lifting. A permanent color lifts and deposits. You cannot directly convert a permanent formula to a demi-permanent formula without pre-lightening the hair first to the correct level.' }
@@ -220,7 +220,7 @@ const schema = [
         <div class="expert-block">
           <h3 class="expert-title">The Golden Rule of Conversion</h3>
           <p><strong>Never convert a formula exactly 1:1 without a strand test.</strong></p>
-          <p>Even if the shade matches perfectly (e.g., Wella 7/1 to Redken 07A), the chemistry of the dye molecules might be different. Redken Shades EQ, for example, is highly acidic and processes differently than Wella Color Touch.</p>
+          <p>Even if the shade matches perfectly (e.g., Wella Koleston 7/1 to L'Oréal Majirel 7.1 — a verified pair on this site), the chemistry of the dye molecules might be different. Redken Shades EQ, for example, is highly acidic and processes differently than Wella Color Touch.</p>
           <p>Always drop the developer volume by 10 (e.g., 20 Vol to 10 Vol) when converting to a brand you aren't familiar with, just to ensure you don't over-lift or cause damage while you test the result.</p>
         </div>
       </div>
