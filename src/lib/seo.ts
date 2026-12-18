@@ -168,7 +168,7 @@ export function lineTitle(line: any, shadeCount: number): string {
   const alreadyPrefixed = fullName.toLowerCase().includes(brandName.toLowerCase());
   const base = alreadyPrefixed ? fullName : `${brandName} ${fullName}`.trim();
 
-  const hooks = [': Chart & Shades', ': Shades & Chart', ': Chart', ': Shades', ''];
+  const hooks = [': Chart and Shades', ': Shades and Chart', ': Chart', ': Shades', ''];
   for (const h of hooks) {
     if ((base + h).length <= 60) return base + h;
   }
@@ -254,7 +254,7 @@ export function levelToneTitle(l: number, t: string, n: number): string {
 export function brandTitle(b: string, n: number, lc: number): string {
   const brand = shortBrand(b);
   const candidates = [
-    `${brand} Hair Color Chart: ${n} Shades, ${lc} Lines`,
+    `${brand} Hair Color Chart: ${n} Shades, ${lc} ${lc === 1 ? 'Line' : 'Lines'}`,
     `${brand} Hair Color Chart: ${n} Shades`,
     `${brand} Color Chart: ${n} Shades`,
   ];

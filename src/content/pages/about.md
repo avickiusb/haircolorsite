@@ -1,5 +1,5 @@
 ---
-title: "About HairColorConvert"
+title: "About"
 description: "Who runs HairColorConvert, why it exists, and how we source cross-brand hair color data."
 ---
 HairColorConvert is an independent cross-reference tool for professional hair color. We compile shade data from manufacturer charts, verify tone classifications against each brand's own published specifications, and publish chemistry warnings for every cross-brand conversion.

@@ -1,5 +1,5 @@
 ---
-title: "Contact HairColorConvert"
+title: "Contact"
 description: "How to reach HairColorConvert with corrections, questions, or partnership inquiries."
 ---
 ## Get in touch

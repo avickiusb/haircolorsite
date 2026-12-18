@@ -67,7 +67,7 @@ const schema = [
 ];
 ---
 
-<Base title={brandTitle(brandName, totalShades, linesData.length)} description={`${brandName} hair color: ${totalShades} shades across ${linesData.length} product lines. Full shade charts, formula specs, and cross-brand equivalents.`} canonical={canon} jsonLd={schema}>
+<Base title={brandTitle(brandName, totalShades, linesData.length)} description={`${brandName} hair color: ${totalShades} shades across ${linesData.length} product ${linesData.length === 1 ? 'line' : 'lines'}. Full shade charts, formula specs, and cross-brand equivalents.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
 
