@@ -3,22 +3,25 @@ import adsConfig from '../data/ads.json';
 import AdSlot from './AdSlot.astro';
 
 const ads = adsConfig as any;
-const rawCode = ads.slots?.['anchor-mobile']?.code;
-const adCode = typeof rawCode === 'string' ? rawCode : (rawCode?.code || '');
+const mobileSlot = ads.slots?.['anchor-mobile'];
+const desktopSlot = ads.slots?.['anchor-desktop'];
+
+function codeOf(slot: any): string {
+  const raw = slot?.code;
+  return typeof raw === 'string' ? raw : (raw?.code || '');
+}
 
 const globalEnabled = ads.globalEnabled === true;
-const slotEnabled = ads.slots?.['anchor-mobile']?.enabled === true;
-const hasCode = adCode.trim() !== '';
-
-// THE KEY FLAG — if any condition fails, we render ZERO output
-const shouldRender = globalEnabled && slotEnabled && hasCode;
-
-// Dev-only marker
+const mobileCode = codeOf(mobileSlot);
+const desktopCode = codeOf(desktopSlot);
+const mobileShould = globalEnabled && mobileSlot?.enabled === true && mobileCode.trim() !== '';
+const desktopShould = globalEnabled && desktopSlot?.enabled === true && desktopCode.trim() !== '';
 const isDev = import.meta.env.DEV;
-const showDevMarker = isDev && !shouldRender;
+const showMobileDev = isDev && !mobileShould;
+const showDesktopDev = isDev && !desktopShould;
 ---
 
-{shouldRender && (
+{mobileShould && (
   <div class="anchor-mobile" id="anchor-mobile-slot" role="complementary" aria-label="Advertisement">
     <button class="anchor-close" type="button" aria-label="Close advertisement">×</button>
     <AdSlot id="anchor-mobile" type="anchor" />
@@ -46,8 +49,23 @@ const showDevMarker = isDev && !shouldRender;
   </script>
 )}
 
-{showDevMarker && (
+{desktopShould && (
+  <div class="anchor-desktop" id="anchor-desktop-slot" role="complementary" aria-label="Advertisement">
+    <AdSlot id="anchor-desktop" type="leaderboard" />
+  </div>
+  <script is:inline>
+    document.body.classList.add('has-desktop-anchor');
+  </script>
+)}
+
+{showMobileDev && (
   <div class="anchor-dev-marker">
-    ANCHOR AD SLOT · mobile only{globalEnabled ? '' : ' · global OFF'}{!slotEnabled ? ' · slot OFF' : ''}{!hasCode ? ' · no code' : ''}
+    ANCHOR AD SLOT · MOBILE ONLY{mobileSlot?.enabled === false ? ' · slot OFF' : ''}{mobileCode.trim() === '' ? ' · no code' : ''}
+  </div>
+)}
+
+{showDesktopDev && (
+  <div class="anchor-desktop-dev-marker">
+    ANCHOR AD SLOT · DESKTOP ONLY{desktopSlot?.enabled === false ? ' · slot OFF' : ''}{desktopCode.trim() === '' ? ' · no code' : ''}
   </div>
 )}

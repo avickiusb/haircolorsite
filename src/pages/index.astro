@@ -244,7 +244,7 @@ const schema = [websiteSchema(siteBase, 'HairColorConvert')];
   <!-- LEVEL & UNDERTONE FINDER -->
   <section style="padding-top: 64px !important; padding-bottom: 64px;">
     <div class="wrap">
-      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center;">
+      <div class="undertone-grid">
         <div>
           <div class="eyebrow">Level &amp; undertone finder</div>
           <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 3vw, 40px); margin-top: 8px; font-weight: 700;">Start from the colour you want</h2>
@@ -533,6 +533,21 @@ const schema = [websiteSchema(siteBase, 'HairColorConvert')];
     @media (max-width: 900px) {
       .home-converter-grid { grid-template-columns: 1fr; }
       #converter-result { max-height: none; overflow-y: visible; padding-right: 0; }
+    }
+  </style>
+
+  <style is:global>
+    .undertone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .undertone-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
     }
   </style>
 </Base>

@@ -144,9 +144,6 @@ const schema = [
     </section>
     
     <AdSlot id="line-hub-top" />
-
-    
-    <AdSlot id="line-mid" type="leaderboard" />
     <section style="padding-top: 32px !important;">
       <div class="section-head">
         <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Searchable shade chart</h2>
@@ -155,7 +152,7 @@ const schema = [
       <p style="margin-bottom: 24px; font-size: 14px; color: var(--ink2);">Filter by tone; search accepts <code style="font-family: var(--font-mono); background: var(--bg); padding: 2px 6px; border-radius: 4px;">{decoderShade.shade_code}</code> or a partial name.</p>
 
       <div class="shade-search-bar">
-        <input type="text" id="shade-search" placeholder="Search code or name ({decoderShade.shade_code}, neutral, ash...)" aria-label="Search shades" />
+        <input type="text" id="shade-search" placeholder={`Search code or name (${decoderShade.shade_code}...`} aria-label="Search shades" />
         <div class="tone-filter-bar" role="group" aria-label="Filter by tone">
           <button type="button" data-tone-filter="all" aria-pressed="true">All</button>
           {tones.map((t: string) => (
@@ -199,7 +196,9 @@ const schema = [
     </section>
   </div>
 
-  <section class="ink-section">
+      <AdSlot id="line-mid" type="leaderboard" />
+
+    <section class="ink-section">
     <div class="wrap">
       <div class="eyebrow">Formula chemistry</div>
       <h2>Permanent, demi or semi: what changes</h2>
@@ -232,7 +231,7 @@ const schema = [
 
   <div class="wrap">
     <section style="margin-top: 48px;">
-      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center;">
+      <div class="line-code-grid">
         <div>
           <div class="eyebrow">Numbering system</div>
           <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 3vw, 40px); margin-top: 8px; font-weight: 700;">How to read a {first.product_line} code</h2>

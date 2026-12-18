@@ -200,6 +200,10 @@
                   "guide-article-end":  {
                                             "code":  "",
                                             "enabled":  true
-                                        }
+                                        },
+                  "anchor-desktop":  {
+                                         "enabled":  true,
+                                         "code":  ""
+                                     }
               }
 }
