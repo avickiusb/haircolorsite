@@ -115,6 +115,9 @@ const faqs = [
   { question: `How many Level ${level} ${familyLabel.toLowerCase()} shades exist?`, answer: `We have ${pluralize(levelShades.length, 'shade')} at Level ${level} ${familyLabel.toLowerCase()} across ${pluralize(brandCount, 'brand')}, split into ${pluralize(subToneList.length, 'sub-family', 'sub-families')}.` },
   { question: `What sub-tones exist within Level ${level} ${familyLabel.toLowerCase()}?`, answer: `${subToneList.map(g => g.name + ' (' + g.shades.length + ')').join(', ')}. Each sub-family produces a distinct character — for example, Cool ${familyLabel} reads cool and bronze, while ${familyLabel} Gold reads warm and golden.` },
   { question: `Which sub-tone should I choose?`, answer: `If you want pure warmth, choose Pure ${familyLabel}. If you want gold warmth on top, choose ${familyLabel} Gold. If you want visible depth and richness, choose ${familyLabel} Red or ${familyLabel} Brown. If you want a cool bronze, choose Cool ${familyLabel}.` },
+  { question: `What developer volume should I use with Level ${level} ${familyLabel.toLowerCase()} shades?`, answer: `10 vol (3%) for deposit only on already-colored or pre-lightened hair. 20 vol (6%) for 1 level of lift on virgin hair and standard grey coverage. 30 vol (9%) for 2 levels of lift. 40 vol (12%) for 3 or more levels of lift. Most Level ${level} permanent shades use 20 vol as the default. Demi-permanent shades always use the brand's matching low-volume developer (usually 6-7 vol).` },
+  { question: `Can Level ${level} ${familyLabel.toLowerCase()} shades cover grey hair?`, answer: `Level ${level} neutral (N) shades cover grey hair well at 20 vol and 45 minutes for most clients. For 100% full coverage, look for the line's Extra Natural (NN) or Intense Natural variant. On resistant grey, extend processing time and use NN if available. For 50-70% coverage targets, standard N shades work.` },
+  { question: `How much can Level ${level} ${familyLabel.toLowerCase()} shades lighten hair?`, answer: `Permanent Level ${level} neutral shades lift up to 2 levels on virgin hair with 30 vol (3-4 levels with 40 vol). On already-colored hair, lifting is reduced — pre-lighten first if your target is more than 1-2 levels lighter than your current color. Demi-permanent and semi-permanent shades in the same family cannot lift at all — they only deposit tone.` },
 ];
 
 const schema = [
@@ -126,8 +129,9 @@ const schema = [
 <Base title={levelToneTitle(level, familyLabel, levelShades.length)} description={`Every Level ${level} ${familyLabel.toLowerCase()} shade: ${levelShades.length} across ${brandCount} brands, grouped by ${subToneList.length} sub-families.`} canonical={canon} jsonLd={schema}>
   <div class="wrap">
     <Breadcrumb items={crumbs} />
+  
 
-    <section style="padding-top: clamp(24px, 3vw, 40px) !important;">
+    <section id="overview" style="padding-top: clamp(24px, 3vw, 40px) !important;">
       <div class="eyebrow">Level {level} · {familyLabel}</div>
       <h1 style="font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px;">Level {level} {familyLabel.toLowerCase()} hair color</h1>
       <p class="lead" style="max-width: 62ch; margin-bottom: 0;">{levelShades.length} Level {level} {familyLabel.toLowerCase()} shades across {brandCount} brands, grouped into {subToneList.length} sub-families by their secondary tone.</p>
@@ -139,6 +143,17 @@ const schema = [
       </div>
     </section>
       <AdSlot id="level-tone-top" />
+
+    <!-- STICKY SUB-NAV -->
+  <nav class="shade-sub-nav">
+    <div class="wrap nav-scroll-container">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#shades">All shades</a>
+      <a href="#chemistry">Chemistry</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
 
 
     {featuredShades.length > 0 && (
@@ -163,7 +178,7 @@ const schema = [
       </section>
     )}
 
-    <section>
+    <section id="shades">
       <div class="section-head">
         <h2>All {levelShades.length} shades by sub-tone</h2>
         <span class="tag">{subToneList.length} sub-families</span>
@@ -174,7 +189,7 @@ const schema = [
         <div class="tone-filter-bar" role="group" aria-label="Filter by sub-tone">
           <button type="button" data-subtone="all" aria-pressed="true">All</button>
           {subToneList.map((g: any) => (
-            <button type="button" data-subtone={g.key} aria-pressed="false">{g.name.replace(familyLabel + ' ', '').replace('Cool ' + familyLabel, 'Cool').replace('Pure ' + familyLabel, 'Pure')}</button>
+            <button type="button" data-subtone={g.key} aria-pressed="false">{g.name}</button>
           ))}
         </div>
       </div>
@@ -206,11 +221,11 @@ const schema = [
     </section>
   </div>
 
-  <section class="ink-section">
+  <section class="ink-section" id="chemistry">
     <div class="wrap">
       <div class="eyebrow">Tone chemistry</div>
       <h2>Why {familyLabel.toLowerCase()} at Level {level}</h2>
-      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-top: 24px;">
+      <div class="tone-chemistry-grid">
         <div>
           <p style="font-size: 18px; color: #D5D8DE; max-width: 60ch; line-height: 1.6; margin: 0;">{insight}</p>
           <p style="font-size: 15px; color: #A9AFBA; margin-top: 20px;">At Level {level}, hair exposes {level <= 3 ? 'minimal pigment — black with red undertone' : level <= 5 ? 'red to red-orange underlying pigment' : level <= 7 ? 'orange to orange-gold underlying pigment' : 'gold to pale yellow underlying pigment'}.</p>
@@ -234,7 +249,7 @@ const schema = [
   </section>
 
   <div class="wrap">
-    <section class="faq">
+    <section class="faq" id="faq">
       <h2>Frequently asked questions</h2>
       {faqs.map((f: any) => (
         <details>
@@ -302,6 +317,58 @@ const schema = [
           update();
         });
       });
+    })();
+  </script>
+
+  <!-- level-tone-scrollspy -->
+  <script is:inline>
+    (function() {
+      var sections = document.querySelectorAll('#overview, #shades, #chemistry, #faq');
+      var nav = document.querySelector('.shade-sub-nav');
+      var scroller = document.querySelector('.nav-scroll-container');
+      var navLinks = scroller ? scroller.querySelectorAll('a') : [];
+      if (sections.length === 0 || navLinks.length === 0 || !scroller || !nav) return;
+
+      function updateScrollCues() {
+        var sl = scroller.scrollLeft;
+        var ms = scroller.scrollWidth - scroller.clientWidth;
+        nav.classList.toggle('is-scrollable-left', sl > 2);
+        nav.classList.toggle('is-scrollable-right', ms - sl > 2);
+      }
+      function scrollActiveIntoView(link) {
+        if (!link) return;
+        var lr = link.getBoundingClientRect();
+        var sr = scroller.getBoundingClientRect();
+        var cur = scroller.scrollLeft;
+        var target = lr.left + lr.width / 2 - sr.left + cur - scroller.clientWidth / 2;
+        var max = scroller.scrollWidth - scroller.clientWidth;
+        scroller.scrollTo({ left: Math.max(0, Math.min(max, target)), behavior: 'smooth' });
+      }
+      var currentActive = null;
+      function setActive(link) {
+        if (!link || link === currentActive) return;
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+        link.classList.add('active');
+        currentActive = link;
+        scrollActiveIntoView(link);
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.getAttribute('id');
+            var match = null;
+            navLinks.forEach(function(l) { if (l.getAttribute('href') === '#' + id) match = l; });
+            if (match) setActive(match);
+          }
+        });
+      }, { root: null, rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+      sections.forEach(function(s) { observer.observe(s); });
+      navLinks.forEach(function(l) { l.addEventListener('click', function() { setActive(l); }); });
+      scroller.addEventListener('scroll', updateScrollCues, { passive: true });
+      window.addEventListener('resize', updateScrollCues);
+      updateScrollCues();
     })();
   </script>
 </Base>

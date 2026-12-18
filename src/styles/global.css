@@ -2449,3 +2449,357 @@ section:first-of-type { padding-top: clamp(24px, 3vw, 40px) !important; }
   .anchor-desktop-dev-marker { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: var(--sigbg); border-top: 2px dashed var(--sig); color: var(--sig); padding: 12px; text-align: center; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; z-index: 100; pointer-events: none; }
   body:has(.anchor-desktop-dev-marker), body.has-desktop-anchor { padding-bottom: 52px; }
 }
+/* ─── Sticky sub-nav: scroll indicators (left/right fade) ─── */
+.shade-sub-nav::before,
+.shade-sub-nav::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.shade-sub-nav::before {
+  left: 0;
+  background: linear-gradient(to right, var(--paper) 0%, rgba(243,242,238,0) 100%);
+}
+.shade-sub-nav::after {
+  right: 0;
+  background: linear-gradient(to left, var(--paper) 0%, rgba(243,242,238,0) 100%);
+}
+.shade-sub-nav.is-scrollable-left::before { opacity: 1; }
+.shade-sub-nav.is-scrollable-right::after { opacity: 1; }
+/* ─── Family page level-accordion affordance ─── */
+.tone-summary {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  justify-content: flex-start !important;
+  padding: 20px 4px !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+.tone-summary > span:first-child {
+  /* level name — takes available space */
+  flex: 0 1 auto;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--ink);
+}
+.tone-summary .tone-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+  padding: 4px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tone-summary::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--ink2);
+  border-bottom: 2px solid var(--ink2);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 8px;
+  margin-top: -4px;
+  display: inline-block;
+}
+.tone-accordion[open] .tone-summary::after {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+  border-color: var(--sig);
+}
+.tone-accordion[open] .tone-summary {
+  background: var(--paper);
+  border-radius: 6px 6px 0 0;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.tone-accordion[open] .tone-summary .tone-count {
+  background: var(--sigbg);
+  color: var(--sig);
+  border-color: var(--sig);
+}
+
+/* Shade brand subline */
+.level-preview-brand {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mute);
+  margin-top: 2px;
+  line-height: 1.3;
+  display: none; /* shown on mobile only */
+}
+
+/* Mobile: 2-column shade grid + brand subline visible */
+@media (max-width: 600px) {
+  .level-preview-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  .level-preview-brand { display: block; }
+  .level-preview-name { font-size: 12px; }
+  .tone-summary > span:first-child { font-size: 17px; }
+  .tone-summary .tone-count { font-size: 11px; padding: 3px 8px; }
+  .tone-summary::after { width: 10px; height: 10px; }
+}
+
+/* Anchor dev marker: reserve bottom space so it doesn't cover footer */
+@media (max-width: 819px) {
+  body:has(.anchor-dev-marker) { padding-bottom: 48px; }
+}
+/* ─── Truncate brand subline in level cards (long product lines) ─── */
+.level-preview-brand {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.level-preview-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+/* ─── vs_family grid: stack on mobile ─── */
+@media (max-width: 768px) {
+  .vs-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .vs-grid > div {
+    padding-left: 0 !important;
+    border-left: none !important;
+    border-top: 1px solid var(--line) !important;
+    padding-top: 16px !important;
+  }
+}
+/* ─── Fix horizontal overflow: min-width: auto on grid items ─── */
+.level-preview-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+.level-preview-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.level-preview-name {
+  min-width: 0;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  line-height: 1.3;
+}
+.level-preview-brand {
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* ─── Level-notes card header: allow wrap on very narrow screens ─── */
+@media (max-width: 480px) {
+  .card:has(> .tag-sig) > div:first-of-type {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+}
+/* ─── Chemistry visual: keep all three circles on the same horizontal line ─── */
+.chem-visual {
+  align-items: flex-start !important;
+}
+.chem-circle-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+.chem-op {
+  height: 84px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0 4px !important;
+}
+/* ─── Chemistry visual: scale down on mobile to fit 3-circle row ─── */
+@media (max-width: 520px) {
+  .chem-visual {
+    gap: 6px !important;
+    justify-content: center !important;
+  }
+  .chem-circle {
+    width: 64px !important;
+    height: 64px !important;
+    margin-bottom: 6px !important;
+  }
+  .chem-op {
+    height: 64px !important;
+    font-size: 22px !important;
+    padding: 0 2px !important;
+  }
+  .chem-label {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    max-width: 70px !important;
+  }
+  .chem-circle-wrap {
+    min-width: 0 !important;
+    flex: 0 1 auto !important;
+  }
+}
+/* ─── Featured sub-family cards: 2-col grid on mobile + shorter swatches ─── */
+@media (max-width: 640px) {
+  .featured-subfamily,
+  .featured-subfamily-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .featured-subfamily-card .swatch {
+    height: 90px !important;
+  }
+  .featured-subfamily-card .body {
+    padding: 10px 12px !important;
+  }
+  .featured-subfamily-card .code {
+    font-size: 15px !important;
+  }
+  .featured-subfamily-card .name {
+    font-size: 11px !important;
+  }
+  .featured-subfamily-card .line {
+    font-size: 10px !important;
+    margin-top: 4px !important;
+  }
+}
+/* ─── Tone chemistry grid: stack on mobile ─── */
+.tone-chemistry-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 24px;
+}
+@media (max-width: 768px) {
+  .tone-chemistry-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+/* ─── Featured sub-family card line clamp (long product-line names) ─── */
+.featured-subfamily-card .line {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.featured-subfamily-card .name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+/* ─── Sticky sub-nav (used on shade, level-tone, brand, line pages) ─── */
+.shade-sub-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  width: 100vw;
+  max-width: 100vw;
+  overflow-x: clip;
+}
+.nav-scroll-container {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 12px clamp(16px, 4vw, 40px);
+  scrollbar-width: none;
+  scroll-padding-inline: 16px;
+}
+.nav-scroll-container::-webkit-scrollbar { display: none; }
+.nav-scroll-container a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mute);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.nav-scroll-container a:hover { color: var(--ink); }
+.nav-scroll-container a.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--sig);
+}
+/* ─── Tone filter chips: horizontal scroll on mobile (no wrap) ─── */
+@media (max-width: 640px) {
+  .tone-filter-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 6px !important;
+    gap: 6px !important;
+  }
+  .tone-filter-bar::-webkit-scrollbar { display: none !important; }
+  .tone-filter-bar button {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  /* Subtle right-edge fade to signal scrollability */
+  .tone-filter-bar {
+    position: relative;
+  }
+}
+/* Chip bar mobile safety */
+@media (max-width: 640px) {
+  .shade-search-bar .tone-filter-bar {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Line clamp for shade-mini line */
+.shade-mini .line, .tone-card-line {
+  -webkit-line-clamp: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}

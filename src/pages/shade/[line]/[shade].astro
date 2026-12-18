@@ -730,24 +730,79 @@ const commonMistakes = generateCommonMistakes(shade, line);
   </div>
 
   <script>
-    // Scrollspy for Sticky Sub-Nav
+        // Scrollspy + auto-center active link + scroll indicator for sticky sub-nav
     (function() {
       const sections = document.querySelectorAll('#overview, #equivalents, #formula, #pro-guide, #faq');
-      const navLinks = document.querySelectorAll('.nav-scroll-container a');
-      if (sections.length === 0 || navLinks.length === 0) return;
-      const observerOptions = { root: null, rootMargin: '-100px 0px -60% 0px', threshold: 0 };
+      const nav = document.querySelector('.shade-sub-nav');
+      const scroller = document.querySelector('.nav-scroll-container');
+      const navLinks = scroller ? scroller.querySelectorAll('a') : [];
+      if (sections.length === 0 || navLinks.length === 0 || !scroller || !nav) return;
+
+      function updateScrollCues() {
+        const scrollLeft = scroller.scrollLeft;
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        nav.classList.toggle('is-scrollable-left', scrollLeft > 2);
+        nav.classList.toggle('is-scrollable-right', maxScroll - scrollLeft > 2);
+      }
+
+      function scrollActiveIntoView(link) {
+        if (!link) return;
+        const linkRect = link.getBoundingClientRect();
+        const scrollerRect = scroller.getBoundingClientRect();
+        const currentScroll = scroller.scrollLeft;
+        const targetCenter = linkRect.left + linkRect.width / 2 - scrollerRect.left + currentScroll;
+        const desiredScroll = targetCenter - scroller.clientWidth / 2;
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        scroller.scrollTo({
+          left: Math.max(0, Math.min(maxScroll, desiredScroll)),
+          behavior: 'smooth'
+        });
+      }
+
+      let currentActive = null;
+
+      function setActive(link) {
+        if (!link || link === currentActive) return;
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        currentActive = link;
+        scrollActiveIntoView(link);
+      }
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '-80px 0px -60% 0px',
+        threshold: 0
+      };
+
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute('id');
-            navLinks.forEach(link => {
-              link.classList.remove('active');
-              if (link.getAttribute('href') === `#${id}`) { link.classList.add('active'); }
-            });
+            const matchingLink = Array.from(navLinks).find(l => l.getAttribute('href') === '#' + id);
+            if (matchingLink) setActive(matchingLink);
           }
         });
       }, observerOptions);
+
       sections.forEach(section => observer.observe(section));
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => setActive(link));
+      });
+
+      scroller.addEventListener('scroll', updateScrollCues, { passive: true });
+      window.addEventListener('resize', updateScrollCues);
+      updateScrollCues();
+
+      if (location.hash) {
+        const hashLink = Array.from(navLinks).find(l => l.getAttribute('href') === location.hash);
+        if (hashLink) {
+          hashLink.classList.add('active');
+          currentActive = hashLink;
+          setTimeout(() => scrollActiveIntoView(hashLink), 100);
+        }
+      }
     })();
 
     // Tab switching — progressive enhancement

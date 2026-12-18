@@ -63,7 +63,7 @@ const schema = [
     <Breadcrumb items={crumbs} />
 
     <!-- HERO SECTION -->
-    <section class="level-hero">
+    <section class="level-hero" id="overview">
       <div class="level-hero-grid">
         <div class="level-hero-text">
           <div class="eyebrow">Level {level} · {brandCount} Brands</div>
@@ -90,6 +90,15 @@ const schema = [
     </section>
     
     <AdSlot id="level-top" />
+  <nav class="shade-sub-nav">
+    <div class="wrap nav-scroll-container">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#shades">All shades</a>
+      <a href="#chemistry">Chemistry</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
 
     <!-- EDITORIAL ANSWER -->
     <section style="padding-top: 48px !important; padding-bottom: 48px !important; max-width: 800px;">
@@ -118,13 +127,13 @@ const schema = [
   </div>
 
   <!-- CHEMISTRY SECTION -->
-  <section class="ink-section">
+  <section class="ink-section" id="chemistry">
     <div class="wrap">
       <div class="eyebrow">Level chemistry</div>
       <h2>What hides at Level {level}</h2>
       <div class="chem-grid">
         <div class="chem-text">
-          <p>{rule ? `Lifting to Level ${level} exposes ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}` : `The underlying pigment at Level ${level} determines which tone family neutralizes it.`}</p>
+          <p>{rule ? (level <= 2 ? `At Level ${level}, the underlying pigment is ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}` : `Lifting to Level ${level} exposes ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}`) : `The underlying pigment at Level ${level} determines which tone family neutralizes it.`}</p>
         </div>
         <div class="chem-visual">
           <div class="chem-circle-wrap">
@@ -171,7 +180,7 @@ const schema = [
     <!-- SHADE LIST BY TONE -->
     
     <AdSlot id="level-mid" type="rectangle" />
-    <section style="margin-top: 48px;">
+    <section style="margin-top: 48px;" id="shades">
       <div class="section-head">
         <h2>All Level {level} shades by tone</h2>
         <span class="tag">{sortedTones.length} families</span>
@@ -205,7 +214,7 @@ const schema = [
       
     <section style="margin-top: 48px;">
         <div class="section-head">
-          <h2>Best Level {level} toners & shades</h2>
+          <h2>Best Level {level} {level >= 8 ? 'toners & shades' : 'shades'}</h2>
           <span class="tag">{override.best_toners.length} picks</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px;">
@@ -235,7 +244,7 @@ const schema = [
     ) : null}
 
     <!-- FAQ -->
-    <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+    <section class="faq" id="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
       <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">Frequently asked questions</h2>
       {faqs.map(f => (
         <details style="border-bottom: 1px solid var(--line); padding: 20px 0;">
@@ -298,4 +307,25 @@ const schema = [
       .chem-grid { grid-template-columns: 1fr; gap: 32px; }
     }
   </style>
+
+<!-- level-hub-scrollspy -->
+<script is:inline>
+(function(){
+var sections=document.querySelectorAll("#overview,#shades,#chemistry,#faq");
+var nav=document.querySelector(".shade-sub-nav");
+var scroller=document.querySelector(".nav-scroll-container");
+var navLinks=scroller?scroller.querySelectorAll("a"):[];
+if(!sections.length||!navLinks.length||!scroller||!nav)return;
+function upd(){var sl=scroller.scrollLeft;var ms=scroller.scrollWidth-scroller.clientWidth;nav.classList.toggle("is-scrollable-left",sl>2);nav.classList.toggle("is-scrollable-right",ms-sl>2);}
+function ctr(link){if(!link)return;var lr=link.getBoundingClientRect();var sr=scroller.getBoundingClientRect();var cur=scroller.scrollLeft;var tg=lr.left+lr.width/2-sr.left+cur-scroller.clientWidth/2;var mx=scroller.scrollWidth-scroller.clientWidth;scroller.scrollTo({left:Math.max(0,Math.min(mx,tg)),behavior:"smooth"});}
+var cur=null;
+function sA(link){if(!link||link===cur)return;navLinks.forEach(function(l){l.classList.remove("active");});link.classList.add("active");cur=link;ctr(link);}
+var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;var m=null;navLinks.forEach(function(l){if(l.getAttribute("href")==="#" + id)m=l;});if(m)sA(m);}});},{root:null,rootMargin:"-80px 0px -60% 0px",threshold:0});
+sections.forEach(function(s){ob.observe(s);});
+navLinks.forEach(function(l){l.addEventListener("click",function(){sA(l);});});
+scroller.addEventListener("scroll",upd,{passive:true});
+window.addEventListener("resize",upd);
+upd();
+})();
+</script>
 </Base>

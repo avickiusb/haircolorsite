@@ -31,6 +31,15 @@ for (const s of familyShades) {
   byLevel.get(lv).push(s);
 }
 const sortedLevels = Array.from(byLevel.keys()).sort((a, b) => a - b);
+const defaultOpenLevel = (() => {
+  let best = sortedLevels[0];
+  let bestCount = 0;
+  for (const lv of sortedLevels) {
+    const c = byLevel.get(lv)!.length;
+    if (c > bestCount) { bestCount = c; best = lv; }
+  }
+  return best;
+})();
 const maxLevelCount = Math.max(...Array.from(byLevel.values()).map(g => g.length));
 
 // Subfamilies (only for composites)
@@ -175,6 +184,21 @@ const schema = [
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px;">
           {subfamilies.map(sub => {
             const link = getSubfamilyLink(sub.tone);
+            const isCurrentFamily = (sub.tone.toLowerCase().replace(/\s+/g, '-')) === family.slug.toLowerCase();
+            if (isCurrentFamily) {
+              return (
+                <div style="padding: 20px; background: var(--sigbg); border: 1px solid var(--sig); border-radius: 8px; position: relative;">
+                  <div style="position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sig); background: var(--card); padding: 2px 8px; border-radius: 99px;">You are here</div>
+                  <div style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 4px;">{sub.tone}</div>
+                  <div style="font-family: var(--font-mono); font-size: 12px; color: var(--sig); margin-bottom: 16px;">{sub.shades.length} shades</div>
+                  <div style="display: flex; gap: 4px; height: 40px;">
+                    {sub.shades.slice(0, 4).map((s: any) => (
+                      <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary}; flex: 1; border-radius: 4px;`}></div>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
             return (
               <a href={link} style="padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: inherit; transition: border-color 0.2s;">
                 <div style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 4px;">{sub.tone}</div>
@@ -217,7 +241,28 @@ const schema = [
     <!-- 4. BROWSE BY LEVEL (Accordions) -->
     
     <AdSlot id="family-mid" type="rectangle" />
-    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+    
+    <!-- Level-by-level breakdown (from override.level_notes) -->
+    {override?.level_notes && override.level_notes.length > 0 ? (
+      <section style="margin-top: 48px;">
+        <div class="section-head">
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700;">Level-by-level breakdown</h2>
+          <span class="tag">{override.level_notes.length} levels explained</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
+          {override.level_notes.map((ln: any) => (
+            <div class="card" style="padding: 24px; border: 1px solid var(--line);">
+              <div style="display: flex; gap: 12px; align-items: baseline; margin-bottom: 12px;">
+                <span class="tag tag-sig" style="font-size: 12px;">Level {ln.level}</span>
+                <a href={`/colors/level/${ln.level}/`} style="font-size: 14px; color: var(--sig); font-weight: 500;">See all Level {ln.level} shades →</a>
+              </div>
+              <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink2);">{ln.notes}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) : null}
+<section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
       <div class="section-head">
         <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">Browse {family.label.toLowerCase()} by level</h2>
       </div>
@@ -228,7 +273,7 @@ const schema = [
           const remaining = shadesInLevel.length - previewShades.length;
           
           return (
-            <details class="tone-accordion" open={lv === sortedLevels[0]}>
+            <details class="tone-accordion" open={lv === defaultOpenLevel}>
               <summary class="tone-summary">
                 <span>Level {lv} — {levelName(lv).replace(/^Level \d+ — /, '')}</span>
                 <span class="tone-count">{pluralize(shadesInLevel.length, 'shade')}</span>
@@ -240,6 +285,7 @@ const schema = [
                     <div class="hair-texture" style={`--a: ${s.swatch_hex_primary}; --b: ${s.swatch_hex_highlight || s.swatch_hex_primary}; width: 100%; aspect-ratio: 1/1; border-radius: 4px;`}></div>
                     <div class="level-preview-code">{s.shade_code}</div>
                     <div class="level-preview-name">{s.shade_name}</div>
+                  <div class="level-preview-brand">{s.product_line}</div>
                   </a>
                 ))}
               </div>
@@ -277,7 +323,33 @@ const schema = [
 
     <!-- 6. EDITORIAL PROSE (Moved to bottom) -->
     
-    <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+    
+    <!-- vs_family comparison (from override.vs_family) -->
+    {override?.vs_family && override.vs_family.length > 0 ? (
+      <section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
+        <div class="section-head">
+          <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">{family.label.replace(' Hair Color', '')} vs related families</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 32px; margin-top: 24px;">
+          {override.vs_family.map((v: any) => (
+            <div>
+              <div class="eyebrow" style="margin-bottom: 16px; color: var(--sig);">{family.label.replace(' Hair Color', '')} vs {v.family}</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;" class="vs-grid">
+                <div>
+                  <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; margin-bottom: 8px;">Choose {family.label.replace(' Hair Color', '').toLowerCase()}</div>
+                  <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2);">{v.when_this}</p>
+                </div>
+                <div>
+                  <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; margin-bottom: 8px;">Choose {v.family.toLowerCase()}</div>
+                  <p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink2);">{v.when_other}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) : null}
+<section style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
       <div class="guide-header">
         <h2 style="font-family: var(--font-heading); font-size: 28px; font-weight: 700;">The Pro Guide to {family.label.replace(' Hair Color', '')}</h2>
         {dominantNote && <span class="eyebrow" style="color: var(--sig);">{dominantNote}</span>}
