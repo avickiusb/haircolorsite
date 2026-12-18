@@ -1,6 +1,6 @@
 ---
 title: "How to Cancel Orange Brassiness in Hair Color"
-description: "The complete guide to neutralizing unwanted orange tones in brunette and dark blonde hair. Understanding why orange happens, which shade base cancels it, and what to do."
+description: "Neutralizing unwanted orange tones in brunette and dark blonde hair. Understanding why orange happens, which shade base cancels it, and what to do."
 pubDate: 2026-01-16
 category: Troubleshooting
 ---

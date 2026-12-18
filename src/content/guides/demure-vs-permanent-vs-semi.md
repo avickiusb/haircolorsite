@@ -1,6 +1,6 @@
 ---
 title: "Demi-Permanent vs Permanent vs Semi-Permanent — The Chemistry Difference"
-description: "How permanent, demi-permanent, and semi-permanent hair color work chemically, when to use each, and what happens if you swap them. Includes the exact warnings to watch."
+description: "How permanent, demi-permanent, and semi-permanent hair color work chemically, when to use each, and what happens if you swap them."
 pubDate: 2026-01-17
 category: Basics
 ---

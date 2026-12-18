@@ -1,6 +1,6 @@
 ---
 title: "Hair Color Levels Explained — The 1 to 10 Chart Every Colorist Uses"
-description: "Complete hair color level chart from Level 1 (Black) to Level 10 (Lightest Blonde). Underlying pigment at every level, plus how to choose the right level for your target color."
+description: "Hair color level chart from Level 1 (Black) to Level 10 (Lightest Blonde). Underlying pigment at every level, plus how to choose a level."
 pubDate: 2026-01-15
 category: Basics
 ---
