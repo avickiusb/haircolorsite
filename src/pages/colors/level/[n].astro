@@ -56,6 +56,14 @@ const schema = [
   breadcrumbSchema(crumbs.filter(c => c.href).map(c => ({ name: c.name, href: siteBase + c.href })).concat([{ name: `Level ${level}`, href: canon }])),
   faqSchema(faqs),
 ];
+
+// Precomputed chemistry copy — extracted from JSX to avoid esbuild nested-ternary parse issue
+const chemistryCopy = !rule
+  ? `The underlying pigment at Level ${level} determines which tone family neutralizes it.`
+  : level <= 2
+    ? `At Level ${level}, the underlying pigment is ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}`
+    : `Lifting to Level ${level} exposes ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}`;
+
 ---
 
 <Base title={levelTitle(level, levelShades.length)} description={`Every Level ${level} hair color shade: ${levelShades.length} shades across ${brandCount} brands and ${sortedTones.length} tone families. Chemistry, underlying pigment, and cross-brand reference.`} canonical={canon} jsonLd={schema}>
@@ -133,7 +141,7 @@ const schema = [
       <h2>What hides at Level {level}</h2>
       <div class="chem-grid">
         <div class="chem-text">
-          <p>{rule ? (level <= 2 ? `At Level ${level}, the underlying pigment is ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}` : `Lifting to Level ${level} exposes ${rule.exposed_underlying_pigment.toLowerCase()}. ${rule.neutralizing_base_required}`) : `The underlying pigment at Level ${level} determines which tone family neutralizes it.`}</p>
+          <p>{chemistryCopy}</p>
         </div>
         <div class="chem-visual">
           <div class="chem-circle-wrap">

@@ -66,12 +66,43 @@ function getLineId(line: any, shade: any): string {
 // A shade is a "toner" if its line is demi/semi/acidic OR the code is a
 // known toner prefix (Wella Color Charm T18/T14/T28 are toners inside a
 // permanent line — line-level formula_type alone misses them).
+const TONER_COOL_TONES = [
+  'violet', 'ash', 'pearl', 'blue', 'silver', 'cendre',
+  'iridescent', 'cool', 'grey', 'gray', 'platinum', 'steel',
+  'titanium', 'chrome', 'smoke', 'smokey', 'smoked'
+];
+
 function isTonerShade(shade: any, line: any): boolean {
-  const ft = String(line?.formula_type || '').toLowerCase();
-  if (/demi|semi|acidic|toner/.test(ft)) return true;
-  const code = String(shade?.shade_code || '');
+  // 1. Explicit is_toner override (future colorist verification)
+  if (typeof shade?.is_toner === 'boolean') return shade.is_toner;
+
+  // 2. T-prefix code is always a toner (Wella T18/T14/T28 inside a permanent line)
+  const code = String(shade?.shade_code || '').trim();
   if (/^T\d/i.test(code)) return true;
-  return false;
+
+  // 3. Otherwise must be in a demi/semi/acidic line
+  const ft = String(line?.formula_type || '').toLowerCase();
+  if (!/demi|semi|acidic|toner/.test(ft)) return false;
+
+  // 4. Level from field, fallback to code prefix (data: level often blank)
+  let level = parseInt(
+    String(shade?.level ?? shade?.shade_level ?? shade?.Level ?? '0'), 10
+  );
+  if (!level) {
+    const codeLevel = parseInt(code.replace(/^0+/, '').replace(/[^0-9].*$/, ''), 10);
+    level = codeLevel || 0;
+  }
+
+  // 5. Cool-tone signal from primary_tone / secondary_tone / shade_name
+  const toneText = (
+    String(shade?.primary_tone || '') + ' ' +
+    String(shade?.secondary_tone || '') + ' ' +
+    String(shade?.shade_name || '')
+  ).toLowerCase();
+  const isCool = TONER_COOL_TONES.some(t => toneText.includes(t));
+
+  // 6. High-level cool shades in a demi/acidic line = toner (level 7 is a valid toner level)
+  return level >= 7 && isCool;
 }
 
 export function fillPattern(pattern: string, vars: Record<string, string | number>): string {
