@@ -333,6 +333,31 @@ const schema = [
       </div>
     </section>
 
+    {override?.vs_sibling_line && override.vs_sibling_line.length > 0 ? (
+      <section>
+        <div style="max-width: 72ch; padding: 28px 0; border-top: 1px solid var(--line);">
+          <h2 style="font-size: 20px; margin-bottom: 20px;">{first.product_line} vs sibling lines</h2>
+          <div style="display: flex; flex-direction: column; gap: 32px;">
+            {override.vs_sibling_line.map((v: any) => (
+              <div>
+                <h3 style="font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 0 0 12px; color: var(--ink);">{first.product_line} vs {v.line}</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                  <div>
+                    <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 6px;">Choose {first.product_line}</div>
+                    <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink2);">{v.when_this}</p>
+                  </div>
+                  <div style="padding-left: 32px; border-left: 1px solid var(--line);">
+                    <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sig); margin-bottom: 6px;">Choose {v.line}</div>
+                    <p style="margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink2);">{v.when_other}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    ) : null}
+
     <!-- FAQ -->
     <section class="faq" style="margin-top: 64px; border-top: 1px solid var(--line); padding-top: 48px;">
       <h2 style="font-family: var(--font-heading); font-size: 28px; margin-bottom: 24px;">{first.product_line} questions</h2>
