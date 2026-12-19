@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import { levelTitle } from '../../../lib/seo';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
-import { shades, chemistryRules, getLevelOverride } from '../../../lib/lookups';
+import { shades, chemistryRules, getLevelOverride, getShadesByFamily } from '../../../lib/lookups';
 import { levelName, pluralize } from '../../../lib/format';
 import { collectionPageSchema, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 
@@ -19,6 +19,14 @@ export function getStaticPaths() {
 }
 
 const { level } = Astro.props;
+
+// Level-tone sub-pages exist when a tone has >=3 shades at this level (matches generator threshold)
+const LEVEL_TONES = ['ash', 'neutral', 'gold', 'copper', 'violet', 'red'];
+const levelToneLinks = LEVEL_TONES.map((slug) => {
+  const count = getShadesByFamily(slug)
+    .filter((s: any) => Math.round(Number(s.level_numeric)) === level).length;
+  return { slug, count, label: slug.charAt(0).toUpperCase() + slug.slice(1) };
+}).filter((x) => x.count >= 3);
 const override = getLevelOverride(level);
 const levelShades = shades.filter((s) => Math.round(Number(s.level_numeric)) === level);
 const rule = chemistryRules.find((r) => r.level_id === level);
@@ -194,6 +202,16 @@ const chemistryCopy = !rule
         <span class="tag">{sortedTones.length} families</span>
       </div>
       
+            {levelToneLinks.length > 0 && (
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;">
+          {levelToneLinks.map(({ slug, count, label }) => (
+            <a href={`/colors/level-${level}-${slug}/`} class="chip chip-sm">
+              Level {level} {label} ({count})
+            </a>
+          ))}
+        </div>
+      )}
+
       <div class="tone-accordions">
         {sortedTones.map(([tone, group], i) => (
           <details class="tone-accordion" open={i === 0}>
