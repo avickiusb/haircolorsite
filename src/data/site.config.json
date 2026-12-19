@@ -1,11 +1,142 @@
 {
-  "name": "HairColorConvert",
-  "domain": "haircolorsite.pages.dev",
-  "siteUrl": "https://haircolorsite.pages.dev",
-  "locale": "en",
-  "contactEmail": "hello@haircolorsite.pages.dev",
-  "social": [
-    { "platform": "Pinterest", "url": "https://pinterest.com/haircolorconvert" }
-  ],
-  "tagline": "Salon-grade shade conversion, undertone decoding, and dupe matching for 2,656 professional and retail hair dyes."
+    "name":  "HairColorConvert",
+    "domain":  "haircolorsite.pages.dev",
+    "siteUrl":  "https://haircolorsite.pages.dev",
+    "locale":  "en",
+    "contactEmail":  "hello@haircolorsite.pages.dev",
+    "social":  [
+                   {
+                       "platform":  "Pinterest",
+                       "url":  "https://pinterest.com/haircolorconvert"
+                   }
+               ],
+    "tagline":  "Salon-grade shade conversion, undertone decoding, and dupe matching for 2,656 professional and retail hair dyes.",
+    "copyrightStartYear":  2024,
+    "ogImage":  "/og-default.jpg",
+    "favicon":  "/favicon.svg",
+    "twitterHandle":  "",
+    "themeColor":  "#111318",
+    "siteDescription":  "Cross-brand hair color conversion and shade reference for 2,656 professional shades.",
+    "menus":  {
+                  "header":  [
+                                 {
+                                     "href":  "/shades/",
+                                     "label":  "Shades"
+                                 },
+                                 {
+                                     "href":  "/colors/",
+                                     "label":  "Color families"
+                                 },
+                                 {
+                                     "label":  "Chart",
+                                     "href":  "/chart/"
+                                 },
+                                 {
+                                     "href":  "/brands/",
+                                     "label":  "Brands"
+                                 },
+                                 {
+                                     "href":  "/convert/",
+                                     "label":  "Converter"
+                                 },
+                                 {
+                                     "href":  "/guides/",
+                                     "label":  "Guides"
+                                 },
+                                 {
+                                     "href":  "/formula-book/",
+                                     "label":  "Formula Book"
+                                 }
+                             ],
+                  "footer_groups":  [
+                                        {
+                                            "items":  [
+                                                          {
+                                                              "href":  "/shades/",
+                                                              "label":  "All shades"
+                                                          },
+                                                          {
+                                                              "label":  "Hair color chart",
+                                                              "href":  "/chart/"
+                                                          },
+                                                          {
+                                                              "href":  "/convert/",
+                                                              "label":  "Brand-to-brand charts"
+                                                          },
+                                                          {
+                                                              "href":  "/colors/",
+                                                              "label":  "Color families"
+                                                          },
+                                                          {
+                                                              "href":  "/brands/",
+                                                              "label":  "Brand lines"
+                                                          }
+                                                      ],
+                                            "title":  "Convert"
+                                        },
+                                        {
+                                            "items":  [
+                                                          {
+                                                              "href":  "/colors/family/red/",
+                                                              "label":  "Red hair color"
+                                                          },
+                                                          {
+                                                              "href":  "/colors/family/blonde/",
+                                                              "label":  "Blonde hair color"
+                                                          },
+                                                          {
+                                                              "href":  "/colors/family/brown/",
+                                                              "label":  "Brown hair color"
+                                                          },
+                                                          {
+                                                              "href":  "/colors/family/ash/",
+                                                              "label":  "Ash hair color"
+                                                          }
+                                                      ],
+                                            "title":  "Popular Families"
+                                        },
+                                        {
+                                            "items":  [
+                                                          {
+                                                              "href":  "/editorial/",
+                                                              "label":  "Editorial policy"
+                                                          },
+                                                          {
+                                                              "href":  "/sources/",
+                                                              "label":  "Data sources"
+                                                          },
+                                                          {
+                                                              "href":  "/guides/",
+                                                              "label":  "Guides"
+                                                          },
+                                                          {
+                                                              "href":  "/about/",
+                                                              "label":  "About"
+                                                          }
+                                                      ],
+                                            "title":  "Method"
+                                        },
+                                        {
+                                            "items":  [
+                                                          {
+                                                              "href":  "/contact/",
+                                                              "label":  "Contact"
+                                                          },
+                                                          {
+                                                              "href":  "/privacy/",
+                                                              "label":  "Privacy"
+                                                          },
+                                                          {
+                                                              "href":  "/terms/",
+                                                              "label":  "Terms"
+                                                          },
+                                                          {
+                                                              "href":  "/changelog/",
+                                                              "label":  "Changelog"
+                                                          }
+                                                      ],
+                                            "title":  "Site"
+                                        }
+                                    ]
+              }
 }
