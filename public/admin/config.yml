@@ -122,3 +122,66 @@ collections:
               - { label: "guide-article-top", name: "guide-article-top", widget: "object", required: false, fields: [{ label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }, { label: "Ad Code", name: "code", widget: "code", default_language: "html", output_code_only: true, required: false }] }
               - { label: "guide-article-mid", name: "guide-article-mid", widget: "object", required: false, fields: [{ label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }, { label: "Ad Code", name: "code", widget: "code", default_language: "html", output_code_only: true, required: false }] }
               - { label: "guide-article-end", name: "guide-article-end", widget: "object", required: false, fields: [{ label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }, { label: "Ad Code", name: "code", widget: "code", default_language: "html", output_code_only: true, required: false }] }
+
+
+  # 6. Site Settings
+  - name: "site_settings"
+    label: "Site Settings"
+    files:
+      - label: "Global Site Config"
+        name: "site"
+        file: "src/data/site.config.json"
+        fields:
+          - { label: "Site Name", name: "name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Site Description (meta)", name: "siteDescription", widget: "text" }
+          - { label: "Domain (no protocol)", name: "domain", widget: "string" }
+          - { label: "Site URL (with https://)", name: "siteUrl", widget: "string" }
+          - { label: "Locale", name: "locale", widget: "string", default: "en", required: false }
+          - { label: "Contact Email", name: "contactEmail", widget: "string", required: false }
+          - { label: "Copyright Start Year", name: "copyrightStartYear", widget: "number", default: 2024, required: false }
+          - { label: "Theme Color (hex)", name: "themeColor", widget: "string", default: "#111318", required: false }
+          - { label: "Favicon path", name: "favicon", widget: "string", default: "/favicon.svg", required: false }
+          - { label: "Default OG image path", name: "ogImage", widget: "string", default: "/og-default.jpg", required: false }
+          - { label: "Twitter handle (@)", name: "twitterHandle", widget: "string", required: false }
+          - label: "Social profiles"
+            name: "social"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Platform", name: "platform", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+          - label: "Menus"
+            name: "menus"
+            widget: "object"
+            fields:
+              - label: "Header navigation"
+                name: "header"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
+              - label: "Footer menu groups"
+                name: "footer_groups"
+                widget: "list"
+                fields:
+                  - { label: "Group title", name: "title", widget: "string" }
+                  - label: "Items"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Label", name: "label", widget: "string" }
+                      - { label: "Href", name: "href", widget: "string" }
+
+  # 7. Global Scripts & Tags
+  - name: "global_scripts"
+    label: "Global Scripts & Tags"
+    files:
+      - label: "Head, Body & Footer Scripts"
+        name: "global"
+        file: "src/data/global-settings.json"
+        fields:
+          - { label: "Right after <head>", name: "headStartScripts", widget: "code", default_language: "html", output_code_only: true, required: false }
+          - { label: "Before </head>", name: "headScripts", widget: "code", default_language: "html", output_code_only: true, required: false }
+          - { label: "Right after <body>", name: "bodyStartScripts", widget: "code", default_language: "html", output_code_only: true, required: false }
+          - { label: "Before </body>", name: "bodyEndScripts", widget: "code", default_language: "html", output_code_only: true, required: false }

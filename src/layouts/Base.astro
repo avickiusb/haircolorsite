@@ -8,6 +8,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AnchorMobile from '../components/AnchorMobile.astro';
 import globalSettings from '../data/global-settings.json';
+import siteConfig from '../data/site.config.json';
 
 function getScriptContent(val: any): string {
   if (!val) return '';
@@ -37,7 +38,7 @@ const finalOgImage = ogImage || `${siteUrl}/og-default.jpg`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={siteConfig.locale || "en"}>
 <head>
   <meta charset="utf-8" />
   
@@ -55,16 +56,16 @@ const finalOgImage = ogImage || `${siteUrl}/og-default.jpg`;
   <meta property="og:image" content={finalOgImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:site_name" content="HairColorConvert" />
+  <meta property="og:site_name" content={siteConfig.name} />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={finalOgImage} />
 
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href={siteConfig.favicon || "/favicon.svg"} />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#111318" />
+  <meta name="theme-color" content={siteConfig.themeColor || "#111318"} />
 
   {jsonLd.map(schema => (
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />

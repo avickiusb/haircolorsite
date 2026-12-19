@@ -1,5 +1,6 @@
 ---
 import SearchBar from './SearchBar.astro';
+import siteConfig from '../data/site.config.json';
 
 const currentPath = Astro.url.pathname;
 function isActive(href: string) {
@@ -9,18 +10,11 @@ function isActive(href: string) {
 ---
 <header class="site-header">
   <div class="wrap">
-    <a href="/" class="site-logo" aria-label="HairColorConvert home">
+    <a href="/" class="site-logo" aria-label={siteConfig.name + " home"}>
       <span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-      <span>HairColorConvert</span>
+      <span>{siteConfig.name}</span>
     </a>
-    <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <a href="/shades/" class:list={[{ active: isActive('/shades/') }]}>Shades</a>
-      <a href="/colors/" class:list={[{ active: isActive('/colors/') }]}>Color families</a>
-      <a href="/brands/" class:list={[{ active: isActive('/brands/') }]}>Brands</a>
-      <a href="/convert/" class:list={[{ active: isActive('/convert/') }]}>Converter</a>
-      <a href="/guides/" class:list={[{ active: isActive('/guides/') }]}>Guides</a>
-      <a href="/formula-book/" class:list={[{ active: isActive('/formula-book/') }]}>Formula Book</a>
-    </nav>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">{(siteConfig.menus?.header || []).map((item: any) => (<a href={item.href} class:list={[{ active: isActive(item.href) }]}>{item.label}</a>))}</nav>
       <button type="button" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
