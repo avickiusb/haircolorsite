@@ -213,9 +213,11 @@ const commonMistakes = generateCommonMistakes(shade, line);
           <div class="hero-actions">
             <div class="buy-buttons">
               {affiliateUrl ? (
-                <a href={affiliateUrl} target="_blank" rel="sponsored noopener" class="btn btn-sig">Check price on {line.affiliate_merchant || 'Amazon'}</a>
+                <Fragment>
+                  <a href={affiliateUrl} target="_blank" rel="sponsored noopener" class="btn btn-sig">Check price on {line.affiliate_merchant || 'Amazon'}</a>
+                  <a href={sallyUrl} target="_blank" rel="sponsored noopener" class="btn">Shop at Sally Beauty</a>
+                </Fragment>
               ) : null}
-              <a href={sallyUrl} target="_blank" rel="sponsored noopener" class="btn">Shop at Sally Beauty</a>
             </div>
             <button type="button" class="btn btn-ghost formula-book-toggle full-width-btn" data-shade-id={shade.shade_id} data-code={shade.shade_code} data-name={shade.shade_name} data-brand={line.brand_name || shade.brand_title} data-line={shade.product_line} data-url={`/shade/${shade.product_line_slug}/${shade.slug}/`} data-hexa={shade.swatch_hex_primary} data-hexb={shade.swatch_hex_highlight || shade.swatch_hex_primary} aria-pressed="false">Save to Formula Book</button>
             <div class="sponsored-note">Sponsored links. We earn a commission and it never affects the match.</div>
