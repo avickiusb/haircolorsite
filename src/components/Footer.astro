@@ -9,7 +9,7 @@ const groups = siteConfig.menus?.footer_groups || [];
   <div class="wrap">
     {groups.map((g: any) => (
       <div>
-        <h4>{g.title}</h4>
+        <p class="footer-heading">{g.title}</p>
         <ul>
           {(g.items || []).map((it: any) => (
             <li><a href={it.href}>{it.label}</a></li>

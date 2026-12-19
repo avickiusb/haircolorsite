@@ -251,7 +251,7 @@ const schema = [
         </div>
         <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
           {override.level_notes.map((ln: any) => (
-            <div class="card" style="padding: 24px; border: 1px solid var(--line);">
+            <div class="card card-has-tag-sig" style="padding: 24px; border: 1px solid var(--line);">
               <div style="display: flex; gap: 12px; align-items: baseline; margin-bottom: 12px;">
                 <span class="tag tag-sig" style="font-size: 12px;">Level {ln.level}</span>
                 <a href={`/colors/level/${ln.level}/`} style="font-size: 14px; color: var(--sig); font-weight: 500;">See all Level {ln.level} shades →</a>

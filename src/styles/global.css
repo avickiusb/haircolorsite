@@ -201,7 +201,7 @@ section + section { border-top: 1px solid var(--line); }
   line-height: 1.6;
 }
 .site-footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sp-6); }
-.site-footer h4 { color: #A9AFBA; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--sp-3); }
+.site-footer .footer-heading { color: #A9AFBA; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--sp-3); }
 .site-footer ul { list-style: none; display: flex; flex-direction: column; gap: var(--sp-2); }
 .site-footer a { color: #C9CDD5; }
 .site-footer a:hover { color: #F3F2EE; }
@@ -2441,13 +2441,13 @@ section:first-of-type { padding-top: clamp(24px, 3vw, 40px) !important; }
   .anchor-dev-marker { display: none !important; }
 }
 @media (max-width: 819px) {
-  body:has(.anchor-dev-marker) { padding-bottom: 48px; }
+  
   .anchor-desktop-dev-marker { display: none !important; }
 }
 @media (min-width: 820px) {
   .anchor-desktop { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: rgba(243,242,238,.96); border-top: 1px solid var(--line); padding: 10px 16px; z-index: 90; justify-content: center; align-items: center; }
   .anchor-desktop-dev-marker { display: block; position: fixed; bottom: 0; left: 0; right: 0; background: var(--sigbg); border-top: 2px dashed var(--sig); color: var(--sig); padding: 12px; text-align: center; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; z-index: 100; pointer-events: none; }
-  body:has(.anchor-desktop-dev-marker), body.has-desktop-anchor { padding-bottom: 52px; }
+  body.has-desktop-anchor { padding-bottom: 52px; }
 }
 /* ─── Sticky sub-nav: scroll indicators (left/right fade) ─── */
 .shade-sub-nav::before,
@@ -2557,7 +2557,7 @@ section:first-of-type { padding-top: clamp(24px, 3vw, 40px) !important; }
 
 /* Anchor dev marker: reserve bottom space so it doesn't cover footer */
 @media (max-width: 819px) {
-  body:has(.anchor-dev-marker) { padding-bottom: 48px; }
+  
 }
 /* ─── Truncate brand subline in level cards (long product lines) ─── */
 .level-preview-brand {
@@ -2617,7 +2617,7 @@ section:first-of-type { padding-top: clamp(24px, 3vw, 40px) !important; }
 }
 /* ─── Level-notes card header: allow wrap on very narrow screens ─── */
 @media (max-width: 480px) {
-  .card:has(> .tag-sig) > div:first-of-type {
+  .card-has-tag-sig > div:first-of-type {
     flex-wrap: wrap !important;
     gap: 8px !important;
   }
