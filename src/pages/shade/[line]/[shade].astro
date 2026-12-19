@@ -114,6 +114,7 @@ const affiliateUrl = line.affiliate_url_template
   ? line.affiliate_url_template.replace('{encoded}', encodedQuery)
   : null;
 const sallyUrl = `https://www.sallybeauty.com/search?q=${encodeURIComponent(`${line.brand_name || shade.brand_title} ${shade.shade_code}`)}`;
+const isSallyAffiliate = (line.affiliate_merchant || '').toLowerCase() === 'sally beauty';
 
 const generatedDirectAnswer = topMatch
   ? `The closest cross-brand match for ${shade.shade_code} ${shade.shade_name} is ${topMatch.shade_code} ${topMatch.shade_name} in ${topMatch.product_line}. Both are Level ${levelNum} ${levelShort} ${toneLower} shades. ${shade.product_line} is ${formulaShort(line.formula_type || 'permanent')} — ${line.formula_family === 'demi' ? 'zero lift, deposit only, mixed ' + (line.default_mixing_ratio || '1:1') + ' with ' + (line.recommended_developer || 'the matching developer') + '.' : line.formula_family === 'semi' ? 'direct deposit, no developer needed.' : 'lift and deposit, mixed ' + (line.default_mixing_ratio || '1:1') + ' with ' + (line.recommended_developer || 'developer') + '.'}`
@@ -212,12 +213,12 @@ const commonMistakes = generateCommonMistakes(shade, line);
           </div>
           <div class="hero-actions">
             <div class="buy-buttons">
-              {affiliateUrl ? (
-                <Fragment>
-                  <a href={affiliateUrl} target="_blank" rel="sponsored noopener" class="btn btn-sig">Check price on {line.affiliate_merchant || 'Amazon'}</a>
-                  <a href={sallyUrl} target="_blank" rel="sponsored noopener" class="btn">Shop at Sally Beauty</a>
-                </Fragment>
-              ) : null}
+              {affiliateUrl && (
+                <a href={affiliateUrl} target="_blank" rel="sponsored noopener" class="btn btn-sig">Check price on {line.affiliate_merchant || 'Amazon'}</a>
+              )}
+              {affiliateUrl && !isSallyAffiliate && (
+                <a href={sallyUrl} target="_blank" rel="sponsored noopener" class="btn">Shop at Sally Beauty</a>
+              )}
             </div>
             <button type="button" class="btn btn-ghost formula-book-toggle full-width-btn" data-shade-id={shade.shade_id} data-code={shade.shade_code} data-name={shade.shade_name} data-brand={line.brand_name || shade.brand_title} data-line={shade.product_line} data-url={`/shade/${shade.product_line_slug}/${shade.slug}/`} data-hexa={shade.swatch_hex_primary} data-hexb={shade.swatch_hex_highlight || shade.swatch_hex_primary} aria-pressed="false">Save to Formula Book</button>
             <div class="sponsored-note">Sponsored links. We earn a commission and it never affects the match.</div>
