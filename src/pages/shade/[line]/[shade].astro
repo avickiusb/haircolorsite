@@ -510,7 +510,7 @@ const commonMistakes = generateCommonMistakes(shade, line);
             <div class="eyebrow" style="color: var(--sig);">Personalized Check</div>
             <h3 style="font-size: 20px; margin: 4px 0 0;">Will this work on my hair?</h3>
           </div>
-          <select id="current-hair-level" data-target={levelNum} data-formula={line.formula_family || 'permanent'} style="width: 100%; max-width: 240px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r-md); background: var(--card); font-family: var(--font-body); font-size: 15px; cursor: pointer;">
+          <select id="current-hair-level" data-target={levelNum} data-formula={line.formula_family || 'permanent'} style="width: 100%; max-width: 240px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r-md); background: var(--card); font-family: var(--font-body); font-size: 15px; cursor: pointer;" aria-label="Select your current hair level">
             <option value="">Select your current level...</option>
             <option value="1">Level 1 (Black)</option>
             <option value="2">Level 2 (Very Dark Brown)</option>
@@ -538,7 +538,7 @@ const commonMistakes = generateCommonMistakes(shade, line);
               <button onclick="window.print()" class="btn btn-ghost no-print" style="min-height: 28px; padding: 0 10px; font-size: 12px;">🖨️ Print Formula Card</button>
             </div>
             <label for="hair-length" style="display: block; font-size: 14px; font-weight: 600; margin: 8px 0 6px;">Hair length</label>
-            <select id="hair-length" style="width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r-md); background: var(--card); font-family: var(--font-body); font-size: 15px;">
+            <select id="hair-length" style="width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: var(--r-md); background: var(--card); font-family: var(--font-body); font-size: 15px;" aria-label="Select your hair length">
               <option value="1">Short (chin length)</option>
               <option value="1.5" selected>Medium (shoulder length)</option>
               <option value="2">Long (mid-back)</option>
