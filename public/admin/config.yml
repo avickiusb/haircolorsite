@@ -56,8 +56,6 @@ collections:
         fields:
           - { label: "Content", name: "body", widget: "text" }
 
-
-
   # 4. Ad Settings
   - name: "ad_settings"
     label: "Ad Settings"
@@ -123,7 +121,6 @@ collections:
               - { label: "guide-article-mid", name: "guide-article-mid", widget: "object", required: false, fields: [{ label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }, { label: "Ad Code", name: "code", widget: "code", default_language: "html", output_code_only: true, required: false }] }
               - { label: "guide-article-end", name: "guide-article-end", widget: "object", required: false, fields: [{ label: "Enabled", name: "enabled", widget: "boolean", default: true, required: false }, { label: "Ad Code", name: "code", widget: "code", default_language: "html", output_code_only: true, required: false }] }
 
-
   # 6. Site Settings
   - name: "site_settings"
     label: "Site Settings"
@@ -139,6 +136,23 @@ collections:
           - { label: "Site URL (with https://)", name: "siteUrl", widget: "string" }
           - { label: "Locale", name: "locale", widget: "string", default: "en", required: false }
           - { label: "Contact Email", name: "contactEmail", widget: "string", required: false }
+
+          - label: "Affiliate Settings"
+            name: "affiliates"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Show buy buttons sitewide", name: "enabled", widget: "boolean", default: false, hint: "When OFF, no buy buttons or disclosure render on any shade page." }
+              - { label: "Disclosure text", name: "disclosure", widget: "string", default: "Sponsored links. We earn a commission and it never affects the match.", required: false }
+              - label: "Per-line affiliate overrides"
+                name: "overrides"
+                widget: "list"
+                required: false
+                summary: "{{fields.slug}}"
+                fields:
+                  - { label: "Line slug", name: "slug", widget: "string", hint: "e.g. color-charm-permanent-liquid. Leave URL empty to hide the button for this line." }
+                  - { label: "Merchant (button label)", name: "merchant", widget: "string", required: false }
+                  - { label: "URL template ({encoded} = search query)", name: "url_template", widget: "string", required: false }
           - { label: "Copyright Start Year", name: "copyrightStartYear", widget: "number", default: 2024, required: false }
           - { label: "Theme Color (hex)", name: "themeColor", widget: "string", default: "#111318", required: false }
           - { label: "Favicon path", name: "favicon", widget: "string", default: "/favicon.svg", required: false }
@@ -172,23 +186,6 @@ collections:
                     fields:
                       - { label: "Label", name: "label", widget: "string" }
                       - { label: "Href", name: "href", widget: "string" }
-
-          - label: "Affiliate Settings"
-            name: "affiliates"
-            widget: "object"
-            required: false
-            fields:
-              - { label: "Show buy buttons sitewide", name: "enabled", widget: "boolean", default: false, hint: "When OFF, no buy buttons or disclosure render on any shade page." }
-              - { label: "Disclosure text", name: "disclosure", widget: "string", default: "Sponsored links. We earn a commission and it never affects the match.", required: false }
-              - label: "Per-line affiliate overrides"
-                name: "overrides"
-                widget: "list"
-                required: false
-                summary: "{{fields.slug}}"
-                fields:
-                  - { label: "Line slug", name: "slug", widget: "string", hint: "e.g. color-charm-permanent-liquid. Leave URL empty to hide the button for this line." }
-                  - { label: "Merchant (button label)", name: "merchant", widget: "string", required: false }
-                  - { label: "URL template ({encoded} = search query)", name: "url_template", widget: "string", required: false }
 
   # 7. Global Scripts & Tags
   - name: "global_scripts"
