@@ -1,6 +1,6 @@
 {
-  "headStartScripts": "<meta name=\"head-injection-test\" content=\"active\" />\n<script src=\"https://analytics.ahrefs.com/analytics.js\" data-key=\"r/Qim/QhsP8uUkA9LD6BwQ\" async></script>",
-  "headScripts": "<meta name=\"head-injection-test\" content=\"end-active\" />",
+  "headStartScripts": "",
+  "headScripts": "<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-KSVDDDRV\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n</script>",
   "bodyStartScripts": "",
   "bodyEndScripts": ""
 }
