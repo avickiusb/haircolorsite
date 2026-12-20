@@ -1,6 +1,6 @@
 {
-  "headStartScripts": "",
-  "headScripts": "<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-KSVDDDRV\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n</script>",
+  "headStartScripts": "<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-KSVDDDRV\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n</script>",
+  "headScripts": "",
   "bodyStartScripts": "",
   "bodyEndScripts": ""
 }
