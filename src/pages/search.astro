@@ -1,4 +1,5 @@
 ---
+import { SHADES_FMT, LINES_FMT, BRANDS_FMT } from '../lib/stats';
 import Base from '../layouts/Base.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import SearchBar from '../components/SearchBar.astro';
@@ -44,7 +45,7 @@ const faqs = [
   },
   {
     question: 'Why doesn\'t my search return results?',
-    answer: 'Try: (1) the code without punctuation — 71 instead of 7/1; (2) the brand name alone — "Redken" instead of "Redken 09V"; (3) a partial name — "Platinum" instead of "Platinum Ice"; (4) alternate spelling — "Oreal" instead of "Oréal". Our database has 2,656 shades; if you know the exact code, the search should find it.',
+    answer: `Try: (1) the code without punctuation — 71 instead of 7/1; (2) the brand name alone — "Redken" instead of "Redken 09V"; (3) a partial name — "Platinum" instead of "Platinum Ice"; (4) alternate spelling — "Oreal" instead of "Oréal". Our database has ${SHADES_FMT} shades; if you know the exact code, the search should find it.`,
   },
   {
     question: 'What is the difference between a shade code and a shade name?',
@@ -60,8 +61,8 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Search 2,656 Hair Color Shades',
-    description: 'Search every hair color shade by code, brand, name, or tone. Instant cross-brand matching across 37 product lines.',
+    name: `Search ${SHADES_FMT} Hair Color Shades`,
+    description: `Search every hair color shade by code, brand, name, or tone. Instant cross-brand matching across ${LINES_FMT} product lines.`,
     url: canon,
   },
   breadcrumbSchema([{ name: 'Home', href: siteBase + '/' }, { name: 'Search', href: canon }]),
@@ -69,7 +70,7 @@ const schema = [
 ];
 ---
 
-<Base title="Search 2,656 Hair Color Shades — By Code, Brand, or Tone" description="Search every hair color shade by code, brand, name, or tone. Instant cross-brand matching across 37 product lines." canonical={canon} jsonLd={schema}>
+<Base title={`Search ${SHADES_FMT} Hair Color Shades — By Code, Brand, or Tone`} description={`Search every hair color shade by code, brand, name, or tone. Instant cross-brand matching across ${LINES_FMT} product lines.`} canonical={canon} jsonLd={schema}>
   <div class="wrap" style="max-width: 900px;">
 
     <Breadcrumb items={crumbs} />
@@ -79,7 +80,7 @@ const schema = [
       <div class="eyebrow">Search</div>
       <h1 class="search-h1">Find any hair color shade</h1>
       <p class="lead search-lead">
-        Type a shade code (7/1), a brand (Wella), a name (Platinum Ice), or a tone (ash blonde). Instant search across all 2,656 shades in the database.
+        Type a shade code (7/1), a brand (Wella), a name (Platinum Ice), or a tone (ash blonde). Instant search across all {SHADES_FMT} shades in the database.
       </p>
       <SearchBar variant="large" value={initialQuery} autofocus={!initialQuery} />
     </section>
@@ -175,7 +176,7 @@ const schema = [
         <div class="browse-grid">
           <a href="/chart/" class="browse-card">
             <div class="browse-title">The Color Chart</div>
-            <div class="browse-desc">All 2,656 shades, grouped visually by tone</div>
+            <div class="browse-desc">All {SHADES_FMT} shades, grouped visually by tone</div>
           </a>
           <a href="/colors/" class="browse-card">
             <div class="browse-title">Color families</div>
@@ -183,7 +184,7 @@ const schema = [
           </a>
           <a href="/brands/" class="browse-card">
             <div class="browse-title">Brand directory</div>
-            <div class="browse-desc">17 brands, 37 product lines</div>
+            <div class="browse-desc">{BRANDS_FMT} brands, {LINES_FMT} product lines</div>
           </a>
           <a href="/convert/" class="browse-card">
             <div class="browse-title">Conversion charts</div>

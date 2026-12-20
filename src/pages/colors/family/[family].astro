@@ -1,4 +1,5 @@
 ---
+import { SHADES_FMT, LINES_FMT, BRANDS_FMT } from '../../../lib/stats';
 import Base from '../../../layouts/Base.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import { familyTitle, familyMetaDescription } from '../../../lib/seo';
@@ -388,7 +389,7 @@ const schema = [
       <div class="related-label">Related</div>
       <div class="related-items">
         <a href="/colors/">All color families</a>
-        <a href="/shades/">All 2,656 shades</a>
+        <a href="/shades/">All {SHADES_FMT} shades</a>
         <a href="/brands/">All brands</a>
         <a href="/guides/">Color guides</a>
       </div>

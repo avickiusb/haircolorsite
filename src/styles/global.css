@@ -123,7 +123,7 @@ section + section { border-top: 1px solid var(--line); }
 .site-header .wrap {
   display: flex; align-items: center; justify-content: space-between;
   padding-top: 6px; padding-bottom: 6px;
-  gap: 4px 28px; flex-wrap: wrap;
+  gap: 4px 18px; flex-wrap: nowrap;
 }
 .site-logo {
   display: inline-flex; align-items: center; gap: 8px;
@@ -140,7 +140,7 @@ section + section { border-top: 1px solid var(--line); }
 .site-logo .bars span:nth-child(3) { height: 22px; background: #CCA96F; }
 .site-logo .bars span:nth-child(4) { height: 26px; background: #E2C98D; }
 
-.site-nav { display: flex; gap: 0 22px; flex-wrap: wrap; }
+.site-nav { display: flex; gap: 0 16px; flex-wrap: nowrap; }
 .site-nav a {
   font-family: var(--font-body); font-size: 15px; font-weight: 500;
   color: var(--ink2); min-height: 44px; display: inline-flex; align-items: center;
@@ -149,7 +149,10 @@ section + section { border-top: 1px solid var(--line); }
 .site-nav a:hover { color: var(--ink); text-decoration: none; }
 .site-nav a.active { color: var(--ink); border-bottom-color: var(--ink); }
 
-@media (max-width: 760px) {
+.header-search-desktop { flex: 0 1 300px; min-width: 180px; max-width: 340px; }
+.header-search-desktop > * { width: 100%; }
+
+@media (max-width: 1080px) {
   .site-header .wrap {
     flex-direction: row;
     flex-wrap: wrap;
@@ -2341,7 +2344,7 @@ section:first-of-type { padding-top: clamp(24px, 3vw, 40px) !important; }
   }
 }
 /* ─── Mobile compact header + collapsible menu ─── */
-@media (max-width: 760px) {
+@media (max-width: 1080px) {
   .site-header { position: relative !important; }
   .site-header .wrap {
     flex-direction: row !important;
@@ -2380,6 +2383,7 @@ section:first-of-type { padding-top: clamp(24px, 3vw, 40px) !important; }
   }
   .site-nav a:last-child { border-bottom: none !important; }
   .site-nav a.active { border-bottom-color: var(--line) !important; color: var(--sig) !important; font-weight: 600 !important; }
+  .header-search-desktop { display: none !important; }
   .header-search-mobile {
     order: 2 !important;
     margin-left: auto !important;
@@ -2399,7 +2403,7 @@ section:first-of-type { padding-top: clamp(24px, 3vw, 40px) !important; }
     cursor: pointer;
   }
 }
-@media (min-width: 761px) {
+@media (min-width: 1081px) {
   .mobile-menu-toggle { display: none !important; }
 }
 /* Fix jump links gutters */

@@ -5,6 +5,7 @@ import { shades } from '../lib/lookups';
 import { websiteSchema } from '../lib/schema';
 
 const siteBase = Astro.site?.toString().replace(/\/$/, '') || '';
+import { SHADES_FMT, LINES_FMT, BRANDS_FMT } from '../lib/stats';
 
 const levelColors = ['#18120F','#261A14','#3A281C','#573C2A','#745236','#936A45','#B08A5A','#CCA96F','#E2C98D','#F0E0B0'];
 const toneTints = [
@@ -126,13 +127,13 @@ const familyList = [
 const schema = [websiteSchema(siteBase, 'Hair Color Codes')];
 ---
 
-<Base title="Hair Color Codes: Chart, Lookup, Converter and Equivalents" description="Hair color codes explained and searchable — 2,656 shades across 37 lines. Look up a code, read the chart, convert between brands, and find equivalents." canonical={`${siteBase}/`} jsonLd={schema}>
+<Base title="Hair Color Codes: Chart, Lookup, Converter and Equivalents" description={`Hair color codes explained and searchable — ${SHADES_FMT} shades across ${LINES_FMT} lines. Look up a code, read the chart, convert between brands, and find equivalents.`} canonical={`${siteBase}/`} jsonLd={schema}>
 
   <section style="padding-top: clamp(32px, 5vw, 64px) !important; padding-bottom: 48px !important;">
     <div class="wrap">
-      <div class="eyebrow">Hair color codes · lookup · chart · converter · equivalents</div>
+      <div class="eyebrow">{SHADES_FMT} codes · {LINES_FMT} product lines · {BRANDS_FMT} brands</div>
       <h1 style="font-family: var(--font-heading); font-size: clamp(26px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; max-width: 26ch; margin: 16px 0 20px 0; line-height: 1.1;">Hair Color Codes: Lookup, Chart, Converter and Equivalents</h1>
-      <p class="lead" style="font-size: 18px; max-width: 60ch; margin-bottom: 16px; color: var(--ink2); line-height: 1.7;">Every hair color code is a level plus a tone. Search 2,656 decoded codes from 17 brands, convert between lines, and see verified equivalents side by side.</p>
+      <p class="lead" style="font-size: 18px; max-width: 60ch; margin-bottom: 16px; color: var(--ink2); line-height: 1.7;">Every hair color code is a level plus a tone. Search {SHADES_FMT} decoded codes from {BRANDS_FMT} brands, convert between lines, and see verified equivalents side by side.</p>
       <p style="font-size: 15px; max-width: 60ch; margin-bottom: 40px; color: var(--ink2); line-height: 1.6;"><strong>Example:</strong> Wella <span style="color:var(--sig); font-family: var(--font-mono);">7/1</span> is L'Oréal <span style="font-family: var(--font-mono);">7.1</span> is Matrix <span style="font-family: var(--font-mono);">7A</span> — same level, same tone, different code.</p>
 
       <div class="home-converter-grid">
@@ -202,7 +203,7 @@ const schema = [websiteSchema(siteBase, 'Hair Color Codes')];
     <div class="wrap">
       <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 36px); font-weight: 700;">What is a hair color code?</h2>
       <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); max-width: 72ch; margin-top: 16px;">Every hair color code is a <strong>level</strong> plus a <strong>tone</strong>. The level (1–12) tells you how light the shade is — 1 is black, 10 is lightest blonde. The tone letter tells you what colour reflects — N is neutral, A is ash, V is violet, G is gold, C is copper, R is red, B is brown. So <strong>6N</strong> is a level-6 neutral, <strong>T18</strong> is a level-10 ash toner, and <strong>3-22</strong> is a level-3 violet.</p>
-      <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); max-width: 72ch; margin-top: 12px;">Each brand writes codes differently — Wella uses 7/1, L'Oréal writes 7.1, Matrix writes 7A — but the underlying system is the same. <a href="/search/" style="color:var(--sig);">Look up any hair color code</a>, see the <a href="/chart/" style="color:var(--sig);">full hair color chart</a>, <a href="/convert/" style="color:var(--sig);">convert between brands</a>, or browse <a href="/shades/" style="color:var(--sig);">all 2,656 codes</a>.</p>
+      <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); max-width: 72ch; margin-top: 12px;">Each brand writes codes differently — Wella uses 7/1, L'Oréal writes 7.1, Matrix writes 7A — but the underlying system is the same. <a href="/search/" style="color:var(--sig);">Look up any hair color code</a>, see the <a href="/chart/" style="color:var(--sig);">full hair color chart</a>, <a href="/convert/" style="color:var(--sig);">convert between brands</a>, or browse <a href="/shades/" style="color:var(--sig);">all {SHADES_FMT} codes</a>.</p>
     </div>
   </section>
 
@@ -211,7 +212,7 @@ const schema = [websiteSchema(siteBase, 'Hair Color Codes')];
     <div class="wrap">
       <div class="section-head" style="margin-bottom: 20px;">
         <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700;">Popular hair color codes</h2>
-        <a href="/shades/" class="action">All 2,656 codes &rarr;</a>
+        <a href="/shades/" class="action">All {SHADES_FMT} codes &rarr;</a>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">
         {popularShades.map((s: any) => (
@@ -236,7 +237,7 @@ const schema = [websiteSchema(siteBase, 'Hair Color Codes')];
         <a href="/chart/" class="explore-card">
           <div class="explore-num">01</div>
           <h3 class="explore-title">The Color Chart</h3>
-          <p class="explore-desc">Browse all 2,656 shades visually, grouped by tone.</p>
+          <p class="explore-desc">Browse all {SHADES_FMT} shades visually, grouped by tone.</p>
           <div class="explore-arrow">&rarr;</div>
         </a>
         <a href="/formula-book/" class="explore-card">

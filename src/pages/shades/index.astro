@@ -1,4 +1,5 @@
 ---
+import { SHADES_FMT, LINES_FMT, BRANDS_FMT } from '../../lib/stats';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
@@ -81,7 +82,7 @@ const schema = [
         <a href="/brands/" class="category-pill">
           <span class="num">01</span>
           <span class="label">Browse by brand</span>
-          <span class="meta">17 brands</span>
+          <span class="meta">{BRANDS_FMT} brands</span>
         </a>
         <a href="/colors/" class="category-pill">
           <span class="num">02</span>
