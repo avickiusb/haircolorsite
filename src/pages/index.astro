@@ -95,16 +95,45 @@ const pigmentRows = [
   { level: 10, pigment: 'Yellow', pigmentHex: '#F1E3A0', cancel: 'Violet', cancelHex: '#8F6DB8', letters: 'VV, V' },
 ];
 
+const popularCodes = ['10A', '09V', '6N', '7/1', '4NNG', '3-22', '7A', '6.0'];
+const popularShades = popularCodes.map(code => {
+  const s: any = shades.find((sh: any) => sh.shade_code === code);
+  if (!s) return null;
+  return { code: s.shade_code, name: s.shade_name, line: s.product_line, slug: s.slug, lineSlug: s.product_line_slug };
+}).filter(Boolean);
+
+const brandList = [
+  { name: 'Wella', slug: 'wella' }, { name: 'Redken', slug: 'redken' },
+  { name: 'Schwarzkopf', slug: 'schwarzkopf' }, { name: "L'Oréal Professionnel", slug: 'l-oreal-professionnel' },
+  { name: 'Goldwell', slug: 'goldwell' }, { name: 'Matrix', slug: 'matrix' },
+  { name: 'Pravana', slug: 'pravana' }, { name: 'Pulp Riot', slug: 'pulp-riot' },
+  { name: 'Joico', slug: 'joico' }, { name: 'Kenra', slug: 'kenra' },
+  { name: 'Revlon Professional', slug: 'revlon-professional' }, { name: 'Alfaparf Milano', slug: 'alfaparf-milano' },
+  { name: 'Paul Mitchell', slug: 'paul-mitchell' }, { name: 'AGEbeautiful', slug: 'agebeautiful' },
+  { name: 'Küül', slug: 'kuul' }, { name: 'Salerm', slug: 'salerm' }, { name: 'Yellow Professional', slug: 'yellow-professional' },
+];
+
+const familyList = [
+  { name: 'Blonde', slug: 'blonde' }, { name: 'Brunette', slug: 'brunette' },
+  { name: 'Brown', slug: 'brown' }, { name: 'Red', slug: 'red' },
+  { name: 'Ash', slug: 'ash' }, { name: 'Gold', slug: 'gold' },
+  { name: 'Copper', slug: 'copper' }, { name: 'Neutral', slug: 'neutral' },
+  { name: 'Cool', slug: 'cool' }, { name: 'Warm', slug: 'warm' },
+  { name: 'Platinum', slug: 'platinum' }, { name: 'Mahogany', slug: 'mahogany' },
+  { name: 'Violet', slug: 'violet' }, { name: 'Black', slug: 'black' },
+];
+
 const schema = [websiteSchema(siteBase, 'Hair Color Codes')];
 ---
 
-<Base title="Hair Color Code Converter — Cross-Brand Shade Equivalents" description="Type any shade code and see its verified equivalents across 37 hair color brands. 2,656 shades decoded for level, tone, and formula." canonical={`${siteBase}/`} jsonLd={schema}>
+<Base title="Hair Color Codes: Chart, Lookup, Converter and Equivalents" description="Hair color codes explained and searchable — 2,656 shades across 37 lines. Look up a code, read the chart, convert between brands, and find equivalents." canonical={`${siteBase}/`} jsonLd={schema}>
 
   <section style="padding-top: clamp(32px, 5vw, 64px) !important; padding-bottom: 48px !important;">
     <div class="wrap">
-      <div class="eyebrow">Hair color code converter · salon, beauty-supply and box dye</div>
-      <h1 style="font-family: var(--font-heading); font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.03em; max-width: 18ch; margin: 16px 0 24px 0; line-height: 1.1;">Wella <span style="color:var(--sig);">7/1</span> is L'Oréal 7.1 is Matrix 7A.</h1>
-      <p class="lead" style="font-size: 18px; max-width: 60ch; margin-bottom: 40px; color: var(--ink2); line-height: 1.7;">Every brand spells the same shade differently. Type any code and see the matching shade in other lines, checked for level, undertone and formula.</p>
+      <div class="eyebrow">Hair color codes · lookup · chart · converter · equivalents</div>
+      <h1 style="font-family: var(--font-heading); font-size: clamp(26px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; max-width: 26ch; margin: 16px 0 20px 0; line-height: 1.1;">Hair Color Codes: Lookup, Chart, Converter and Equivalents</h1>
+      <p class="lead" style="font-size: 18px; max-width: 60ch; margin-bottom: 16px; color: var(--ink2); line-height: 1.7;">Every hair color code is a level plus a tone. Search 2,656 decoded codes from 17 brands, convert between lines, and see verified equivalents side by side.</p>
+      <p style="font-size: 15px; max-width: 60ch; margin-bottom: 40px; color: var(--ink2); line-height: 1.6;"><strong>Example:</strong> Wella <span style="color:var(--sig); font-family: var(--font-mono);">7/1</span> is L'Oréal <span style="font-family: var(--font-mono);">7.1</span> is Matrix <span style="font-family: var(--font-mono);">7A</span> — same level, same tone, different code.</p>
 
       <div class="home-converter-grid">
         
@@ -168,6 +197,33 @@ const schema = [websiteSchema(siteBase, 'Hair Color Codes')];
     </div>
   </section>
   
+  <!-- WHAT IS A HAIR COLOR CODE -->
+  <section style="padding-top: 48px !important; padding-bottom: 48px !important; border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 36px); font-weight: 700;">What is a hair color code?</h2>
+      <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); max-width: 72ch; margin-top: 16px;">Every hair color code is a <strong>level</strong> plus a <strong>tone</strong>. The level (1–12) tells you how light the shade is — 1 is black, 10 is lightest blonde. The tone letter tells you what colour reflects — N is neutral, A is ash, V is violet, G is gold, C is copper, R is red, B is brown. So <strong>6N</strong> is a level-6 neutral, <strong>T18</strong> is a level-10 ash toner, and <strong>3-22</strong> is a level-3 violet.</p>
+      <p style="font-size: 16px; line-height: 1.7; color: var(--ink2); max-width: 72ch; margin-top: 12px;">Each brand writes codes differently — Wella uses 7/1, L'Oréal writes 7.1, Matrix writes 7A — but the underlying system is the same. <a href="/search/" style="color:var(--sig);">Look up any hair color code</a>, see the <a href="/chart/" style="color:var(--sig);">full hair color chart</a>, <a href="/convert/" style="color:var(--sig);">convert between brands</a>, or browse <a href="/shades/" style="color:var(--sig);">all 2,656 codes</a>.</p>
+    </div>
+  </section>
+
+  <!-- POPULAR HAIR COLOR CODES -->
+  <section style="padding-top: 0 !important; padding-bottom: 48px !important;">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom: 20px;">
+        <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 700;">Popular hair color codes</h2>
+        <a href="/shades/" class="action">All 2,656 codes &rarr;</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        {popularShades.map((s: any) => (
+          <a href={`/shade/${s.lineSlug}/${s.slug}/`} class="chip chip-sm" style="text-decoration: none; display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--card);">
+            <span style="font-family: var(--font-mono); font-weight: 600; color: var(--ink);">{s.code}</span>
+            <span style="color: var(--mute); font-size: 12px;">{s.line}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <AdSlot id="homepage-top" />
 
   <!-- EXPLORE THE DATABASE (Editorial Index) -->
@@ -309,6 +365,39 @@ const schema = [websiteSchema(siteBase, 'Hair Color Codes')];
         </tbody>
       </table>
       <p style="color: #A9AFBA; font-size: 13px; margin-top: 20px;">Letters differ by brand: B means beige in some lines and blue in others. Each shade page decodes the code for its own line.</p>
+    </div>
+  </section>
+
+  <!-- BROWSE HAIR COLOR CODES -->
+  <section style="padding-top: 48px !important; padding-bottom: 48px !important; border-top: 1px solid var(--line);">
+    <div class="wrap">
+      <h2 style="font-family: var(--font-heading); font-size: clamp(24px, 3vw, 36px); font-weight: 700; margin-bottom: 32px;">Browse hair color codes by brand, family and level</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 12px;">By brand</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            {brandList.map((b: any) => (
+              <a href={`/brands/${b.slug}/`} class="chip chip-sm" style="text-decoration: none; background: var(--card); border: 1px solid var(--line); padding: 6px 12px;">{b.name}</a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 12px;">By color family</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            {familyList.map((f: any) => (
+              <a href={`/colors/family/${f.slug}/`} class="chip chip-sm" style="text-decoration: none; background: var(--card); border: 1px solid var(--line); padding: 6px 12px;">{f.name}</a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 12px;">By level</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            {[1,2,3,4,5,6,7,8,9,10,11,12].map(lv => (
+              <a href={`/colors/level/${lv}/`} class="chip chip-sm" style="text-decoration: none; background: var(--card); border: 1px solid var(--line); font-family: var(--font-mono); padding: 6px 12px;">L{lv}</a>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
