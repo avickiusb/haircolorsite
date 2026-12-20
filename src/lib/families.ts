@@ -8,10 +8,12 @@ export interface ColorFamily {
   levelMax: number;
 }
 
+import { SHADES_FMT, LINES_FMT, BRANDS_FMT } from './stats';
+
 export const COLOR_FAMILIES: ColorFamily[] = [
   {
     slug: 'red', label: 'Red Hair Color',
-    shortDescription: 'Every red, copper, and mahogany shade across all 37 product lines.',
+    shortDescription: `Every red, copper, and mahogany shade across all ${LINES_FMT} product lines.`,
     longDescription: 'Red hair color spans a wide spectrum from subtle auburn to bold fire-engine red. The shades below include copper, mahogany, and true red tones from every professional salon line, beauty-supply brand, and retail box dye in our database. Filter by level or formula type to find your match.',
     tones: ['Copper', 'Mahogany', 'Red', 'Orange'],
     levelMin: 1, levelMax: 12,
@@ -54,7 +56,7 @@ export const COLOR_FAMILIES: ColorFamily[] = [
   {
     slug: 'gold', label: 'Gold Hair Color',
     shortDescription: 'Warm golden, beige, and honey shades across every brand.',
-    longDescription: 'Gold hair color brings warmth and shine — from honey beige at Level 7 to deep golden brown at Level 4. These shades use yellow-based pigments to create natural-looking warmth. Every gold, beige, and warm tone from all 37 lines is listed here.',
+    longDescription: `Gold hair color brings warmth and shine — from honey beige at Level 7 to deep golden brown at Level 4. These shades use yellow-based pigments to create natural-looking warmth. Every gold, beige, and warm tone from all ${LINES_FMT} lines is listed here.`,
     tones: ['Gold', 'Beige', 'Warm'],
     levelMin: 1, levelMax: 12,
   },
