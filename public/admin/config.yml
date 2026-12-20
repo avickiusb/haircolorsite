@@ -173,6 +173,23 @@ collections:
                       - { label: "Label", name: "label", widget: "string" }
                       - { label: "Href", name: "href", widget: "string" }
 
+          - label: "Affiliate Settings"
+            name: "affiliates"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Show buy buttons sitewide", name: "enabled", widget: "boolean", default: false, hint: "When OFF, no buy buttons or disclosure render on any shade page." }
+              - { label: "Disclosure text", name: "disclosure", widget: "string", default: "Sponsored links. We earn a commission and it never affects the match.", required: false }
+              - label: "Per-line affiliate overrides"
+                name: "overrides"
+                widget: "list"
+                required: false
+                summary: "{{fields.slug}}"
+                fields:
+                  - { label: "Line slug", name: "slug", widget: "string", hint: "e.g. color-charm-permanent-liquid. Leave URL empty to hide the button for this line." }
+                  - { label: "Merchant (button label)", name: "merchant", widget: "string", required: false }
+                  - { label: "URL template ({encoded} = search query)", name: "url_template", widget: "string", required: false }
+
   # 7. Global Scripts & Tags
   - name: "global_scripts"
     label: "Global Scripts & Tags"
