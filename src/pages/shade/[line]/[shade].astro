@@ -5,7 +5,7 @@ import AdSlot from '../../../components/AdSlot.astro';
 import { shades, conversions, confidenceMap, brands, shadeMap, chemistryRules, slugify, getOverride } from '../../../lib/lookups';
 import { levelName, formulaShort, pluralize } from '../../../lib/format';
 import { shadeTitle, shadeDescription } from '../../../lib/seo';
-import { breadcrumbSchema, productSchema, faqSchema } from '../../../lib/schema';
+import { breadcrumbSchema, definedTermSchema, faqSchema } from '../../../lib/schema';
 import { generateColoristNotes, generateAchievingGuide, generateCommonMistakes } from '../../../lib/content-gen';
 import siteConfig from '../../../data/site.config.json';
 
@@ -177,7 +177,7 @@ const crumbs = [
 
 const schema = [
   breadcrumbSchema(crumbs.filter(c => c.href).map(c => ({ name: c.name, href: siteBase + c.href })).concat([{ name: shade.shade_code, href: canon }])),
-  productSchema(shade, line, canon),
+  definedTermSchema(shade, line, canon),
   faqSchema(faqs),
 ];
 

@@ -91,3 +91,34 @@ export function articleSchema(opts: {
   if (opts.image) data.image = opts.image;
   return data;
 }
+
+// DefinedTerm schema for shade pages — a shade code is a term in the brand's
+// color taxonomy. DefinedTerm replaces Product because Google now requires
+// offers / review / aggregateRating on Product (we have none — not a store page).
+export function definedTermSchema(shade: any, line: any, canon?: string): Record<string, any> {
+  const brand = line?.brand_name || shade?.brand_title || '';
+  const prodLine = shade?.product_line || line?.product_line || '';
+  const code = String(shade?.shade_code || '').trim();
+  const name = String(shade?.shade_name || '').trim();
+  const level = shade?.level ?? shade?.shade_level ?? '';
+  const tone = shade?.primary_tone || '';
+  const termSetName = [brand, prodLine].filter(Boolean).join(' ');
+  const lineUrl = canon ? canon.replace(/[^/]+\/?$/, '') : undefined;
+
+  const term: Record<string, any> = {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTerm',
+    name: [code, name].filter(Boolean).join(' '),
+    termCode: code,
+    description: [name, level ? 'Level ' + level : '', tone, prodLine].filter(Boolean).join(' — ') + ' shade.',
+  };
+  if (canon) term.url = canon;
+  if (termSetName) {
+    term.inDefinedTermSet = {
+      '@type': 'DefinedTermSet',
+      name: termSetName,
+      ...(lineUrl ? { url: lineUrl } : {}),
+    };
+  }
+  return term;
+}
