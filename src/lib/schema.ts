@@ -84,7 +84,7 @@ export function articleSchema(opts: {
     datePublished: opts.datePublished,
     publisher: {
       '@type': 'Organization',
-      name: opts.siteName || 'HairColorConvert',
+      name: opts.siteName || 'Hair Color Codes',
     },
   };
   if (opts.dateModified) data.dateModified = opts.dateModified;

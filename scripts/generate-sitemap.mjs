@@ -2,7 +2,9 @@ import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const DIST = 'dist';
-const SITE = 'https://haircolorsite.pages.dev';
+import { readFileSync as _readCfg } from 'node:fs';
+const _cfg = JSON.parse(_readCfg('src/data/site.config.json', 'utf8'));
+const SITE = (_cfg.siteUrl || _cfg.domain).replace(/\/$/, '');
 const TODAY = new Date().toISOString().split('T')[0];
 const EXCLUDE_PATHS = ['/admin', '/404', '/verification'];
 

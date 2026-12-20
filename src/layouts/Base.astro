@@ -32,7 +32,7 @@ interface Props {
 }
 
 const { title, description, canonical, jsonLd = [], ogImage, ogType = 'website' } = Astro.props;
-const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://haircolorsite.pages.dev';
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://haircolorcodes.com';
 const fullTitle = title;
 const finalOgImage = ogImage || `${siteUrl}/og-default.jpg`;
 ---

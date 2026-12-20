@@ -1,9 +1,9 @@
 ---
 title: "Editorial Policy"
-description: "How HairColorConvert produces, verifies, and corrects its content."
+description: "How Hair Color Codes produces, verifies, and corrects its content."
 lastReviewed: 2026-01-15
 ---
-HairColorConvert's value depends entirely on the accuracy of its shade data. This page describes how we produce, verify, and correct content.
+Hair Color Codes's value depends entirely on the accuracy of its shade data. This page describes how we produce, verify, and correct content.
 
 ## Data sourcing
 
@@ -28,7 +28,7 @@ We display these flags transparently. No shade is presented as more reliable tha
 
 ## Corrections
 
-**How to report:** Contact hello@haircolorsite.pages.dev with the shade code, brand, and what's wrong.
+**How to report:** Contact hello@haircolorcodes.com with the shade code, brand, and what's wrong.
 
 **Timeline:** Corrections are reviewed within 5 business days. Substantive corrections (wrong level, wrong tone, wrong conversion) are published in the changelog.
 

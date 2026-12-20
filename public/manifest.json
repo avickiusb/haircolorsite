@@ -1,6 +1,6 @@
 {
-  "name": "HairColorConvert",
-  "short_name": "HairColorConvert",
+  "name": "Hair Color Codes",
+  "short_name": "Hair Color Codes",
   "description": "Cross-brand hair color equivalents, undertone decoding, and dupe matching.",
   "start_url": "/",
   "display": "standalone",

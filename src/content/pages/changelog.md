@@ -1,6 +1,6 @@
 ---
 title: "Changelog"
-description: "History of updates, corrections, and improvements to HairColorConvert."
+description: "History of updates, corrections, and improvements to Hair Color Codes."
 ---
 ## 2026-01-22 — Initial launch
 

@@ -1,12 +1,12 @@
 ---
 title: "Terms of Service"
-description: "Terms governing the use of HairColorConvert."
+description: "Terms governing the use of Hair Color Codes."
 ---
-By using HairColorConvert, you agree to these terms.
+By using Hair Color Codes, you agree to these terms.
 
 ## Reference tool only
 
-HairColorConvert provides cross-brand shade reference data. We are not a salon, manufacturer, or licensed colorist. Our conversion suggestions are chemically informed but not personalized. **Always perform a strand test before applying any hair color, regardless of what our cross-reference recommends.**
+Hair Color Codes provides cross-brand shade reference data. We are not a salon, manufacturer, or licensed colorist. Our conversion suggestions are chemically informed but not personalized. **Always perform a strand test before applying any hair color, regardless of what our cross-reference recommends.**
 
 ## No warranty
 
@@ -19,7 +19,7 @@ We compile shade data from manufacturer charts and verify it against manufacture
 
 ## Limitation of liability
 
-HairColorConvert is not liable for any damages arising from your use of the site or reliance on our recommendations, including but not limited to:
+Hair Color Codes is not liable for any damages arising from your use of the site or reliance on our recommendations, including but not limited to:
 - Damaged hair
 - Unexpected color results
 - Cost of corrective services
@@ -33,7 +33,7 @@ Some pages contain affiliate links to Amazon, Sally Beauty, and similar retailer
 
 ## Intellectual property
 
-The site's original content (writing, code, database structure) is copyright HairColorConvert. Manufacturer shade names, codes, and specifications belong to their respective brands — we present them for reference and comparison purposes only.
+The site's original content (writing, code, database structure) is copyright Hair Color Codes. Manufacturer shade names, codes, and specifications belong to their respective brands — we present them for reference and comparison purposes only.
 
 ## Changes
 
@@ -41,4 +41,4 @@ We may update these terms at any time. Continued use of the site after changes c
 
 ## Contact
 
-For legal or terms questions: hello@haircolorsite.pages.dev
+For legal or terms questions: hello@haircolorcodes.com

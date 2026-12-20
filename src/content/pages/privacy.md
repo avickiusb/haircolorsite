@@ -1,9 +1,9 @@
 ---
 title: "Privacy Policy"
-description: "What HairColorConvert collects, how it's used, and your privacy rights."
+description: "What Hair Color Codes collects, how it's used, and your privacy rights."
 lastReviewed: 2026-01-15
 ---
-HairColorConvert is a static site. We do not have a traditional backend, user accounts, or databases that store personal information about our visitors.
+Hair Color Codes is a static site. We do not have a traditional backend, user accounts, or databases that store personal information about our visitors.
 
 ## What we collect
 
@@ -11,7 +11,7 @@ HairColorConvert is a static site. We do not have a traditional backend, user ac
 
 **Server logs:** Cloudflare Pages records standard HTTP logs (IP address, user agent, requested URL) for security and abuse prevention. These are retained for 30 days and never sold or shared.
 
-**No cookies:** HairColorConvert does not set any cookies. No tracking pixels, no third-party cookies, no advertising cookies (at time of writing).
+**No cookies:** Hair Color Codes does not set any cookies. No tracking pixels, no third-party cookies, no advertising cookies (at time of writing).
 
 **Contact form:** If you submit a message through our contact page, your email address is sent via a third-party form service (Web3Forms or Formspree) to our team. We use it only to respond to your message.
 
@@ -31,7 +31,7 @@ HairColorConvert is a static site. We do not have a traditional backend, user ac
 
 ## Your rights
 
-If you've contacted us, you can request deletion of your message by emailing hello@haircolorsite.pages.dev. Since we don't store user accounts or profiles, there's no other data to delete.
+If you've contacted us, you can request deletion of your message by emailing hello@haircolorcodes.com. Since we don't store user accounts or profiles, there's no other data to delete.
 
 ## Changes
 
@@ -39,4 +39,4 @@ This policy was last reviewed on January 15, 2026. Material changes will be anno
 
 ## Contact
 
-For privacy questions: hello@haircolorsite.pages.dev
+For privacy questions: hello@haircolorcodes.com

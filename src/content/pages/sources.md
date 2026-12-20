@@ -1,6 +1,6 @@
 ---
 title: "Data Sources"
-description: "The manufacturer charts and reference documents used to compile HairColorConvert's shade database."
+description: "The manufacturer charts and reference documents used to compile Hair Color Codes's shade database."
 ---
 ## Primary shade data
 

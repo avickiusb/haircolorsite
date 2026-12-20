@@ -1,8 +1,8 @@
 ---
 title: "About"
-description: "Who runs HairColorConvert, why it exists, and how we source cross-brand hair color data."
+description: "Who runs Hair Color Codes, why it exists, and how we source cross-brand hair color data."
 ---
-HairColorConvert is an independent cross-reference tool for professional hair color. We compile shade data from manufacturer charts, verify tone classifications against each brand's own published specifications, and publish chemistry warnings for every cross-brand conversion.
+Hair Color Codes is an independent cross-reference tool for professional hair color. We compile shade data from manufacturer charts, verify tone classifications against each brand's own published specifications, and publish chemistry warnings for every cross-brand conversion.
 
 ## Why this exists
 
@@ -29,7 +29,7 @@ Every shade is flagged HIGH or MEDIUM confidence based on whether our parsed ton
 
 ## Editorial independence
 
-HairColorConvert is not affiliated with any hair color brand. We don't sell hair products directly. Affiliate links to Amazon, Sally Beauty, and similar retailers are disclosed on every page and never influence our recommendations.
+Hair Color Codes is not affiliated with any hair color brand. We don't sell hair products directly. Affiliate links to Amazon, Sally Beauty, and similar retailers are disclosed on every page and never influence our recommendations.
 
 ## Corrections
 

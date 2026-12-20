@@ -1,10 +1,10 @@
 ---
 title: "Contact"
-description: "How to reach HairColorConvert with corrections, questions, or partnership inquiries."
+description: "How to reach Hair Color Codes with corrections, questions, or partnership inquiries."
 ---
 ## Get in touch
 
-**General questions and corrections:** hello@haircolorsite.pages.dev
+**General questions and corrections:** hello@haircolorcodes.com
 
 We aim to respond within 2 business days. For corrections to shade data, please include:
 - The shade code and brand
